@@ -1,0 +1,154 @@
+{
+  "note": "Third-party material under vendor/. Nothing here is ours. Set permissionGranted=true (with date and a link/quote of the permission) only after the author agrees to public redistribution. buildAlias = the import prefix the component is loaded through; a public build (PUBLIC_BUILD=1) resolves each prefix to vendor/ only when every component behind it has permission, otherwise to vendor-stub/ (vite.config.ts vendorAliases).",
+  "components": [
+    {
+      "id": "fuse-engine",
+      "description": "Fuse's 'Aria of Sorrow Randomizer 2' bundle, the beta build of page version 20260913 (changelog Update 102), unmodified (vendor/fuse/aosrando-opt-bundle.js, 1,945,925 bytes, sha256 91937f9711b60d2c1a1d1ff901e20f6f4c89c5b16391c5b7a2283ffd7fbb51bf). It replaced the page version 20260531 bundle; research/fuse-20260531/ keeps that copy for development only.",
+      "author": "fusecv",
+      "source": "https://aosrando.surge.sh/beta/ (the beta page of https://aosrando.surge.sh/)",
+      "buildAlias": "@vendor/fuse",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. On 2026-10-24 fusecv pointed the site owner to the beta build at https://aosrando.surge.sh/beta/ (page version 20260913), the bundle kept here. A link or quote can be added here."
+      }
+    },
+    {
+      "id": "fuse-relink-data",
+      "description": "Fuse's hand-curated Thumb BL-site and ROM pointer-site lists used by the relinker (webpack modules 24/25 of the Fuse bundle, page version 20260913; the lists are byte-identical to modules 23/24 of page version 20260531), extracted to vendor/fuse/relink-data/* by tools/extract-fuse-relink-data.mjs",
+      "author": "fusecv",
+      "source": "https://aosrando.surge.sh/beta/ (extracted from the beta page's bundle, vendor/fuse/aosrando-opt-bundle.js)",
+      "buildAlias": "@vendor/fuse/relink-data",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. A link or quote can be added here."
+      }
+    },
+    {
+      "id": "qol-templates",
+      "description": "Pre-assembled Thumb code templates and data tables extracted from the CopperSoul QoL patcher (vendor/qol/templates.json, vendor/qol/data.json, vendor/qol/manifest.json)",
+      "author": "dacoyaqi",
+      "source": "https://coppersoulqol.surge.sh/ (bundle sha256 2a3abb45f40d19b9e6ac966c06abd15a9e4840df5ab8d5fe6b425dd9241d3b7d)",
+      "buildAlias": "@vendor/qol",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. A link or quote can be added here."
+      }
+    },
+    {
+      "id": "qol-shanoa-assets",
+      "description": "Graphics from the QoL patcher: the Shanoa sprite blobs, as the bytes the patcher changes (vendor/qol/shanoa-s2-diff.json, made by tools/extract-qol-shanoa-diff.mjs; the rest of each blob is the game ROM's own bytes, taken from the player's ROM at run time, so builds never carry them); the Shanoa palette, MP/cooldown tables and descriptions (vendor/qol/data.json); the Doppelganger tiles and Weapon Box icon (inside vendor/qol/templates.json). The full blobs as extracted (vendor/qol/shanoa-s2.json, Konami's bytes included) stay private and are never bundled.",
+      "author": "dacoyaqi",
+      "source": "https://coppersoulqol.surge.sh/",
+      "buildAlias": "@vendor/qol",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. A link or quote can be added here."
+      }
+    },
+    {
+      "id": "palette-symphony-of-the-colors",
+      "description": "JonataGuitar's palette mod 'Symphony of the Colors' v1.0, the unmodified BPS patch for the clean USA ROM (vendor/palettes/symphony-of-the-colors-v1.0.bps, published as 'Castlevania - AoS (USA) - Symphony of the Colors by Jonata Guitar v1.0.bps', 141702 bytes, sha256 03de3b167f9b79a6688d6e5aca1f8562080e191a6a35bab24108c1238df59a2c; source CRC32 35536183, target CRC32 00d0fddf). Applied by the Palette option (docs/PALETTES.md).",
+      "author": "JonataGuitar",
+      "source": "Distributed by JonataGuitar together with 'Castlevania Aria of Sorrow - Recolor by JonataGuitar ReadMe v2.txt' (the copy here came from the project owner's files)",
+      "buildAlias": "@vendor/palettes",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. A link or quote can be added here."
+      }
+    },
+    {
+      "id": "palette-symphony-of-the-colors-alt",
+      "description": "The palette mod 'Symphony of the Colors (Masked Dedede’s version)' by Masked Dedede, based on JonataGuitar's 'Symphony of the Colors' v1.0 (it is v1.0 with 2,617 more colors changed and one more sprite sheet edited: the v1.0 colors are JonataGuitar's work, the colors and the sheet it changes beyond v1.0 are Masked Dedede's), extracted by tools/extract-palette-ips.mjs from a ROM the site owner supplied with it applied ('aria recolor.gba', CRC32 4b533d43, sha256 01b847910b201affe1e01ecde7e1fc28dceab75d7ab523c8fcc3dbb83a9b06f4). vendor/palettes/symphony-of-the-colors-alt.ips: the bytes it changes outside the sprite sheets (23439 bytes, sha256 c26bda98ca7719a3b851327011767c275f6899be5f72d5f8bad5213e4729d753); vendor/palettes/symphony-of-the-colors-alt.sheets.json: the decompressed bytes it changes in 50 compressed sprite sheets (sha256 5b56a7a129cc9fbccf25838e4a9b6aad98d963e6957ebd125d48361489c891fb). Neither holds a byte the clean ROM has at the same place; the rest of each sheet is taken from the player's ROM. Clean USA ROM CRC32 35536183 in, 5962ae94 out. Applied by the Palette option (docs/PALETTES.md).",
+      "author": "Masked Dedede (this version), based on Symphony of the Colors v1.0 by JonataGuitar",
+      "source": "The site owner's ROM with the recolor applied (the one JupiterClimb plays with); no patch file of it was published",
+      "buildAlias": "@vendor/palettes",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-11-08",
+        "confirmedBy": "the site owner",
+        "evidence": "Shipped under JonataGuitar's permission for the public site, recorded on 2026-10-23 for Symphony of the Colors v1.0, which this version is based on (the site owner asked on 2026-11-06 for this recolor to be the site's default palette). Masked Dedede's permission for their version is NOT confirmed yet: on 2026-11-08 the site owner, told that this version is Masked Dedede's, decided to keep it in the public build, as the default palette, meanwhile. permissionGranted stays true by that decision, not because Masked Dedede agreed (false would stub both palettes of @vendor/palettes in the public build, the default one included). Add Masked Dedede's answer here (a link or quote) when there is one.",
+        "notConfirmed": "Masked Dedede (their version: the colors and the sprite sheet it changes beyond v1.0)"
+      }
+    },
+    {
+      "id": "diamond-xanthus-room-effects",
+      "description": "DiamondSoul windy/bouncy boss-arena templates (vendor/diamond/roomEffects.json, assembled by tools/build-diamond.mjs from src-asm/diamond/roomEffects/), our port of the room modifiers in Xanthus's 'Castlevania: Aria of Sorrow Reprise' (aos_patches; the wind and bounce logic and constants). Also covers the research files derived from his repository: his Ghidra labels and comments (docs/re/diamond/aos-symbols.json) and the prototype port (tools/re/diamond/proto/room_modifiers*.asm).",
+      "author": "Xanthus",
+      "source": "aos_patches (Xanthus's AoS Reprise patches; the repository has no licence; research/aos_patches-main)",
+      "buildAlias": "@vendor/diamond",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. A link or quote can be added here."
+      }
+    },
+    {
+      "id": "diamond-fusecv-kaizo-graham",
+      "description": "fusecv's Kaizo Graham relink patch, the unmodified published file vendor/diamond/kaizoGraham/graham_kaizo20250930.tar (31,232 bytes, sha256 f60723321a3673becd621dfa6abe5d5ffd2d06cae5cf81d555d2948f7dbb6a6e: their compiled relink objects, their C sources and their build script). The DiamondSoul mod \"Kaizo Graham (fusecv)\" links their objects unchanged into the ROM (src/engines/diamond/relinkAdapter). His earlier graham2_kaizo20250927.tar (sha256 7add06f4b8bcf85f913fe04311847eb803e88c089cd883fa5bfdd67af78398bb) belongs in the same folder when supplied.",
+      "author": "fusecv",
+      "source": "community Discord (#iron-soul), attachment of 2025-10-01 (graham_kaizo20250930.tar) and 2025-09-27 (graham2_kaizo20250927.tar); the copy here is research/kemono/files/graham_kaizo20250930.tar, checked against the attachment's content hash",
+      "buildAlias": "@vendor/diamond/kaizoGraham",
+      "permissionGranted": true,
+      "permissionRecord": {
+        "date": "2026-10-23",
+        "confirmedBy": "the site owner",
+        "evidence": "The site owner confirmed the author's permission for the public site. A link or quote can be added here."
+      }
+    }
+  ],
+  "privatePaths": {
+    "note": "Every path in the project that holds third-party or ROM-derived material, inside or outside vendor/. None of them may go into a public repository or upload unless every listed component has permission; entries with neverPublish never go. `node tools/check-public-release.mjs --repo <dir>` checks a prepared copy of the repository against this list. Paths are relative to the project root; * matches within one path segment, ** any number of segments.",
+    "entries": [
+      { "paths": ["vendor/fuse/aosrando-opt-bundle.js"], "components": ["fuse-engine"] },
+      { "paths": ["vendor/fuse/relink-data/**"], "components": ["fuse-relink-data"] },
+      { "paths": ["vendor/qol/**"], "components": ["qol-templates", "qol-shanoa-assets"] },
+      {
+        "paths": ["vendor/qol/shanoa-s2.json"],
+        "neverPublish": true,
+        "note": "The Shanoa blobs as extracted: about 90 % of their bytes are the game ROM's own (Konami's). Builds load shanoa-s2-diff.json instead; this file only feeds tools/extract-qol-shanoa-diff.mjs and the tests."
+      },
+      { "paths": ["vendor/palettes/**"], "components": ["palette-symphony-of-the-colors", "palette-symphony-of-the-colors-alt"] },
+      {
+        "paths": ["vendor/diamond/*", "src-asm/diamond/roomEffects/**", "docs/re/diamond/aos-symbols.json", "tools/re/diamond/proto/room_modifiers*.asm"],
+        "components": ["diamond-xanthus-room-effects"],
+        "note": "Xanthus-derived: the room-effect templates and their assembly source, their Ghidra labels and comments, and the prototype port."
+      },
+      {
+        "paths": ["vendor/diamond/kaizoGraham/**"],
+        "components": ["diamond-fusecv-kaizo-graham"],
+        "note": "fusecv's Kaizo Graham patch file(s), unmodified (README.md is ours)."
+      },
+      {
+        "paths": ["research/**"],
+        "neverPublish": true,
+        "note": "Downloaded originals: both pages and bundles (plus the replaced Fuse page version 20260531 in research/fuse-20260531/), their prettified copies, Fuse's webpack modules and data files, SDK samples and community posts. A public release ships only what vendor/ holds with permission."
+      },
+      {
+        "paths": ["dist/**"],
+        "components": ["fuse-engine", "fuse-relink-data", "qol-templates", "qol-shanoa-assets", "palette-symphony-of-the-colors", "palette-symphony-of-the-colors-alt", "diamond-xanthus-room-effects", "diamond-fusecv-kaizo-graham"],
+        "note": "Private build output (contains vendor/ material). The public build goes to dist-public/."
+      },
+      {
+        "paths": ["dist-public/**"],
+        "components": ["fuse-engine", "fuse-relink-data", "qol-templates", "qol-shanoa-assets", "palette-symphony-of-the-colors", "palette-symphony-of-the-colors-alt", "diamond-xanthus-room-effects", "diamond-fusecv-kaizo-graham"],
+        "note": "Public build output (npm run build:public): carries every vendor/ component whose permission is recorded. It is the site itself; a published source copy leaves it out."
+      },
+      {
+        "paths": ["tools/re/out-*/**", "**/*.gba", "**/*.sav", "**/*.ss[0-9]", ".dev-rom-path"],
+        "neverPublish": true,
+        "note": "Oracle outputs, ROMs, saves and save states, and the local path of the developer's ROM. tools/re/out-*/ also holds the raw dumps of the QoL bundle's data (tools/re/qol-blobs.js -> out-qol-blobs/) and qol-diffmap.js output with --bytes; docs/re/ keeps only their SHA-1s, addresses and lengths."
+      }
+    ]
+  }
+}

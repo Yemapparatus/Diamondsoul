@@ -1,0 +1,6 @@
+{
+  "module": "roomEffectsLabel",
+  "main": "label.asm",
+  "hook": "lbl_frame",
+  "description": "Windy / bouncy arenas: the \"Windy\" / \"Bouncy\" text label in the game's item-name box when the room effect starts, once per entry into the boss room (our own code; it only reads the roomEffects module's RAM)"
+}

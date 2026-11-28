@@ -1,0 +1,6 @@
+{
+  "module": "doubleBaloreTogether",
+  "main": "double_balore_together.asm",
+  "hook": "dbt_frame",
+  "description": "Double Balore (both at once, experimental): a second Balore (var A 0, uid 0x3C) is spawned the frame after the first one's body appears, so both run their entry together; mirrored placement, hand anchors tied to each body, copy HP share. Palette guards at Balore's five LoadPalette calls (shared entries per role, never -1) and four palette fades (an entry another Balore shows steadily keeps its colours); the first body to reach his reward substate while the other is still there is deleted before his orb and soul. Phase 2 of both at the game's own rate: hidden fists retired, his four phase-2 room spawns take particle slots when the room runs short, the purely visual embers of his floor flames are thinned while both are up, the eye beam's hum stays on while another beam sweeps; while both are up the game loop's Sprite_Update call fits the shadow OAM to the per-scanline sprite budget (sprites wholly off the view disabled, purely visual ones left out of a frame where a line is still over, overflowing floor flames reordered on odd frames) (BLs to six trampolines); an optional test throttle makes the eye beams take turns."
+}

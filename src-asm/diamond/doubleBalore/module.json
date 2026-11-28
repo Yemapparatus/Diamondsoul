@@ -1,0 +1,6 @@
+{
+  "module": "doubleBalore",
+  "main": "double_balore.asm",
+  "hook": "db_frame",
+  "description": "Double Balore (second round, experimental): when the first Balore has faded out in his death (substate 5), a second Balore (var A 0, uid 0x3C) takes his place with a share of his HP and plays his own entry; the first is deleted when he reaches his reward point (substate 6), before his orb and soul, so only the second death rewards. Palette rows reset and orphaned hands retired first. No vanilla byte is changed."
+}

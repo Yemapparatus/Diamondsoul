@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "note": "tools/emu/scripts/render-selftest.mjs results per runner SHA-256; run.mjs renders lazily by default only for a runner whose entry has pass: true (all three scenes)",
+  "passes": {
+    "2409bb8902a4529cea37c747f18ca827fb4b1471e95e23e955a857e467e50ec5": {
+      "runner": "aos-runner-1.1.0.exe",
+      "pass": true,
+      "at": "2026-10-21T05:12:44.193Z",
+      "scenes": [
+        {
+          "scene": "boot",
+          "pass": true,
+          "checkpoints": 189,
+          "frames": 4120
+        },
+        {
+          "scene": "walk",
+          "pass": true,
+          "checkpoints": 18,
+          "frames": 1215
+        },
+        {
+          "scene": "boss",
+          "pass": true,
+          "checkpoints": 216,
+          "frames": 1199
+        }
+      ]
+    }
+  }
+}

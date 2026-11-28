@@ -1,0 +1,3377 @@
+{
+  "fuseVersion": "Update 102 (2026/09/13); page version string Qn().Hv = \"20260913\"",
+  "shareUrl": {
+    "format": "<location.href up to first \"?\">?seed=<int32>&v=<pageVersion>&<key>=<value>&... ; keys in fixed option order (options[].urlOrder); every Basic/Advanced option is always written, Obscure options only when not at their default; values are written raw (no percent-encoding)",
+    "versionParam": "v",
+    "currentVersion": "20260913",
+    "example_defaults": "http://aosrando.surge.sh/?seed=0&v=20260913&logic=AreaTechTiers2&panther=Rand70Dup&backdash=false&area=Vanilla&boss=Vanilla&enemy=Vanilla&enemystat=Vanilla&enemypartial=Normal&weaponstat=Vanilla&consumstat=Vanilla&weight=2.5&grahm=BookSouls&startshop=Vanilla&shopprice=Vanilla&shopSouls=Vanilla&soulPrice=15k&startweap=Vanilla&startarm=Vanilla&startacc=None&levelexp=Vanilla&telestart=false&mapassist=false&majctr=false&chaos=Vanilla&eyes=Vanilla&palette=Vanilla&music=Vanilla",
+    "notes": "Builder: pretty/fuse.js:6369-6396. Parser: pretty/fuse.js:5856-5893 (query split, RandoInterfaceTop) and 5897-5900 (per-option lookup, seed, v), option parsers Fc(): choice = exact case-sensitive match else default (_d, 17021); checkbox = Scala String.toBoolean case-insensitive \"true\"/\"false\", anything else -> false (Sd, 16971). Parsing: location.search minus \"?\", split on \"&\", each piece split at the first \"=\"; pieces without \"=\" are dropped; no URL-decoding; duplicate keys -> last one wins; unknown keys ignored; missing keys -> option default. seed: String.toIntOption (signed decimal int32, optional +/-); invalid/overflow -> 0. If the \"seed\" key is PRESENT (even empty/invalid) the page is LOCKED: seed input and all option controls disabled, Preset picker and Roll New hidden (VERIFIED). Version check (pretty/fuse.js:6073-6103): only when locked; if v is missing or != page version, shows a block headed \"Warning: Share Link Version Mismatch\" listing \"Share link version: <v>\" and \"This page version: 20260913\" plus a sentence telling both parties to refresh and retry. The link still loads and can still be randomized. Links without seed= (e.g. fusecv 2024-04 IronSoul link) just pre-fill options and stay editable; no version check. Patches (IPS/relink files), view and preset picker state are not part of the share URL. Legacy keys no longer read: doublechaos (now chaos). Legacy values that no longer match: bigtoss=true/false (now Disabled/Enabled/RandomMpBased), area=Random (now AreaRandom)."
+  },
+  "views": [
+    {
+      "name": "Overview",
+      "optionKeys": [
+        "panther",
+        "area",
+        "boss",
+        "levelexp",
+        "telestart",
+        "mapassist",
+        "majctr",
+        "palette",
+        "music"
+      ],
+      "dynamic": true,
+      "rule": "Default view. Shows every option whose view is Basic PLUS any option whose current value != its default (pretty/fuse.js:6313-6322). optionKeys lists the always-shown (Basic) set."
+    },
+    {
+      "name": "Basic",
+      "optionKeys": [
+        "panther",
+        "area",
+        "boss",
+        "levelexp",
+        "telestart",
+        "mapassist",
+        "majctr",
+        "palette",
+        "music"
+      ],
+      "dynamic": false,
+      "rule": "Shows exactly the options whose view is Basic."
+    },
+    {
+      "name": "Advanced",
+      "optionKeys": [
+        "logic",
+        "backdash",
+        "enemy",
+        "enemystat",
+        "enemypartial",
+        "weaponstat",
+        "consumstat",
+        "weight",
+        "grahm",
+        "startshop",
+        "shopprice",
+        "shopSouls",
+        "soulPrice",
+        "startweap",
+        "startarm",
+        "startacc",
+        "chaos",
+        "eyes"
+      ],
+      "dynamic": false,
+      "rule": "Shows exactly the options whose view is Advanced."
+    },
+    {
+      "name": "Obscure",
+      "optionKeys": [
+        "nodupes",
+        "itempool",
+        "kicker",
+        "startyellow",
+        "souldrop",
+        "souldroprate",
+        "itemdroprate",
+        "bigtoss",
+        "reqallsouls",
+        "soulGuaren",
+        "dropOnce",
+        "hidePickups",
+        "noww",
+        "obfPickups"
+      ],
+      "dynamic": false,
+      "rule": "Shows exactly the options whose view is Obscure."
+    },
+    {
+      "name": "Patches",
+      "optionKeys": [],
+      "dynamic": false,
+      "rule": "Shows no options, only the patch section (ui:patchFormat, ui:ipsBefore, ui:ipsAfter, ui:relinkObjects)."
+    }
+  ],
+  "options": [
+    {
+      "key": "seed",
+      "label": "Seed",
+      "group": "Header",
+      "type": "number",
+      "values": [],
+      "default": "0",
+      "description": "Text input; RNG seed for the randomizer, signed 32-bit integer. \"Roll New\" button fills a random one.",
+      "notes": "onChange: Integer.parseInt(value,10); unparsable input is ignored (field reverts). Initial value 0 unless the URL has seed=. Disabled (read-only) when the page was opened from a URL that contains seed= (pretty/fuse.js:6105-6126). Roll New = new java.util.Random(Date.now()).next(32) (6127-6136), hidden when locked. Download file is named aosrand_<seed>.gba (6991).",
+      "inUrl": true
+    },
+    {
+      "key": "ui:preset",
+      "label": "Preset",
+      "group": "Header",
+      "type": "enum",
+      "values": [
+        {
+          "value": "ChoosePreset",
+          "label": "Choose Preset"
+        },
+        {
+          "value": "Normal",
+          "label": "Normal"
+        },
+        {
+          "value": "Beginner",
+          "label": "Beginner"
+        },
+        {
+          "value": "SpicyNormal",
+          "label": "SpicyNormal"
+        },
+        {
+          "value": "ExtraFastNormal",
+          "label": "ExtraFastNormal"
+        },
+        {
+          "value": "Area",
+          "label": "Area"
+        },
+        {
+          "value": "AreaBeginner",
+          "label": "AreaBeginner"
+        },
+        {
+          "value": "AreaSpicy",
+          "label": "AreaSpicy"
+        },
+        {
+          "value": "AreaAllBosses",
+          "label": "AreaAllBosses"
+        },
+        {
+          "value": "AreaExtraFast",
+          "label": "AreaExtraFast"
+        },
+        {
+          "value": "AreaExpert",
+          "label": "AreaExpert"
+        },
+        {
+          "value": "AreaRequireAllSouls",
+          "label": "AreaRequireAllSouls"
+        },
+        {
+          "value": "DoorAllBossesEasy",
+          "label": "DoorAllBossesEasy"
+        },
+        {
+          "value": "DoorAllBosses",
+          "label": "DoorAllBosses"
+        },
+        {
+          "value": "IronSoul",
+          "label": "IronSoul"
+        },
+        {
+          "value": "CopperSoul2024",
+          "label": "CopperSoul2024"
+        },
+        {
+          "value": "CopperSoul2026",
+          "label": "CopperSoul2026"
+        },
+        {
+          "value": "SGLive2020",
+          "label": "SGLive2020"
+        },
+        {
+          "value": "Tournament2021",
+          "label": "Tournament2021"
+        },
+        {
+          "value": "SGLive2021",
+          "label": "SGLive2021"
+        },
+        {
+          "value": "Tournament2022",
+          "label": "Tournament2022"
+        },
+        {
+          "value": "SGLive2022",
+          "label": "SGLive2022"
+        },
+        {
+          "value": "Tournament2023",
+          "label": "Tournament2023"
+        },
+        {
+          "value": "SGLive2023_Element",
+          "label": "SGLive2023_Element"
+        },
+        {
+          "value": "SGLive2023_Backdash",
+          "label": "SGLive2023_Backdash"
+        },
+        {
+          "value": "SGLive2023_Magician",
+          "label": "SGLive2023_Magician"
+        },
+        {
+          "value": "SGLive2024_Dracula",
+          "label": "SGLive2024_Dracula"
+        },
+        {
+          "value": "SGLive2024_Thief",
+          "label": "SGLive2024_Thief"
+        },
+        {
+          "value": "SGLive2024_StatsEnemies",
+          "label": "SGLive2024_StatsEnemies"
+        },
+        {
+          "value": "SGLive2025_PartialEnemy",
+          "label": "SGLive2025_PartialEnemy"
+        },
+        {
+          "value": "SGLive2025_StatSpiral",
+          "label": "SGLive2025_StatSpiral"
+        }
+      ],
+      "default": "ChoosePreset",
+      "description": "Dropdown that overwrites ALL 41 option values with the preset (seed untouched).",
+      "notes": "Controlled select whose value is always \"ChoosePreset\", so it snaps back after each choice (VERIFIED). Hidden when the page was opened with seed= in the URL. Not in the share URL. (pretty/fuse.js:6145-6172; option list 1644)",
+      "inUrl": false
+    },
+    {
+      "key": "ui:view",
+      "label": "View",
+      "group": "Header",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Overview",
+          "label": "Overview"
+        },
+        {
+          "value": "Basic",
+          "label": "Basic"
+        },
+        {
+          "value": "Advanced",
+          "label": "Advanced"
+        },
+        {
+          "value": "Obscure",
+          "label": "Obscure"
+        },
+        {
+          "value": "Patches",
+          "label": "Patches"
+        }
+      ],
+      "default": "Overview",
+      "description": "Interface view switch (links). See views.",
+      "notes": "Not persisted, not in the URL. (pretty/fuse.js:6182-6309)",
+      "inUrl": false
+    },
+    {
+      "key": "logic",
+      "label": "Logic",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "AreaTechTiers",
+          "label": "AreaTechTiers",
+          "internal": "aosrando.RandoOptions$LogicAreaTechTiers$"
+        },
+        {
+          "value": "AreaTechTiersHard",
+          "label": "AreaTechTiersHard",
+          "internal": "aosrando.RandoOptions$LogicAreaTechTiersHard$"
+        },
+        {
+          "value": "AreaTechTiers2",
+          "label": "AreaTechTiers2",
+          "internal": "aosrando.RandoOptions$LogicAreaTechTiers2$"
+        },
+        {
+          "value": "AreaTechTiers2Hard",
+          "label": "AreaTechTiers2Hard",
+          "internal": "aosrando.RandoOptions$LogicAreaTechTiers2Hard$"
+        },
+        {
+          "value": "AreaTechTiers2Expert",
+          "label": "AreaTechTiers2Expert",
+          "internal": "aosrando.RandoOptions$LogicAreaTechTiers2Expert$"
+        },
+        {
+          "value": "AreaTechTiers2Easy",
+          "label": "AreaTechTiers2Easy",
+          "internal": "aosrando.RandoOptions$LogicAreaTechTiers2Easy$"
+        },
+        {
+          "value": "VeryRandom",
+          "label": "VeryRandom",
+          "internal": "aosrando.RandoOptions$LogicVeryRandom$"
+        },
+        {
+          "value": "VeryRandomHard",
+          "label": "VeryRandomHard",
+          "internal": "aosrando.RandoOptions$LogicVeryRandomHard$"
+        },
+        {
+          "value": "VeryRandomHardOnly",
+          "label": "VeryRandomHardOnly",
+          "internal": "aosrando.RandoOptions$LogicVeryRandomHardOnly$"
+        },
+        {
+          "value": "ForwardFeed",
+          "label": "ForwardFeed",
+          "internal": "aosrando.RandoOptions$LogicForwardFeed$"
+        },
+        {
+          "value": "ForwardFeedHard",
+          "label": "ForwardFeedHard",
+          "internal": "aosrando.RandoOptions$LogicForwardFeedHard$"
+        }
+      ],
+      "default": "AreaTechTiers2",
+      "description": "Chooses the item-placement algorithm. AreaTechTiers* is the commonly preferred standard; *Hard variants use the same placement but may require advanced techniques (and are not mapped for area rando); VeryRandom* place everything at random and re-roll until completable (VeryRandomHardOnly: beatable with hard logic but not with normal logic); ForwardFeed* aim for a linear chain where each progression item leads to the next. The \"2\" variants re-implement the older ones on a newly written, more detailed logic map.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Logic:\" - read that section for the original wording",
+      "helpSection": "Logic:",
+      "changelog": [
+        "Update 3",
+        "Update 20",
+        "Update 27",
+        "Update 39",
+        "Update 56",
+        "Update 58"
+      ],
+      "notes": "Default became AreaTechTiers2 with Update 58. Per the FAQ the non-\"2\" logics are deprecated. The help text also mentions an obsolete \"Hybrid\" logic that is not in the dropdown any more.",
+      "inUrl": "always",
+      "urlOrder": 0,
+      "scalaClass": "aosrando.gui.ChoiceDefLogic$",
+      "internalField": "YS.na"
+    },
+    {
+      "key": "nodupes",
+      "label": "No Dupes(Not all logic choices support this)",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$NoDupesOff$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$NoDupesOn$"
+        }
+      ],
+      "default": "false",
+      "description": "Stops some progression items from being duplicated. Only honoured by the VeryRandom logic modes.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"No Dupes:\" - read that section for the original wording",
+      "helpSection": "No Dupes:",
+      "changelog": [
+        "Update 28"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 1,
+      "scalaClass": "aosrando.gui.CheckboxDefNoDupe$",
+      "internalField": "YS.xa"
+    },
+    {
+      "key": "panther",
+      "label": "Panther",
+      "group": "Basic",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Rand70Dup",
+          "label": "Rand70Dup",
+          "internal": "aosrando.RandoOptions$Panther70Dup$"
+        },
+        {
+          "value": "FirstAlways",
+          "label": "FirstAlways",
+          "internal": "aosrando.RandoOptions$PantherFirstAlways$"
+        },
+        {
+          "value": "ExtraFairRand",
+          "label": "ExtraFairRand",
+          "internal": "aosrando.RandoOptions$PantherExtraFairRand$"
+        },
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$PantherVanilla$"
+        },
+        {
+          "value": "AlwaysRand",
+          "label": "AlwaysRand",
+          "internal": "aosrando.RandoOptions$PantherAlwaysRand$"
+        },
+        {
+          "value": "NeverExists",
+          "label": "NeverExists",
+          "internal": "aosrando.RandoOptions$PantherNeverExists$"
+        }
+      ],
+      "default": "Rand70Dup",
+      "description": "How the Panther soul is placed. Rand70Dup (default): placed about 70% of the time, usually with a second copy. FirstAlways: always the first intended progression item. ExtraFairRand: first progression 70%, vanilla 20%, absent 10%. AlwaysRand: like Rand70Dup but always present. NeverExists: never placed.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Panther:\" - read that section for the original wording",
+      "helpSection": "Panther:",
+      "changelog": [
+        "Update 14"
+      ],
+      "notes": "The \"Vanilla\" choice is in the dropdown but not described in help/changelog; [I] Panther stays at its vanilla source. Used by IronSoul/CopperSoul/SGLive2023_Backdash.",
+      "inUrl": "always",
+      "urlOrder": 2,
+      "scalaClass": "aosrando.gui.ChoiceDefPanther$",
+      "internalField": "YS.ha"
+    },
+    {
+      "key": "backdash",
+      "label": "Start with Backdash",
+      "group": "Advanced",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$BackdashStartOff$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$BackdashStartEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "Start with the backdash ability. Logic does not take it into account.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Backdash:\" - read that section for the original wording",
+      "helpSection": "Backdash:",
+      "changelog": [
+        "Update 54"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 3,
+      "scalaClass": "aosrando.gui.CheckboxDefBackdash$",
+      "internalField": "YS.wa"
+    },
+    {
+      "key": "area",
+      "label": "Map",
+      "group": "Basic",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$AreaVanilla$"
+        },
+        {
+          "value": "AreaRandom",
+          "label": "AreaRandom",
+          "internal": "aosrando.RandoOptions$AreaRandom$"
+        },
+        {
+          "value": "AreaRandomLite",
+          "label": "AreaRandomLite",
+          "internal": "aosrando.RandoOptions$AreaRandomLite$"
+        },
+        {
+          "value": "DoorRandom",
+          "label": "DoorRandom",
+          "internal": "aosrando.RandoOptions$AreaDoorRandom$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Map randomization. AreaRandom = area rando; AreaRandomLite = area rando that joins areas of similar difficulty for a smoother difficulty ramp; DoorRandom = asymmetric door rando (treat as no-logic, usually beatable). Area rando should not be combined with the /Hard or Hybrid logics.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Map:\" - read that section for the original wording",
+      "helpSection": "Map:",
+      "changelog": [
+        "Update 29",
+        "Update 30",
+        "Update 31",
+        "Update 32",
+        "Update 51"
+      ],
+      "notes": "URL key is \"area\" although the UI label is \"Map\". Update 29 told users to hand-edit area=Random; that value no longer exists and now parses to the default Vanilla (VERIFIED by parser test). Update 32: boss rando adds nothing with DoorRandom and disturbs the outer boss doors.",
+      "inUrl": "always",
+      "urlOrder": 4,
+      "scalaClass": "aosrando.gui.ChoiceDefMap$",
+      "internalField": "YS.Va"
+    },
+    {
+      "key": "boss",
+      "label": "Boss",
+      "group": "Basic",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$BossVanilla$"
+        },
+        {
+          "value": "Dead-endShuffle",
+          "label": "Dead-endShuffle",
+          "internal": "aosrando.RandoOptions$BossDeadEndShuffle$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Dead-endShuffle shuffles the dead-end bosses. Creaking Skull, Manticore, Graham, Julius and Chaos always stay vanilla.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Boss:\" - read that section for the original wording",
+      "helpSection": "Boss:",
+      "changelog": [
+        "Update 17",
+        "Update 20",
+        "Update 32"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 5,
+      "scalaClass": "aosrando.gui.ChoiceDefBoss$",
+      "internalField": "YS.nb"
+    },
+    {
+      "key": "enemy",
+      "label": "Enemy",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$EnemyVanilla$"
+        },
+        {
+          "value": "RandomPM10",
+          "label": "RandomPM10",
+          "internal": "aosrando.RandoOptions$EnemyRandomPM10$"
+        },
+        {
+          "value": "RandomPM20",
+          "label": "RandomPM20",
+          "internal": "aosrando.RandoOptions$EnemyRandomPM20$"
+        },
+        {
+          "value": "RandomP20M5",
+          "label": "RandomP20M5",
+          "internal": "aosrando.RandoOptions$EnemyRandomP20M5$"
+        },
+        {
+          "value": "RandomP30M10",
+          "label": "RandomP30M10",
+          "internal": "aosrando.RandoOptions$EnemyRandomP30M10$"
+        },
+        {
+          "value": "RandomNoLimit",
+          "label": "RandomNoLimit",
+          "internal": "aosrando.RandoOptions$EnemyRandomNoLimit$"
+        },
+        {
+          "value": "RandomPMaxM5",
+          "label": "RandomPMaxM5",
+          "internal": "aosrando.RandoOptions$EnemyRandomPMaxM5$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Enemy randomization. In \"PxMy\" P/M (plus/minus) bound how far up/down by enemy id an enemy may be replaced. PM20 is the suggested starting point; NoLimit allows any enemy; PMaxM5 allows unlimited harder replacements but only slight easier ones. No sanity checks on room difficulty.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Enemy:\" - read that section for the original wording",
+      "helpSection": "Enemy:",
+      "changelog": [
+        "Update 32",
+        "Update 41"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 6,
+      "scalaClass": "aosrando.gui.ChoiceDefEnemy$",
+      "internalField": "YS.Wa"
+    },
+    {
+      "key": "enemystat",
+      "label": "Enemy Stat",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$EnemyStatVanilla$"
+        },
+        {
+          "value": "Random",
+          "label": "Random",
+          "internal": "aosrando.RandoOptions$EnemyStatRando$",
+          "meaning": "[V] enemy stat rando (Update 58)"
+        },
+        {
+          "value": "RandomElementOnly",
+          "label": "RandomElementOnly",
+          "internal": "aosrando.RandoOptions$EnemyStatElementOnly$",
+          "meaning": "[I] only elemental weaknesses/resistances randomized (name; first used by SGLive2023_Magician)"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Randomizes enemy stats (Update 58). Weaknesses/resistances are shown with custom glyphs (59); Chaos defense loss per destroyed eye is proportional and the boost is capped (60).",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 58, 59, 60",
+      "helpSection": null,
+      "changelog": [
+        "Update 58",
+        "Update 59",
+        "Update 60"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 7,
+      "scalaClass": "aosrando.gui.ChoiceDefEnemyStat$",
+      "internalField": "YS.mb"
+    },
+    {
+      "key": "enemypartial",
+      "label": "Enemy Rando Partial",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Normal",
+          "label": "Normal",
+          "internal": "aosrando.RandoOptions$EnemyRandoPartialNormal$",
+          "meaning": "[I] enemy rando applies everywhere"
+        },
+        {
+          "value": "HalfAreas",
+          "label": "HalfAreas",
+          "internal": "aosrando.RandoOptions$EnemyRandoPartialHalfAreas$",
+          "meaning": "[I] enemy rando applied in half of the areas"
+        },
+        {
+          "value": "HalfRooms",
+          "label": "HalfRooms",
+          "internal": "aosrando.RandoOptions$EnemyRandoPartialHalfRooms$",
+          "meaning": "[I] enemy rando applied in half of the rooms"
+        }
+      ],
+      "default": "Normal",
+      "description": "Partial enemy rando (Update 77); HalfRooms choice added in Update 78.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 77, 78",
+      "helpSection": null,
+      "changelog": [
+        "Update 77",
+        "Update 78"
+      ],
+      "notes": "[I] Only meaningful when Enemy != Vanilla (only preset using it, SGLive2025_PartialEnemy, has enemy=RandomPM20).",
+      "inUrl": "always",
+      "urlOrder": 8,
+      "scalaClass": "aosrando.gui.ChoiceDefEnemyRandoPartial$",
+      "internalField": "YS.Fa"
+    },
+    {
+      "key": "weaponstat",
+      "label": "Weapon Stats",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$WeaponStatVanilla$"
+        },
+        {
+          "value": "Random",
+          "label": "Random",
+          "internal": "aosrando.RandoOptions$WeaponStatRandom$"
+        },
+        {
+          "value": "RandomExcludeStarter",
+          "label": "RandomExcludeStarter",
+          "internal": "aosrando.RandoOptions$WeaponStatRandomExcludeStarter$",
+          "meaning": "[V] stat rando except the starting weapon (Update 86)"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Randomizes weapon stats (Update 84). RandomExcludeStarter leaves the starting weapon unrandomized (86). Chance to flip heavy/light raised to 15% (86); Valmanway can never become heavy (96, crash fix).",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 84, 85, 86, 96",
+      "helpSection": null,
+      "changelog": [
+        "Update 84",
+        "Update 85",
+        "Update 86",
+        "Update 96"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 9,
+      "scalaClass": "aosrando.gui.ChoiceDefWeaponStat$",
+      "internalField": "YS.Ja"
+    },
+    {
+      "key": "consumstat",
+      "label": "Consumable Stats",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$ConsumableStatVanilla$"
+        },
+        {
+          "value": "Random",
+          "label": "Random",
+          "internal": "aosrando.RandoOptions$ConsumableStatRandom$",
+          "meaning": "[I] consumable amounts and on-use status effects randomized (Update 101)"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Randomizes the stats of consumable items (Update 101). [I] From reading the code (not checked in game): HP-restoring and HP-draining consumables may get their amount doubled or quadrupled (name suffix \"+\"/\"++\") or halved or quartered (\"-\"/\"--\"), and about a quarter of the HP/MP consumables also inflict Poison, Curse or Stone when used (via the built-in relink object consumable_status, hooked into the item-use routine); changed items get a new name and a marked icon.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 101",
+      "helpSection": null,
+      "changelog": [
+        "Update 101"
+      ],
+      "notes": "New in page version 20260913; no Option Info section exists (the help text is unchanged from 20260531). Internally a new RandoOptions field right after weaponstat; no preset sets it (every preset has Vanilla).",
+      "inUrl": "always",
+      "urlOrder": 10,
+      "scalaClass": "aosrando.gui.ChoiceDefConsumableStat$",
+      "internalField": "YS.Ea"
+    },
+    {
+      "key": "itempool",
+      "label": "Item Pool",
+      "group": "Obscure",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Standard",
+          "label": "Standard",
+          "internal": "aosrando.RandoOptions$ItemPoolStandard$"
+        },
+        {
+          "value": "AllSouls",
+          "label": "AllSouls",
+          "internal": "aosrando.RandoOptions$ItemPoolAllSouls$",
+          "meaning": "[V] only souls lying around"
+        },
+        {
+          "value": "NoSouls",
+          "label": "NoSouls",
+          "internal": "aosrando.RandoOptions$ItemPoolNoSouls$",
+          "meaning": "[I] no souls in the random pickup pool (only the changelog line exists)"
+        }
+      ],
+      "default": "Standard",
+      "description": "Which pool of random equipment is placed around the castle. Standard = normal pool; AllSouls = everything lying around is souls; NoSouls added in Update 99.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Item Pool:\" - read that section for the original wording",
+      "helpSection": "Item Pool:",
+      "changelog": [
+        "Update 33",
+        "Update 99"
+      ],
+      "notes": "The help text predates NoSouls and still says only two choices exist.",
+      "inUrl": "only when != default",
+      "urlOrder": 11,
+      "scalaClass": "aosrando.gui.ChoiceDefItemPool$",
+      "internalField": "YS.Pa"
+    },
+    {
+      "key": "weight",
+      "label": "Item Weight",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "3.5",
+          "label": "3.5",
+          "internal": "aosrando.RandoOptions$ItemWeight35$"
+        },
+        {
+          "value": "3.0",
+          "label": "3.0",
+          "internal": "aosrando.RandoOptions$ItemWeight30$"
+        },
+        {
+          "value": "2.5",
+          "label": "2.5",
+          "internal": "aosrando.RandoOptions$ItemWeight25$"
+        },
+        {
+          "value": "2.0",
+          "label": "2.0",
+          "internal": "aosrando.RandoOptions$ItemWeight20$"
+        },
+        {
+          "value": "1.5",
+          "label": "1.5",
+          "internal": "aosrando.RandoOptions$ItemWeight15$"
+        },
+        {
+          "value": "1.0",
+          "label": "1.0",
+          "internal": "aosrando.RandoOptions$ItemWeight10$"
+        },
+        {
+          "value": "0",
+          "label": "0",
+          "internal": "aosrando.RandoOptions$ItemWeight0$"
+        }
+      ],
+      "default": "2.5",
+      "description": "How strongly better equipment is pushed toward later / more locked locations. 2.5 is the standard; lower values make strong gear earlier more likely; 0 disables weighting (fully random placement). Does not change which equipment exists.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Item Weight:\" - read that section for the original wording",
+      "helpSection": "Item Weight:",
+      "changelog": [
+        "Update 23",
+        "Update 25",
+        "Update 28"
+      ],
+      "notes": "Values are matched as exact strings: \"2.50\" or \"2\" do not parse and fall back to 2.5. Hard-coded 3.5 before Update 23, default 2.5 since Update 25.",
+      "inUrl": "always",
+      "urlOrder": 12,
+      "scalaClass": "aosrando.gui.ChoiceDefItemWeight$",
+      "internalField": "YS.jb"
+    },
+    {
+      "key": "grahm",
+      "label": "Grahm",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "BookSouls",
+          "label": "BookSouls",
+          "internal": "aosrando.RandoOptions$GrahmBookSouls$"
+        },
+        {
+          "value": "AllBosses",
+          "label": "AllBosses",
+          "internal": "aosrando.RandoOptions$GrahmAllBosses$"
+        },
+        {
+          "value": "SoulBossObjectives",
+          "label": "SoulBossObjectives",
+          "internal": "aosrando.RandoOptions$GrahmSoulBossObjectives$",
+          "meaning": "[I] details not documented (Update 58 only names it)"
+        },
+        {
+          "value": "NoCheck",
+          "label": "NoCheck",
+          "internal": "aosrando.RandoOptions$GrahmNoCheck$"
+        }
+      ],
+      "default": "BookSouls",
+      "description": "Requirement to get past Graham (true ending). BookSouls = standard book-soul check; AllBosses = all bosses must be beaten, books irrelevant; NoCheck = no requirement; SoulBossObjectives = combined book/boss objectives mode (Update 58).",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Grahm:\" - read that section for the original wording",
+      "helpSection": "Grahm:",
+      "changelog": [
+        "Update 32",
+        "Update 58"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 13,
+      "scalaClass": "aosrando.gui.ChoiceDefGrahm$",
+      "internalField": "YS.Sa"
+    },
+    {
+      "key": "kicker",
+      "label": "Kicker without Malphas",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$KickerVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$KickerPatched$"
+        }
+      ],
+      "default": "false",
+      "description": "Lets the Kicker soul be used without owning Malphas (vanilla blocks it). Logic ignores the extra movement.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Kicker without Malphas:\" - read that section for the original wording",
+      "helpSection": "Kicker without Malphas:",
+      "changelog": [
+        "Update 19"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 14,
+      "scalaClass": "aosrando.gui.CheckboxDefKicker$",
+      "internalField": "YS.Xa"
+    },
+    {
+      "key": "startshop",
+      "label": "Start with Shop",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$StartShopVanilla$"
+        },
+        {
+          "value": "Unlocked",
+          "label": "Unlocked",
+          "internal": "aosrando.RandoOptions$StartShopUnlocked$"
+        },
+        {
+          "value": "Unlocked30k",
+          "label": "Unlocked30k",
+          "internal": "aosrando.RandoOptions$StartShopUnlocked30k$",
+          "meaning": "[V] shop + 30k gold"
+        },
+        {
+          "value": "Unlocked3k",
+          "label": "Unlocked3k",
+          "internal": "aosrando.RandoOptions$StartShopUnlocked3k$",
+          "meaning": "[I] shop + 3k gold (not in help text)"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Unlocked = intro cutscene patched out and Hammer's shop available from the start; Unlocked30k additionally gives 30k gold.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Start with Shop:\" - read that section for the original wording",
+      "helpSection": "Start with Shop:",
+      "changelog": [
+        "Update 34"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 15,
+      "scalaClass": "aosrando.gui.ChoiceDefStartShop$",
+      "internalField": "YS.lb"
+    },
+    {
+      "key": "shopprice",
+      "label": "Shop Prices",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$ShopPriceVanilla$"
+        },
+        {
+          "value": "RandHV100k",
+          "label": "RandHV100k",
+          "internal": "aosrando.RandoOptions$ShopPriceRandHV100k$",
+          "meaning": "[V] high variance 1-100k"
+        },
+        {
+          "value": "RandHV10k",
+          "label": "RandHV10k",
+          "internal": "aosrando.RandoOptions$ShopPriceRandHV10k$",
+          "meaning": "[I] high variance, up to 10k"
+        },
+        {
+          "value": "RandHV2h2k",
+          "label": "RandHV2h2k",
+          "internal": "aosrando.RandoOptions$ShopPriceRandHV2H2K$",
+          "meaning": "[I] high variance 200-2k"
+        },
+        {
+          "value": "AllZero",
+          "label": "AllZero",
+          "internal": "aosrando.RandoOptions$ShopPriceRandAllZero$",
+          "meaning": "[I] everything free"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Randomizes shop prices. The help text only describes the high-variance mode (prices anywhere in 1-100k).",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Shop Prices:\" - read that section for the original wording",
+      "helpSection": "Shop Prices:",
+      "changelog": [
+        "Update 34"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 16,
+      "scalaClass": "aosrando.gui.ChoiceDefShopPrice$",
+      "internalField": "YS.ob"
+    },
+    {
+      "key": "shopSouls",
+      "label": "Shop Souls",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$ShopSoulsVanilla$"
+        },
+        {
+          "value": "2PerGroup",
+          "label": "2PerGroup",
+          "internal": "aosrando.RandoOptions$ShopSouls2Per$"
+        },
+        {
+          "value": "Half",
+          "label": "Half",
+          "internal": "aosrando.RandoOptions$ShopSoulsHalf$"
+        },
+        {
+          "value": "OnlySouls",
+          "label": "OnlySouls",
+          "internal": "aosrando.RandoOptions$ShopSoulsOnlySouls$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Puts purchasable souls in Hammer's shop. 2PerGroup = 2 souls in the starting shop plus 2 per shop upgrade; Half = half of the shop items are souls; OnlySouls = Hammer sells only souls.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Shop Souls:\" - read that section for the original wording",
+      "helpSection": "Shop Souls:",
+      "changelog": [
+        "Update 35",
+        "Update 36"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 17,
+      "scalaClass": "aosrando.gui.ChoiceDefShopSouls$",
+      "internalField": "YS.Za"
+    },
+    {
+      "key": "soulPrice",
+      "label": "Shop Souls Price",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "15k",
+          "label": "15k",
+          "internal": "aosrando.RandoOptions$ShopSoulPrice15k$"
+        },
+        {
+          "value": "5k",
+          "label": "5k",
+          "internal": "aosrando.RandoOptions$ShopSoulPrice5k$"
+        },
+        {
+          "value": "1.5k",
+          "label": "1.5k",
+          "internal": "aosrando.RandoOptions$ShopSoulPrice1_5k$"
+        },
+        {
+          "value": "500",
+          "label": "500",
+          "internal": "aosrando.RandoOptions$ShopSoulPrice500$"
+        }
+      ],
+      "default": "15k",
+      "description": "[I] Price of each soul sold in the shop (only relevant when Shop Souls != Vanilla). No help text.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 35, 61",
+      "helpSection": null,
+      "changelog": [
+        "Update 35",
+        "Update 61"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 18,
+      "scalaClass": "aosrando.gui.ChoiceDefShopSoulPrice$",
+      "internalField": "YS.cb"
+    },
+    {
+      "key": "startweap",
+      "label": "Starting Weapon",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$StartWeaponVanilla$"
+        },
+        {
+          "value": "RandLowMid",
+          "label": "RandLowMid",
+          "internal": "aosrando.RandoOptions$StartWeaponLowMid$"
+        },
+        {
+          "value": "RandMid",
+          "label": "RandMid",
+          "internal": "aosrando.RandoOptions$StartWeaponMid$"
+        },
+        {
+          "value": "RandHighTop",
+          "label": "RandHighTop",
+          "internal": "aosrando.RandoOptions$StartWeaponHighTop$"
+        },
+        {
+          "value": "RandTop",
+          "label": "RandTop",
+          "internal": "aosrando.RandoOptions$StartWeaponTop$"
+        },
+        {
+          "value": "RandAny",
+          "label": "RandAny",
+          "internal": "aosrando.RandoOptions$StartWeaponAny$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Start with a random weapon (Update 50). [I] Values pick the tier range it is drawn from (Vanilla = normal starting weapon).",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 50, 61",
+      "helpSection": null,
+      "changelog": [
+        "Update 50",
+        "Update 61"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 19,
+      "scalaClass": "aosrando.gui.ChoiceDefStartWeapon$",
+      "internalField": "YS.ib"
+    },
+    {
+      "key": "startarm",
+      "label": "Starting Armor",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$StartArmorVanilla$"
+        },
+        {
+          "value": "RandLow",
+          "label": "RandLow",
+          "internal": "aosrando.RandoOptions$StartArmorLow$"
+        },
+        {
+          "value": "RandMid",
+          "label": "RandMid",
+          "internal": "aosrando.RandoOptions$StartArmorMid$"
+        },
+        {
+          "value": "RandHigh",
+          "label": "RandHigh",
+          "internal": "aosrando.RandoOptions$StartArmorHigh$"
+        },
+        {
+          "value": "RandTop",
+          "label": "RandTop",
+          "internal": "aosrando.RandoOptions$StartArmorTop$"
+        },
+        {
+          "value": "RandAny",
+          "label": "RandAny",
+          "internal": "aosrando.RandoOptions$StartArmorAny$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Start with a random armor (Update 50). [I] Values pick the tier range it is drawn from.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 50, 61",
+      "helpSection": null,
+      "changelog": [
+        "Update 50",
+        "Update 61"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 20,
+      "scalaClass": "aosrando.gui.ChoiceDefStartArmor$",
+      "internalField": "YS.kb"
+    },
+    {
+      "key": "startacc",
+      "label": "Starting Accessory",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "None",
+          "label": "None",
+          "internal": "aosrando.RandoOptions$StartAccessoryNone$"
+        },
+        {
+          "value": "SoulEater",
+          "label": "SoulEater",
+          "internal": "aosrando.RandoOptions$StartAccessorySoulEater$"
+        },
+        {
+          "value": "ChaosRing",
+          "label": "ChaosRing",
+          "internal": "aosrando.RandoOptions$StartAccessoryChaosRing$"
+        },
+        {
+          "value": "RuneRing",
+          "label": "RuneRing",
+          "internal": "aosrando.RandoOptions$StartAccessoryRuneRing$"
+        },
+        {
+          "value": "RareRing",
+          "label": "RareRing",
+          "internal": "aosrando.RandoOptions$StartAccessoryRareRing$"
+        },
+        {
+          "value": "GoldRing",
+          "label": "GoldRing",
+          "internal": "aosrando.RandoOptions$StartAccessoryGoldRing$"
+        }
+      ],
+      "default": "None",
+      "description": "Start with the chosen accessory (Update 61). Since then Require All Souls no longer grants a Soul Eater ring automatically; use SoulEater here.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 61",
+      "helpSection": null,
+      "changelog": [
+        "Update 61"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 21,
+      "scalaClass": "aosrando.gui.ChoiceDefStartAccessory$",
+      "internalField": "YS.eb"
+    },
+    {
+      "key": "startyellow",
+      "label": "Starting Yellow Soul",
+      "group": "Obscure",
+      "type": "enum",
+      "values": [
+        {
+          "value": "None",
+          "label": "None",
+          "internal": "aosrando.RandoOptions$StartYellowSoulNone$"
+        },
+        {
+          "value": "Headhunter",
+          "label": "Headhunter",
+          "internal": "aosrando.RandoOptions$StartYellowSoulHeadhunter$"
+        }
+      ],
+      "default": "None",
+      "description": "[I] Start with the chosen yellow soul (only Headhunter offered). Probably one of the obscure tournament options from Update 65; only SGLive2024_Dracula uses it.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 65",
+      "helpSection": null,
+      "changelog": [
+        "Update 65"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 22,
+      "scalaClass": "aosrando.gui.ChoiceDefStartYellowSoul$",
+      "internalField": "YS.Ia"
+    },
+    {
+      "key": "souldrop",
+      "label": "Enemy Soul Drops",
+      "group": "Obscure",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Random",
+          "label": "Random",
+          "internal": "aosrando.RandoOptions$EnemySoulDropRandom$"
+        },
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$EnemySoulDropVanilla$"
+        }
+      ],
+      "default": "Random",
+      "description": "[I] Random (default) = which soul each enemy drops is randomized (long-standing rando behaviour); Vanilla = enemies keep their vanilla souls. Only SGLive2024_StatsEnemies sets Vanilla.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 12, 65",
+      "helpSection": null,
+      "changelog": [
+        "Update 12",
+        "Update 65"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 23,
+      "scalaClass": "aosrando.gui.ChoiceDefEnemySoulDrop$",
+      "internalField": "YS.Ma"
+    },
+    {
+      "key": "souldroprate",
+      "label": "Enemy Soul Drops Rate",
+      "group": "Obscure",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$EnemySoulDropRateVanilla$"
+        },
+        {
+          "value": "Always",
+          "label": "Always",
+          "internal": "aosrando.RandoOptions$EnemySoulDropRateAlways$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "[I] Always = an enemy always drops its soul. Only SGLive2024_Dracula uses it.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 11, 65",
+      "helpSection": null,
+      "changelog": [
+        "Update 11",
+        "Update 65"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 24,
+      "scalaClass": "aosrando.gui.ChoiceDefEnemySoulDropRate$",
+      "internalField": "YS.Na"
+    },
+    {
+      "key": "itemdroprate",
+      "label": "Enemy Item Drop Rate",
+      "group": "Obscure",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$EnemyItemDropRateVanilla$"
+        },
+        {
+          "value": "Boosted",
+          "label": "Boosted",
+          "internal": "aosrando.RandoOptions$EnemyItemDropRateBoosted$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "[I] Boosted = higher enemy item-drop chance (the boost was increased in Update 67). Only SGLive2024_Thief uses it.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 65, 67",
+      "helpSection": null,
+      "changelog": [
+        "Update 65",
+        "Update 67"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 25,
+      "scalaClass": "aosrando.gui.ChoiceDefEnemyItemDropRate$",
+      "internalField": "YS.La"
+    },
+    {
+      "key": "levelexp",
+      "label": "Level Exp",
+      "group": "Basic",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$LevelExpVanilla$"
+        },
+        {
+          "value": "Hard",
+          "label": "Hard",
+          "internal": "aosrando.RandoOptions$LevelExpHard$"
+        },
+        {
+          "value": "Casual",
+          "label": "Casual",
+          "internal": "aosrando.RandoOptions$LevelExpCasual$"
+        },
+        {
+          "value": "Lvl1",
+          "label": "Lvl1",
+          "internal": "aosrando.RandoOptions$LevelExpLvl1$"
+        },
+        {
+          "value": "BossLevels4",
+          "label": "BossLevels4",
+          "internal": "aosrando.RandoOptions$LevelExpBossLevels4$"
+        },
+        {
+          "value": "BossLevels6",
+          "label": "BossLevels6",
+          "internal": "aosrando.RandoOptions$LevelExpBossLevels6$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Changes the EXP curve. Casual / Hard aim for roughly level 25 / 15 at the EXP that normally gives level 20; Lvl1 disables levelling entirely. BossLevels4/BossLevels6 (Update 73) give levels only from bosses.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Level Exp:\" - read that section for the original wording",
+      "helpSection": "Level Exp:",
+      "changelog": [
+        "Update 25",
+        "Update 31",
+        "Update 73",
+        "Update 74"
+      ],
+      "notes": "BossLevels* are not in the help text. Per fusecv on Discord (#iron-soul line 3876): BossLevels4 = one level per 2 of the 8 pre-Graham boss kills (cap level 5); BossLevels6 = one level each for Final Guard, Big Golem, Headhunter, Death, Legion, Balore (cap level 7).",
+      "inUrl": "always",
+      "urlOrder": 26,
+      "scalaClass": "aosrando.gui.ChoiceDefLevelExp$",
+      "internalField": "YS.Ba"
+    },
+    {
+      "key": "telestart",
+      "label": "Teleport to Start(Left Trigger+Select)",
+      "group": "Basic",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$TeleportStartVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$TeleportStartEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "Hold L and press Select to teleport back to the starting room.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Teleport to Start:\" - read that section for the original wording",
+      "helpSection": "Teleport to Start:",
+      "changelog": [
+        "Update 37"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 27,
+      "scalaClass": "aosrando.gui.CheckboxDefTeleportStart$",
+      "internalField": "YS.Ta"
+    },
+    {
+      "key": "mapassist",
+      "label": "Map Assist",
+      "group": "Basic",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$MapAssistVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$MapAssistPatched$"
+        }
+      ],
+      "default": "false",
+      "description": "Reveals the full map and shows breakable walls (Devanj's \"noob\" patch, Update 32).",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Map Assist:\" - read that section for the original wording",
+      "helpSection": "Map Assist:",
+      "changelog": [
+        "Update 32"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 28,
+      "scalaClass": "aosrando.gui.CheckboxDefMapAssist$",
+      "internalField": "YS.Ra"
+    },
+    {
+      "key": "majctr",
+      "label": "Soul Compass",
+      "group": "Basic",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$MajorCounterVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$MajorCounterEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "Shows a number next to the HP bar with how many soul canisters and books remain in the current area.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Soul Compass:\" - read that section for the original wording",
+      "helpSection": "Soul Compass:",
+      "changelog": [
+        "Update 48",
+        "Update 49"
+      ],
+      "notes": "URL key \"majctr\" (internal MajorCounter). The IronSoul pastebin calls it \"Countdown\".",
+      "inUrl": "always",
+      "urlOrder": 29,
+      "scalaClass": "aosrando.gui.CheckboxDefMajorCounter$",
+      "internalField": "YS.hb"
+    },
+    {
+      "key": "chaos",
+      "label": "Chaos",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$ChaosVanilla$"
+        },
+        {
+          "value": "Double",
+          "label": "Double",
+          "internal": "aosrando.RandoOptions$ChaosDouble$"
+        },
+        {
+          "value": "Spiral",
+          "label": "Spiral",
+          "internal": "aosrando.RandoOptions$ChaosSpiral$",
+          "meaning": "[I] spiral attack pattern variant (formerly aos_chaos2sp.ips)"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Final-boss variant. Double = two Chaos bosses stacked on each other (looks the same, twice the attacks); Spiral = spiral variant added in Update 64.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Double Chaos:\" - read that section for the original wording",
+      "helpSection": "Double Chaos:",
+      "changelog": [
+        "Update 38",
+        "Update 64"
+      ],
+      "notes": "Replaced the old boolean URL key \"doublechaos\" in Update 64; doublechaos=... is ignored by the current parser (VERIFIED). Spiral was previously the external patch aos_chaos2sp.ips (fusecv thread, research/kemono/resp_448cff.json).",
+      "inUrl": "always",
+      "urlOrder": 30,
+      "scalaClass": "aosrando.gui.ChoiceDefChaos$",
+      "internalField": "YS.bb"
+    },
+    {
+      "key": "eyes",
+      "label": "Chaos Eyes",
+      "group": "Advanced",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$ChaosEyesVanilla$"
+        },
+        {
+          "value": "RespawnClassic",
+          "label": "RespawnClassic",
+          "internal": "aosrando.RandoOptions$ChaosEyesRespawnClassic$",
+          "meaning": "[I] destroyed Chaos eyes respawn"
+        },
+        {
+          "value": "RespawnFastWeak",
+          "label": "RespawnFastWeak",
+          "internal": "aosrando.RandoOptions$ChaosEyesRespawnFast$",
+          "meaning": "[I] eyes respawn faster but weaker"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Chaos eye respawn option (Update 80).",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 80",
+      "helpSection": null,
+      "changelog": [
+        "Update 80"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 31,
+      "scalaClass": "aosrando.gui.ChoiceDefChaosEyes$",
+      "internalField": "YS.ua"
+    },
+    {
+      "key": "bigtoss",
+      "label": "Big Toss Mode",
+      "group": "Obscure",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Disabled",
+          "label": "Disabled",
+          "internal": "aosrando.RandoOptions$BigTossOff$"
+        },
+        {
+          "value": "Enabled",
+          "label": "Enabled",
+          "internal": "aosrando.RandoOptions$BigTossEnabled$"
+        },
+        {
+          "value": "RandomMpBased",
+          "label": "RandomMpBased",
+          "internal": "aosrando.RandoOptions$BigTossRandomMpBased$",
+          "meaning": "[I] knockback strength randomized depending on MP"
+        }
+      ],
+      "default": "Disabled",
+      "description": "Enabled = all knockback from enemies is as strong as Balore's punch. RandomMpBased added in Update 78.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Big Toss:\" - read that section for the original wording",
+      "helpSection": "Big Toss:",
+      "changelog": [
+        "Update 54",
+        "Update 61",
+        "Update 78"
+      ],
+      "notes": "Was a checkbox (bigtoss=true/false) until it became a dropdown; \"true\"/\"false\" match no choice and parse to Disabled, so an old bigtoss=true link silently loses Big Toss (VERIFIED by parser test).",
+      "inUrl": "only when != default",
+      "urlOrder": 32,
+      "scalaClass": "aosrando.gui.ChoiceDefBigToss$",
+      "internalField": "YS.Aa"
+    },
+    {
+      "key": "reqallsouls",
+      "label": "Require All Souls Mode",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$RequireAllSoulsVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$RequireAllSoulsEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "The door to Chaos in the Chaotic Realm stays locked until the Chaos Ring location is collected, and that location only appears once every soul has been collected.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Require All Souls Mode:\" - read that section for the original wording",
+      "helpSection": "Require All Souls Mode:",
+      "changelog": [
+        "Update 47",
+        "Update 61"
+      ],
+      "notes": "The help text still says the mode gives a starting Soul Eater ring; Update 61 removed that (use startacc=SoulEater, as AreaRequireAllSouls does).",
+      "inUrl": "only when != default",
+      "urlOrder": 33,
+      "scalaClass": "aosrando.gui.CheckboxDefRequireAllSouls$",
+      "internalField": "YS.Qa"
+    },
+    {
+      "key": "soulGuaren",
+      "label": "One of Each Enemy Guarentees Soul Drop",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$SoulGuarenteeModeOff$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$SoulGuarenteeModeEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "For each enemy type one specific instance is chosen that always drops its soul. Enemy spawners are excluded.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"One of Each Enemy Guarentees Soul Drop:\" - read that section for the original wording",
+      "helpSection": "One of Each Enemy Guarentees Soul Drop:",
+      "changelog": [
+        "Update 54"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 34,
+      "scalaClass": "aosrando.gui.CheckboxDefSoulGuarenteeMode$",
+      "internalField": "YS.Ha"
+    },
+    {
+      "key": "dropOnce",
+      "label": "Drop Each Drop Slot Once Only Mode",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$DropOnceOnlyOff$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$DropOnceOnlyOn$"
+        }
+      ],
+      "default": "false",
+      "description": "Drop Once Only mode (Update 64), formerly the external patch aosrand_onedrop.ips (fusecv, 2024-05-02). [I] each enemy drop slot can only ever drop once.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 64, 66, 67",
+      "helpSection": null,
+      "changelog": [
+        "Update 64",
+        "Update 66",
+        "Update 67"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 35,
+      "scalaClass": "aosrando.gui.CheckboxDefDropOnceOnly$",
+      "internalField": "YS.Ka"
+    },
+    {
+      "key": "hidePickups",
+      "label": "Hide Pickups",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$HidePickupsOff$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$HidePickupsOn$"
+        }
+      ],
+      "default": "false",
+      "description": "Hide Pickups mode (Update 64), formerly the external patch aosrand_hidden_equiptment.ips which hid equipment pickups except books (fusecv thread, research/kemono/resp_448cff.json).",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 64",
+      "helpSection": null,
+      "changelog": [
+        "Update 64"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 36,
+      "scalaClass": "aosrando.gui.CheckboxDefHidePickups$",
+      "internalField": "YS.Oa"
+    },
+    {
+      "key": "noww",
+      "label": "Block Wrong Warp",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$BlockWrongWarpVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$BlockWrongWarpEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "Resets the game instead of performing a wrong warp into an unconnected room.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Block Wrong Warps:\" - read that section for the original wording",
+      "helpSection": "Block Wrong Warps:",
+      "changelog": [
+        "Update 47"
+      ],
+      "notes": "",
+      "inUrl": "only when != default",
+      "urlOrder": 37,
+      "scalaClass": "aosrando.gui.CheckboxDefBlockWrongWarp$",
+      "internalField": "YS.gb"
+    },
+    {
+      "key": "obfPickups",
+      "label": "Obfuscate Pickups",
+      "group": "Obscure",
+      "type": "bool",
+      "values": [
+        {
+          "value": "false",
+          "label": "unchecked",
+          "internal": "aosrando.RandoOptions$ObfuscatePickupsVanilla$"
+        },
+        {
+          "value": "true",
+          "label": "checked",
+          "internal": "aosrando.RandoOptions$ObfuscatePickupsEnabled$"
+        }
+      ],
+      "default": "false",
+      "description": "No visible in-game effect; makes it harder to read item locations out of the randomized ROM file.",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Obfuscate Pickups:\" - read that section for the original wording",
+      "helpSection": "Obfuscate Pickups:",
+      "changelog": [],
+      "notes": "Its introduction is not mentioned in the changelog.",
+      "inUrl": "only when != default",
+      "urlOrder": 38,
+      "scalaClass": "aosrando.gui.CheckboxDefObfuscatePickups$",
+      "internalField": "YS.db"
+    },
+    {
+      "key": "palette",
+      "label": "Palette Random",
+      "group": "Basic",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$PaletteVanilla$"
+        },
+        {
+          "value": "Mode1",
+          "label": "Mode1",
+          "internal": "aosrando.RandoOptions$PaletteMode1$"
+        },
+        {
+          "value": "Mode1.5",
+          "label": "Mode1.5",
+          "internal": "aosrando.RandoOptions$PaletteMode15$"
+        },
+        {
+          "value": "Mode2",
+          "label": "Mode2",
+          "internal": "aosrando.RandoOptions$PaletteMode2$"
+        },
+        {
+          "value": "Harsh",
+          "label": "Harsh",
+          "internal": "aosrando.RandoOptions$PaletteHarsh$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Area palette randomization. Mode1 = fixed hue shift per area (safest, fewest combinations); Mode1.5 = hue shift that varies per colour along a generated curve; Mode2 = also boosts/cuts saturation; Harsh = imitates the original, much harsher Mode2 (Update 56).",
+      "descriptionRef": "paraphrased from Option Info screen (bundle module 29 = research/fuse-data/logic-help.txt), section \"Palette Random:\" - read that section for the original wording",
+      "helpSection": "Palette Random:",
+      "changelog": [
+        "Update 42",
+        "Update 43",
+        "Update 56"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 39,
+      "scalaClass": "aosrando.gui.ChoiceDefPalette$",
+      "internalField": "YS.Ya"
+    },
+    {
+      "key": "music",
+      "label": "Music Pitch",
+      "group": "Basic",
+      "type": "enum",
+      "values": [
+        {
+          "value": "Vanilla",
+          "label": "Vanilla",
+          "internal": "aosrando.RandoOptions$MusicPitchVanilla$"
+        },
+        {
+          "value": "RandomSafe",
+          "label": "RandomSafe",
+          "internal": "aosrando.RandoOptions$MusicPitchSafe$"
+        },
+        {
+          "value": "RandomMedium",
+          "label": "RandomMedium",
+          "internal": "aosrando.RandoOptions$MusicPitchMedium$"
+        },
+        {
+          "value": "RandomExpanded",
+          "label": "RandomExpanded",
+          "internal": "aosrando.RandoOptions$MusicPitchExpanded$"
+        },
+        {
+          "value": "RandomHV",
+          "label": "RandomHV",
+          "internal": "aosrando.RandoOptions$MusicPitchHV$"
+        }
+      ],
+      "default": "Vanilla",
+      "description": "Music pitch randomization (Update 87; fusecv describes it as the audio counterpart of harsh palette rando). [I] Values are increasingly wide pitch ranges.",
+      "descriptionRef": "no Option Info section exists; summary compiled from changelog updates 87",
+      "helpSection": null,
+      "changelog": [
+        "Update 87"
+      ],
+      "notes": "",
+      "inUrl": "always",
+      "urlOrder": 40,
+      "scalaClass": "aosrando.gui.ChoiceDefMusicPitch$",
+      "internalField": "YS.Ca"
+    },
+    {
+      "key": "ui:romFile",
+      "label": "Drag rom here / Or select from file browser",
+      "group": "Landing",
+      "type": "file",
+      "values": [],
+      "default": "",
+      "description": "ROM input (drop zone + <input type=file>, multiple=false). Only acts when exactly one file is given.",
+      "notes": "File is read with FileReader into a fixed 0x800000-byte (8 MiB) buffer (truncated / zero-padded), checksummed, and the page switches to the options screen (pretty/fuse.js:5997-6016). Checksum mismatch only shows a warning.",
+      "inUrl": false
+    },
+    {
+      "key": "ui:loadLocalStorage",
+      "label": "Load From Local Storage",
+      "group": "Landing",
+      "type": "other",
+      "values": [],
+      "default": "",
+      "description": "Button shown on the landing page when localStorage had ANY key at page load; loads the ROM saved by \"Save To LocalStorage\".",
+      "notes": "See localStorage section.",
+      "inUrl": false
+    },
+    {
+      "key": "ui:saveLocalStorage",
+      "label": "Save To LocalStorage",
+      "group": "Header",
+      "type": "other",
+      "values": [],
+      "default": "",
+      "description": "Button on the options screen (only after the ROM came from a file). Clears localStorage and stores the ROM under \"aosrom2\".",
+      "notes": "Settings are NOT saved; only the ROM.",
+      "inUrl": false
+    },
+    {
+      "key": "ui:patchFormat",
+      "label": "Format: IPS / Relink Obj/Tar",
+      "group": "Patches",
+      "type": "enum",
+      "values": [
+        {
+          "value": "IPS",
+          "label": "IPS"
+        },
+        {
+          "value": "GRA",
+          "label": "Relink Obj/Tar"
+        }
+      ],
+      "default": "IPS",
+      "description": "Radio (name=\"patchtype\"). Chooses between IPS patch lists and relink objects. Disabled once any file has been added.",
+      "notes": "Header text: \"Warning: Adding external patches may cause problems. Use at your own risk.\" (pretty/fuse.js:5783-5841). Not in the share URL.",
+      "inUrl": false
+    },
+    {
+      "key": "ui:ipsBefore",
+      "label": "Before: (Drag here / Or select file)",
+      "group": "Patches",
+      "type": "file",
+      "values": [],
+      "default": "",
+      "description": "IPS mode: list of .ips files applied, in list order, to the clean ROM BEFORE randomization.",
+      "notes": "multiple=true; each entry shows the file name and an \"X\" remove link. Parsed by aosrando.IPSFile (supports RLE entries); unparsable files are logged and skipped (pretty/fuse.js:5587-5606, 6410-6412).",
+      "inUrl": false
+    },
+    {
+      "key": "ui:ipsAfter",
+      "label": "After: (Drag here / Or select file)",
+      "group": "Patches",
+      "type": "file",
+      "values": [],
+      "default": "",
+      "description": "IPS mode: list of .ips files applied to the randomized output AFTER randomization.",
+      "notes": "pretty/fuse.js:6964.",
+      "inUrl": false
+    },
+    {
+      "key": "ui:relinkObjects",
+      "label": "Relink Obj/Tar (Drag here / Or select file)",
+      "group": "Patches",
+      "type": "file",
+      "values": [],
+      "default": "",
+      "description": "GRA mode: ARM ELF relocatable .o objects, or .tar archives whose *.o members are used; sorted by name. Tar entries expand with +/-; individual members and whole entries removable with X.",
+      "notes": "Objects may carry #ident \"shared <id> <version>\" (only the highest version of each shared id is kept: \"Dropping duplicate share %s version %s\") and \"removable\" (per-member X shown). See research/sdk/readme.txt. Linked together with the 7 built-in relink objects (see other.builtInRelinkObjects). (pretty/fuse.js:5608-5641, 6413-6941)",
+      "inUrl": false
+    },
+    {
+      "key": "ui:randomize",
+      "label": "Randomize",
+      "group": "Footer",
+      "type": "other",
+      "values": [],
+      "default": "",
+      "description": "Generates the ROM; afterwards a \"Download\" link (blob URL, download=\"aosrand_<seed>.gba\") appears.",
+      "notes": "Not blocked by a checksum mismatch (VERIFIED: generation starts with the synthetic ROM and fails later inside the patcher). The spoiler (item placements) is printed to the browser console, there is no spoiler-log UI option.",
+      "inUrl": false
+    }
+  ],
+  "presets": {
+    "Normal": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "Vanilla",
+      "boss": "Vanilla",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "Beginner": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "Vanilla",
+      "boss": "Vanilla",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "Vanilla",
+      "shopSouls": "2PerGroup",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Casual",
+      "telestart": "false",
+      "mapassist": "true",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "SpicyNormal": {
+      "logic": "VeryRandom",
+      "nodupes": "true",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "Vanilla",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "1.5",
+      "grahm": "BookSouls",
+      "kicker": "true",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Hard",
+      "telestart": "true",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Mode2",
+      "music": "Vanilla"
+    },
+    "ExtraFastNormal": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "Vanilla",
+      "boss": "Vanilla",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "1.0",
+      "grahm": "NoCheck",
+      "kicker": "true",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "true",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "Area": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "AreaBeginner": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "Vanilla",
+      "shopSouls": "2PerGroup",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Casual",
+      "telestart": "false",
+      "mapassist": "true",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "AreaSpicy": {
+      "logic": "VeryRandom",
+      "nodupes": "true",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "1.5",
+      "grahm": "BookSouls",
+      "kicker": "true",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Hard",
+      "telestart": "true",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Mode2",
+      "music": "Vanilla"
+    },
+    "AreaAllBosses": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "AllBosses",
+      "kicker": "false",
+      "startshop": "Unlocked",
+      "shopprice": "Vanilla",
+      "shopSouls": "2PerGroup",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "AreaExtraFast": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "1.0",
+      "grahm": "NoCheck",
+      "kicker": "true",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "true",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "AreaExpert": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "true",
+      "panther": "NeverExists",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomNoLimit",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Lvl1",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Double",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "AreaRequireAllSouls": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "AlwaysRand",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "OnlySouls",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "SoulEater",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Double",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "true",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "DoorAllBossesEasy": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "DoorRandom",
+      "boss": "Vanilla",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "AllBosses",
+      "kicker": "true",
+      "startshop": "Unlocked",
+      "shopprice": "Vanilla",
+      "shopSouls": "2PerGroup",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "true",
+      "mapassist": "true",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "DoorAllBosses": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "DoorRandom",
+      "boss": "Vanilla",
+      "enemy": "RandomPM20",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "AllBosses",
+      "kicker": "true",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "2PerGroup",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "IronSoul": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Vanilla",
+      "backdash": "true",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Lvl1",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Spiral",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "true",
+      "hidePickups": "true",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "CopperSoul2024": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Vanilla",
+      "backdash": "true",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "RandLowMid",
+      "startarm": "RandMid",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "BossLevels6",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Spiral",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "true",
+      "hidePickups": "true",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "CopperSoul2026": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Vanilla",
+      "backdash": "true",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "RandomExcludeStarter",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "0",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "RandLowMid",
+      "startarm": "RandMid",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "BossLevels6",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Spiral",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "true",
+      "hidePickups": "true",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "SGLive2020": {
+      "logic": "AreaTechTiers",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "Vanilla",
+      "boss": "Vanilla",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "Vanilla",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "Tournament2021": {
+      "logic": "AreaTechTiers",
+      "nodupes": "false",
+      "panther": "Rand70Dup",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "SGLive2021": {
+      "logic": "AreaTechTiers",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "Tournament2022": {
+      "logic": "AreaTechTiers",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "Vanilla",
+      "startarm": "Vanilla",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Vanilla",
+      "music": "Vanilla"
+    },
+    "SGLive2022": {
+      "logic": "AreaTechTiers",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "Tournament2023": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "SoulBossObjectives",
+      "kicker": "false",
+      "startshop": "Unlocked30k",
+      "shopprice": "RandHV100k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "false",
+      "obfPickups": "false",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2023_Element": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "SoulBossObjectives",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Half",
+      "soulPrice": "1.5k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Casual",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2023_Backdash": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "Vanilla",
+      "backdash": "true",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Vanilla",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "BookSouls",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Half",
+      "soulPrice": "1.5k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "None",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2023_Magician": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "RandomElementOnly",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "AllSouls",
+      "weight": "2.5",
+      "grahm": "AllBosses",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Half",
+      "soulPrice": "15k",
+      "startweap": "RandMid",
+      "startarm": "RandMid",
+      "startacc": "ChaosRing",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "false",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2024_Dracula": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "RandomElementOnly",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "AllBosses",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Vanilla",
+      "soulPrice": "15k",
+      "startweap": "RandMid",
+      "startarm": "RandMid",
+      "startacc": "RuneRing",
+      "startyellow": "Headhunter",
+      "souldrop": "Random",
+      "souldroprate": "Always",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Spiral",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2024_Thief": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "RandomElementOnly",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "AllSouls",
+      "weight": "2.5",
+      "grahm": "SoulBossObjectives",
+      "kicker": "false",
+      "startshop": "Vanilla",
+      "shopprice": "RandHV10k",
+      "shopSouls": "OnlySouls",
+      "soulPrice": "15k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "RareRing",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Boosted",
+      "levelexp": "Vanilla",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2024_StatsEnemies": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "SoulBossObjectives",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Half",
+      "soulPrice": "1.5k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "SoulEater",
+      "startyellow": "None",
+      "souldrop": "Vanilla",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Casual",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2025_PartialEnemy": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "RandomPM20",
+      "enemystat": "RandomElementOnly",
+      "enemypartial": "HalfAreas",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "SoulBossObjectives",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Half",
+      "soulPrice": "5k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "GoldRing",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Casual",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Vanilla",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    },
+    "SGLive2025_StatSpiral": {
+      "logic": "AreaTechTiers2",
+      "nodupes": "false",
+      "panther": "FirstAlways",
+      "backdash": "false",
+      "area": "AreaRandom",
+      "boss": "Dead-endShuffle",
+      "enemy": "Vanilla",
+      "enemystat": "Random",
+      "enemypartial": "Normal",
+      "weaponstat": "Vanilla",
+      "consumstat": "Vanilla",
+      "itempool": "Standard",
+      "weight": "2.5",
+      "grahm": "SoulBossObjectives",
+      "kicker": "false",
+      "startshop": "Unlocked3k",
+      "shopprice": "RandHV10k",
+      "shopSouls": "Half",
+      "soulPrice": "5k",
+      "startweap": "RandLowMid",
+      "startarm": "RandLow",
+      "startacc": "GoldRing",
+      "startyellow": "None",
+      "souldrop": "Random",
+      "souldroprate": "Vanilla",
+      "itemdroprate": "Vanilla",
+      "levelexp": "Casual",
+      "telestart": "false",
+      "mapassist": "false",
+      "majctr": "true",
+      "chaos": "Spiral",
+      "eyes": "Vanilla",
+      "bigtoss": "Disabled",
+      "reqallsouls": "false",
+      "soulGuaren": "false",
+      "dropOnce": "false",
+      "hidePickups": "false",
+      "noww": "true",
+      "obfPickups": "true",
+      "palette": "Mode1.5",
+      "music": "Vanilla"
+    }
+  },
+  "presetOrder": [
+    "Normal",
+    "Beginner",
+    "SpicyNormal",
+    "ExtraFastNormal",
+    "Area",
+    "AreaBeginner",
+    "AreaSpicy",
+    "AreaAllBosses",
+    "AreaExtraFast",
+    "AreaExpert",
+    "AreaRequireAllSouls",
+    "DoorAllBossesEasy",
+    "DoorAllBosses",
+    "IronSoul",
+    "CopperSoul2024",
+    "CopperSoul2026",
+    "SGLive2020",
+    "Tournament2021",
+    "SGLive2021",
+    "Tournament2022",
+    "SGLive2022",
+    "Tournament2023",
+    "SGLive2023_Element",
+    "SGLive2023_Backdash",
+    "SGLive2023_Magician",
+    "SGLive2024_Dracula",
+    "SGLive2024_Thief",
+    "SGLive2024_StatsEnemies",
+    "SGLive2025_PartialEnemy",
+    "SGLive2025_StatSpiral"
+  ],
+  "localStorage": {
+    "keysRead": [
+      "aosrom",
+      "aosrom2"
+    ],
+    "keysWritten": [
+      "aosrom2"
+    ],
+    "aosrom": "Legacy ROM format (read only): one UTF-16 code unit per 2 ROM bytes, big-endian (hi byte = code unit >> 8). Tried first on load (pretty/fuse.js:5932-5947); VERIFIED: with both keys present aosrom wins.",
+    "aosrom2": "Current ROM format: chars[0..1] = length as two 15-bit halves (len = (c0&0x7FFF)<<15 | (c1&0x7FFF)); then the ROM as big-endian 16-bit words packed into 15-bit code units (MSB first), so every code unit is <= 0x7FFF (never a surrogate). 8 MiB ROM -> 4,473,927 chars. VERIFIED byte-exact: harness encodeAosrom2()/decodeAosrom2() reproduce the stored string of the page and round-trip. Writer pretty/fuse.js:6038-6067, reader 5948-5957. [I] This is the Update 24 Firefox-safe save format (the old format can contain lone UTF-16 surrogates, which corrupted the ROM).",
+    "saveBehaviour": "Save To LocalStorage calls localStorage.clear() (wipes every key of the origin) then setItem(\"aosrom2\", ...); a quota exception is swallowed.",
+    "loadBehaviour": "At page load: if localStorage.length > 0 (any key) the landing page shows \"Load From Local Storage\". Clicking it reads \"aosrom\" else \"aosrom2\"; if both missing nothing happens (state reset to base screen).",
+    "storageStates": {
+      "RomStorageNotFound": "no keys at load: Load hidden",
+      "RomStorageFound": "keys at load: Load shown; Save hidden on options screen",
+      "RomStorageReadFile": "ROM came from a file: Save shown",
+      "RomStorageSaved": "after saving: Save hidden"
+    },
+    "settingsPersisted": false,
+    "notes": "Only the ROM is persisted; option values, seed, view and patches are never written to storage. No sessionStorage/IndexedDB/cookies are used (grep VERIFIED)."
+  },
+  "other": {
+    "pageTitle": "Aria of Sorrow Randomizer 2",
+    "landingPage": [
+      "h2 \"Aria of Sorrow Randomizer 2\"",
+      "Disclaimer paragraph (pretty/fuse.js:5923): the page never uploads/downloads game data; output is generated locally from the user-supplied ROM",
+      "[Load From Local Storage]",
+      "h2 \"Drag rom here\" / \"Or select from file browser\" / <input type=file>",
+      "buttons Info (credits, module 28), FAQ (module 27), Option Info (module 29), Changelog (module 26) - each opens a text screen with \"<- Back\"",
+      "link \"Re-link patch information and examples\" -> https://aosrando.surge.sh/aos_relink_sdk_v1.zip"
+    ],
+    "optionsScreenOrder": [
+      "[CHECKSUM MISMATCH warning]",
+      "[Save To LocalStorage]",
+      "[version mismatch warning]",
+      "Seed: <input> [Roll New]",
+      "Preset: <select>",
+      "View: Overview Basic Advanced Obscure Patches",
+      "option rows \"<Label>: <select|checkbox>\" in option order, filtered by view (or the patch section)",
+      "Share Link: <a href=URL>URL</a>",
+      "[Randomize]",
+      "[Download]"
+    ],
+    "romChecksum": {
+      "algorithm": "n = 0x12345678; for i in 0..len-1: n = (n + (1 + signedByte[i]) * (1 + i)) | 0  (int32, Math.imul); pretty/fuse.js:5421-5436 (ue(), expected value Ce().OQ set by se() at 5421)",
+      "expected": -1899898863,
+      "expectedHex": "0x8EC1D811",
+      "bufferSize": 8388608,
+      "onMismatch": "shows \"CHECKSUM MISMATCH\" / \"Loaded rom may be corrupt, please load a clean rom\" but everything stays usable",
+      "verification": "VERIFIED end-to-end: harness syntheticRomMatchingChecksum() builds a garbage 8 MiB buffer solved to this checksum and the banner disappears"
+    },
+    "builtInRelinkObjects": [
+      "engine_platform_register (module 21)",
+      "entity_snap_ground (module 22)",
+      "name_popup_reset (module 23)",
+      "engine_pickup_reserve (module 20)",
+      "enemy_mintaur_fake_out (module 18)",
+      "enemy_nemesis_fix (module 19)",
+      "consumable_status (module 17, new in 20260913)"
+    ],
+    "spoilerLog": "No UI toggle exists. During Randomize the core prints \"Seed: N\", \"With rush/Without rush\", \"Placed <Item> at <Area> - <Location>\" and \"placed item: <hex id> at item_<hex>\" lines to the browser console (VERIFIED in jsdom). Changelog Update 4 mentions leaving the spoiler log on, which refers to this console output.",
+    "settingsCaseClass": "aosrando settings object \"YS\" (RandoOptions) has 42 fields: Ga = seed, then one field per option (see options[].internalField).",
+    "betaBuild": "fusecv announced https://aosrando.surge.sh/beta/ for test builds (Discord #iron-soul line 3876); share links built there point to /beta/ because the base is location.href. The bundle documented here (page version 20260913) is the build served under /beta/.",
+    "presetSource": "Presets: list jt().sz built in pretty/fuse.js:1395-1644 (kH(new _H,\"Name\",this.field)). IronSoul=this.xc (1495), CopperSoul2024=this.nc = IronSoul with startarm=RandMid, levelexp=BossLevels6 (1498), CopperSoul2026=this.qF = CopperSoul2024 with weaponstat=RandomExcludeStarter (1500)."
+  }
+}

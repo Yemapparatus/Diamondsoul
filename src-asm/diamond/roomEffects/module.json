@@ -1,0 +1,6 @@
+{
+  "module": "roomEffects",
+  "main": "room_effects.asm",
+  "hook": "rm_frame",
+  "description": "Windy / bouncy boss arenas: a port of the room modifiers of Xanthus's Castlevania: Aria of Sorrow Reprise (aos_patches, no licence; third-party-derived, built into vendor/diamond/roomEffects.json), gated to the boss fight by the core's boss context"
+}

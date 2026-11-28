@@ -1,0 +1,6 @@
+{
+  "module": "doubleHeadhunter",
+  "main": "double_headhunter.asm",
+  "hook": "dh_frame",
+  "description": "Double Headhunter (experimental): after Headhunter's intro (or once she is below half HP) a second Headhunter materialises with a share of her HP; a last-one-standing gate on Create_BossOrb and SpawnSoulForBoss (BL + trampoline each) holds the reward back while another Headhunter is up, so one orb and one soul appear after both"
+}

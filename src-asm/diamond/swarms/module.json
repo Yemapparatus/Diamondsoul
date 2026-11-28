@@ -1,0 +1,6 @@
+{
+  "module": "swarms",
+  "main": "swarms.asm",
+  "hook": "sw_frame",
+  "description": "Swarm director: once a boss fight runs (and the boss is up), places one vanilla Ghost / Winged Skeleton / Medusa Head / Zombie spawner with Load_Entity, keeps its children at most at the set number and the room's free entity slots above the reserve, and stops (clearing the swarm) at the killing blow; graphics are pre-loaded high in OBJ VRAM and the room palette is checked first"
+}

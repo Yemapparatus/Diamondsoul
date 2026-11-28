@@ -1,0 +1,5 @@
+{
+  "module": "jbx",
+  "main": "jbx.asm",
+  "description": "JB-X (after fusecv's JB-X patch; our own code): an 8-byte stub at the end of LoadRoomEntities (0x0800F71C) places a spawner in each allowed room; 30 updates later it notes Soma's position, 120 more and it becomes Julius there (no intro), with our own on-damaged callback; a kill is saved in spare explored-map bits. His own stats (when Fuse rolled the enemy stats): a private enemy record instead of record 0x6E through three more sites (0x0806B7F4, 0x080D00B4, the string pointer 0x08508574), written only then. No frame hook: hook index 12 is the module's bit of the core's hook-off mask; the core's global kill switch also stops it"
+}

@@ -1,0 +1,5 @@
+aos-vendor-stub:palette symphony-of-the-colors-alt
+Public-build stand-in for vendor/palettes/symphony-of-the-colors-alt.ips ("Symphony of the Colors (Masked Dedede’s version)",
+a palette mod by Masked Dedede, based on v1.0 by JonataGuitar). It contains no third-party material and is
+deliberately not an IPS patch: src/engines/palette recognises the marker above and reports that the patch is not
+included in this build.

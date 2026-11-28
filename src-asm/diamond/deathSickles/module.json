@@ -1,0 +1,5 @@
+{
+  "module": "deathSickles",
+  "main": "death_sickles.asm",
+  "description": "Hard-mode Death: the period masks of the homing-sickle spawn in Death's first form (FUN_080BE608). No code, no RAM, no hook: only the expected vanilla instructions; the engine writes the option-dependent immediates"
+}

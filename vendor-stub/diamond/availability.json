@@ -1,0 +1,6 @@
+{
+ "note": "Public-build placeholder (vendor-stub): no third-party-derived DiamondSoul module is included.",
+ "modules": {
+  "roomEffects": "stub"
+ }
+}

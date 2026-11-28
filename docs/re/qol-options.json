@@ -1,0 +1,4819 @@
+{
+  "qolVersion": "2025/09/01 (latest in-app changelog entry; no version string in the app). Bundle assets/index-BvE3OyEr.js (Vite + React 19.1.0), page title \"CopperSoul QoL Patch\"; tracker download link ./tracker/1.1/coppersoul_tracker_1.1.zip (tracker 1.1).",
+  "generatedBy": "node tools/re/qol-build-options.js (runtime data from tools/re/qol-harness.js; annotations in the builder)",
+  "input": {
+    "expects": "either",
+    "validation": "none - the app computes CRC32 (IEEE) of whatever file is loaded and only displays it (lowercase hex, no zero padding); no size/header/checksum check, no rejection.",
+    "expectedCrc32": "35536183 (Castlevania - Aria of Sorrow (USA), unpatched; stated in the \"Patch order\" help, research/pretty/qol.js:12383-12385)",
+    "notes": "Designed for a vanilla USA ROM OR one already patched by Fuse's randomizer with the CopperSoul preset (order does not matter; only the naming-screen corner graphics differ). Other randomizer settings / ROM hacks: explicitly \"no guarantee\". The patcher writes into a copy of the loaded bytes at fixed GBA addresses plus two bump-allocated free-space pools (code at 0x08113DF0 = former German bestiary flavor text; data at 0x087AC000, right after Fuse's RomAllocator end 0x087ABFFF); the output is the same size as the input (no expansion; writes past the end of a short file are silently dropped by the Uint8Array). Intersection with docs/re/fuse-rom-usage.json found 0 overlapping ranges (synthetic traces on both sides; see romOverlapWithFuse)."
+  },
+  "output": {
+    "filename": "<loaded file name with \"_(csqol)\" inserted before the last extension>, e.g. \"aos.gba\" -> \"aos_(csqol).gba\"; a name without extension is kept unchanged (\"noext\" -> \"noext\"); initial placeholder \"aos_csqol.gba\" (unused because Download is disabled until a ROM is loaded).",
+    "notes": "Full patched ROM (not an IPS/BPS), Blob type application/octet-stream, downloaded via a temporary <a download>. Every output also carries the patch signature: text \"https://coppersoulqol.surge.sh/            patch applied.\" in the 0x087AC000 pool and the \"Select Data\" description pointer at 0x08507888 redirected to it (constructor #x2, research/pretty/qol.js:10725-10731)."
+  },
+  "sections": [
+    {
+      "name": "ROM",
+      "uiHeading": null,
+      "optionKeys": [
+        "rom"
+      ]
+    },
+    {
+      "name": "Preset",
+      "uiHeading": null,
+      "optionKeys": [
+        "preset",
+        "action:reset"
+      ]
+    },
+    {
+      "name": "Config",
+      "uiHeading": "Config",
+      "optionKeys": [
+        "muteBGM"
+      ]
+    },
+    {
+      "name": "Pre-game",
+      "uiHeading": "Pre-game",
+      "optionKeys": [
+        "character",
+        "showStartingStats",
+        "startingStats.hp",
+        "startingStats.mp",
+        "startingStats.strength",
+        "startingStats.constitution",
+        "startingStats.intelligence",
+        "startingStats.luck",
+        "action:resetStats"
+      ]
+    },
+    {
+      "name": "General",
+      "uiHeading": "General",
+      "optionKeys": [
+        "enableSuspendsWithoutSaving",
+        "enableSaveHealOncePerArea",
+        "enableBossKillGearReset",
+        "enableAutoConsumeDuplicates",
+        "enableDisableEquipping",
+        "enableAllBosses",
+        "enableAutoEquipItems",
+        "equipmentBans",
+        "soulBans",
+        "minaHeal",
+        "hammerShop",
+        "enableIngameTracker"
+      ]
+    },
+    {
+      "name": "Save modifiers",
+      "uiHeading": "Save modifiers",
+      "optionKeys": [
+        "enableDownToSave",
+        "enableSoftcore",
+        "enableHODQuicksave"
+      ]
+    },
+    {
+      "name": "Extra",
+      "uiHeading": "Extra",
+      "optionKeys": [
+        "enableWeaponBox",
+        "enableRevealBestiary",
+        "enableDoppelganger",
+        "action:download"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "rom",
+      "label": "DRAG ROM FILE OR CLICK HERE TO LOAD FROM FILE",
+      "section": "ROM",
+      "type": "other",
+      "values": [
+        "any file (read as ArrayBuffer)"
+      ],
+      "default": null,
+      "description": "Drop zone text switches from the \"load\" prompt to \"ROM LOADED\" and the CRC32 of the loaded file is shown under it.",
+      "descriptionSource": null,
+      "dependsOn": null,
+      "notes": "No validation of size, header or checksum: CRC32 (IEEE 802.3 polynomial, function Jn) is only DISPLAYED, as lowercase hex without zero padding. \"Reset settings\" keeps the loaded ROM. The download button is disabled while no ROM is loaded.",
+      "uiControl": "drop zone div.rom-reader (click opens hidden <input type=file>; drag&drop accepted)",
+      "reducerAction": "loadROM",
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:10869-10882 (Jn CRC32), 10884-10946 (th drop zone), 13238-13241 (loadROM reducer), 11857-11861 (download button disabled when rom.length===0)",
+      "status": "VERIFIED (runtime e2e: drop event -> \"ROM LOADED\", \"CRC32:4e855709\" for the synthetic buffer)",
+      "romFootprint": [
+        {
+          "patcherMethod": "(constructor)",
+          "measuredInRun": "baseline (no options): constructor only",
+          "inPlace": [
+            "0x08507888+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 61,
+              "from": "0x87AC000",
+              "to": "0x87AC03D"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "preset",
+      "label": "Preset",
+      "section": "Preset",
+      "type": "enum",
+      "values": [
+        {
+          "value": 0,
+          "label": "-----"
+        },
+        {
+          "value": 1,
+          "label": "CopperSoul"
+        },
+        {
+          "value": 2,
+          "label": "IronSoul"
+        }
+      ],
+      "default": 0,
+      "description": null,
+      "descriptionSource": null,
+      "dependsOn": null,
+      "notes": "Changing the select dispatches setPreset; a useEffect keyed on preset then dispatches {setting:\"set\", value:{...aa(), <preset fields>}} which REPLACES every option (character -> Soma, stats -> Soma vanilla, all flags/bans not in the preset -> default) but keeps muteBGM, rom, outFile, checksum. Selecting \"-----\" (0) changes nothing else. Re-selecting the preset that is already shown does nothing (effect only fires on change) - choose \"-----\" first to re-apply. Manual edits after choosing a preset do not reset the dropdown. preset is NOT encoded in the share URL; loading any URL starts with preset 0.",
+      "uiControl": "select.preset-dropdown",
+      "reducerAction": "setPreset",
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:9309-9312 (ei enum), 11126-11146 (select), 13242-13245 (setPreset), 13480-13534 (preset effect)",
+      "status": "VERIFIED (runtime probes presetThenToggle / reselectSamePresetReapplies=false / selectDashesKeepsSettings)",
+      "romFootprint": []
+    },
+    {
+      "key": "action:reset",
+      "label": "Reset settings",
+      "section": "Preset",
+      "type": "other",
+      "values": [
+        "click"
+      ],
+      "default": null,
+      "description": null,
+      "descriptionSource": null,
+      "dependsOn": null,
+      "notes": "Dispatches {setting:\"reset\"} -> state = {...state, ...aa()}: every option back to default including preset=0, character=Soma, stats; muteBGM is re-read from localStorage (so it survives); the loaded ROM is kept.",
+      "uiControl": "button.reset-settings-button \"Reset settings\"",
+      "reducerAction": "reset",
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:11147-11155, 13230-13233, 13199-13226",
+      "status": "VERIFIED (runtime probe afterReset: query \"\", preset 0; muteBGM.survivesReset=true)",
+      "romFootprint": []
+    },
+    {
+      "key": "muteBGM",
+      "label": "Mute BGM",
+      "section": "Config",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "descriptionSource": null,
+      "dependsOn": null,
+      "notes": "Persisted in localStorage key \"muteBGM\" (string \"true\"/\"false\"), NOT in the share URL. Initial value is JSON.parse(localStorage.getItem(\"muteBGM\")), i.e. null when never set (treated as false). Survives Reset settings and presets. Patch: overwrites the 36 BGM entries (indices BGM_START_INDEX..BGM_END_INDEX) of the sound table at 0x0827CD38 + 8*i with a pointer to a null sound (xA.NULL = 0x0827DCB0); BGM_START_INDEX = BGM_CLOCK_TOWER = 1, BGM_END_INDEX = 36.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleMuteBGM",
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:11158-11171, 13193-13198, 13299-13305, 9805-9810, 9535 ($1 sound-table constants), 9538 (xA)",
+      "status": "VERIFIED (runtime probe muteBGM; write log: 36 x 4-byte writes 0x0827CD40..0x0827CE5B)",
+      "romFootprint": [
+        {
+          "patcherMethod": "muteBGM",
+          "measuredInRun": "muteBGM",
+          "inPlace": [
+            "0x0827CD40+4",
+            "0x0827CD48+4",
+            "0x0827CD50+4",
+            "0x0827CD58+4",
+            "0x0827CD60+4",
+            "0x0827CD68+4",
+            "0x0827CD70+4",
+            "0x0827CD78+4",
+            "0x0827CD80+4",
+            "0x0827CD88+4",
+            "0x0827CD90+4",
+            "0x0827CD98+4",
+            "0x0827CDA0+4",
+            "0x0827CDA8+4",
+            "0x0827CDB0+4",
+            "0x0827CDB8+4",
+            "0x0827CDC0+4",
+            "0x0827CDC8+4",
+            "0x0827CDD0+4",
+            "0x0827CDD8+4",
+            "0x0827CDE0+4",
+            "0x0827CDE8+4",
+            "0x0827CDF0+4",
+            "0x0827CDF8+4",
+            "0x0827CE00+4",
+            "0x0827CE08+4",
+            "0x0827CE10+4",
+            "0x0827CE18+4",
+            "0x0827CE20+4",
+            "0x0827CE28+4",
+            "0x0827CE30+4",
+            "0x0827CE38+4",
+            "0x0827CE40+4",
+            "0x0827CE48+4",
+            "0x0827CE50+4",
+            "0x0827CE58+4"
+          ],
+          "freeSpace": {},
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "character",
+      "label": "Play as",
+      "section": "Pre-game",
+      "type": "enum",
+      "values": [
+        {
+          "value": 0,
+          "label": "Soma Cruz (default)"
+        },
+        {
+          "value": 1,
+          "label": "Shanoa"
+        }
+      ],
+      "default": 0,
+      "description": "Shanoa mode, an Aria of Sorrow / Order of Ecclesia hybrid. Summary: MP works as stamina; attacks cost MP; most weapons can spend MP to cancel the attack animation by pressing attack again; red souls share a cooldown; attacks can always be backdash-cancelled; backdashes can be crouch-cancelled. Details: lower HP/MP/CON at start; passive MP regen 1 MP/frame (2 with Rune Ring); Wooden Golem keeps its own regen, at 3x the vanilla rate, independent of the passive regen; every MP-consuming action halts passive regen for 48 frames (reset, not stacked; a continuous drain such as bat form keeps it pinned at 48) while Wooden Golem still regenerates; weapon attack/cancel MP costs per table, shown in weapon descriptions; red-soul cooldown per table, shown in soul descriptions; MP bar green = red souls ready, orange/yellow = cooling down, white = fewer than 15 frames left; Rune Ring halves cooldowns, Chaos Ring removes them, Arc Demon resets the cooldown to 0 when you are hit; hearts restore MP and shorten the cooldown; Giant Bat nerf - MP is clamped to 27 while in bat form (cost unchanged; also re-clamped after leaving the pause menu); with a familiar soul active (Alastor, Big Golem, Cagnazzo, Creaking Skull, Imp, Shadow Knight) damage dealt restores damage/32 MP.",
+      "descriptionSource": "paraphrase of extra-info \"Play as Shanoa\" (enum l1.PATCHER_PLAY_AS = 21); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "setCharacter also REPLACES startingStats: Soma -> 320/80/10/12/11/9, Shanoa -> HP 280, MP 50, STR 10, CON 0, INT 11, LUK 9 (manual stat edits are lost). Share URL param ch=1 for Shanoa (ch omitted for Soma); a URL with ch=1 but no st keeps Soma stats (the UI never produces that). Patch playAsShanoa(): 87 graphics blobs (s2, 387,776 bytes in 8 KiB/2 KiB/other chunks at 0x081604A8..0x0865006B; Soma sprite/portrait data replaced), a 16-colour pause-portrait palette at 0x082097D8, Soma voice entries muted/replaced in the sound table, weapon/red-soul/accessory description texts rewritten with costs, MP/cooldown engine hooks (code in the 0x08113DF0 pool, tables in the 0x087AC000 pool: weapon cost pairs, red-soul cooldown u16 table, familiar-soul flags). Hidden sub-option: playAsShanoa(n) has a boolean parameter that, when true, stops after the graphics/palette writes (cosmetic-only Shanoa); the UI always calls it with no argument (false), so it is unreachable from the site.",
+      "uiControl": "select (no class)",
+      "reducerAction": "setCharacter",
+      "urlParam": "ch",
+      "helpEnum": "PATCHER_PLAY_AS",
+      "evidence": "research/pretty/qol.js:11174-11194 (select), 9772-9775 (dt enum), 13246-13253 (setCharacter), 13176-13191 ($n Shanoa defaults), 10167-10700 (playAsShanoa), 9433-9521 (s2 blobs), 9522-9533 (h constants/tables)",
+      "status": "VERIFIED (runtime: selectShanoa probe -> st=0GAEyAAoAAAALAAkA&ch=1; write log 393,623 changed bytes)",
+      "romFootprint": [
+        {
+          "patcherMethod": "playAsShanoa",
+          "measuredInRun": "character=Shanoa (+Shanoa default stats)",
+          "inPlace": [
+            "0x0801955A+4",
+            "0x08019580+4",
+            "0x080197F0+4",
+            "0x0801997C+4",
+            "0x0801BEB8+2",
+            "0x0801BEE2+4",
+            "0x0801C57C+4",
+            "0x08021834+4",
+            "0x08021BE2+26",
+            "0x08021C0E+4",
+            "0x0802DE82+4",
+            "0x0802DF4C+4",
+            "0x08032304+2",
+            "0x08043BEC+4",
+            "0x0806BABA+4",
+            "0x080F502A+34",
+            "0x081604A8+8192",
+            "0x081624AC+8192",
+            "0x081644B0+8192",
+            "0x081664B4+8192",
+            "0x081684B8+8192",
+            "0x0816A4BC+8192",
+            "0x0816C4C0+8192",
+            "0x0816E4C4+8192",
+            "0x081704C8+8192",
+            "0x081724CC+8192",
+            "0x081744D0+8192",
+            "0x081764D4+8192",
+            "0x081784D8+8192",
+            "0x0817A4DC+8192",
+            "0x0817C4E0+8192",
+            "0x0817E4E4+8192",
+            "0x081804E8+8192",
+            "0x081824EC+8192",
+            "0x081844F0+8192",
+            "0x081864F4+8192",
+            "0x081884F8+8192",
+            "0x0818E504+8192",
+            "0x08190508+8192",
+            "0x0819250C+8192",
+            "0x08194510+8192",
+            "0x08196514+8192",
+            "0x08198518+8192",
+            "0x0819A51C+8192",
+            "0x0819C520+8192",
+            "0x0819E524+8192",
+            "0x081A0528+8192",
+            "0x081A252C+8192",
+            "0x081A4530+8192",
+            "0x081A6534+8192",
+            "0x081AA53C+2048",
+            "0x081AAD40+2048",
+            "0x081AB544+2048",
+            "0x081ABD48+2048",
+            "0x081AC54C+2048",
+            "0x081ACD50+2048",
+            "0x081AD554+2048",
+            "0x081ADD58+2048",
+            "0x081AE55C+2048",
+            "0x081AED60+2048",
+            "0x081AF564+2048",
+            "0x081AFD68+2048",
+            "0x081B056C+2048",
+            "0x081B0D70+2048",
+            "0x081B1574+2048",
+            "0x081B1D78+2048",
+            "0x081B257C+2048",
+            "0x081B2D80+2048",
+            "0x081B3584+2048",
+            "0x081B3D88+2048",
+            "0x081B458C+2048",
+            "0x081B4D90+2048",
+            "0x081B5594+2048",
+            "0x081B5D98+2048",
+            "0x081B659C+2048",
+            "0x081B6DA0+2048",
+            "0x081B75A4+2048",
+            "0x081B7DA8+2048",
+            "0x081B85AC+2048",
+            "0x081B8DB0+2048",
+            "0x081B95B4+2048",
+            "0x081B9DB8+2048",
+            "0x081BA5BC+2048",
+            "0x081BADC0+2048",
+            "0x081BB5C4+2048",
+            "0x081BBDC8+2048",
+            "0x081BC5CC+2048",
+            "0x081BCDD0+2048",
+            "0x081BD5D4+2048",
+            "0x081BDDD8+2048",
+            "0x081BE5DC+2048",
+            "0x081BEDE0+2048",
+            "0x081BF5E4+2048",
+            "0x081BFDE8+2048",
+            "0x081C05EC+2048",
+            "0x081C0DF0+2048",
+            "0x081D00E4+2048",
+            "0x081DB13C+2048",
+            "0x082097D8+32",
+            "0x08264E80+2428",
+            "0x0827D420+4",
+            "0x0827D428+4",
+            "0x0827D9B8+4",
+            "0x0827D9C0+4",
+            "0x0827D9C8+4",
+            "0x0827D9D0+4",
+            "0x0827D9D8+4",
+            "0x0827D9E0+4",
+            "0x0827D9E8+4",
+            "0x0827D9F0+4",
+            "0x0827D9F8+4",
+            "0x0827DA00+4",
+            "0x0827DA08+4",
+            "0x0827DA10+4",
+            "0x0827DA18+4",
+            "0x0827DA20+4",
+            "0x0827DA28+4",
+            "0x0827DA30+4",
+            "0x0827DA38+4",
+            "0x0827DA40+4",
+            "0x0827DA48+4",
+            "0x0827DA50+4",
+            "0x0827DA58+4",
+            "0x0827DA60+4",
+            "0x0827DA68+4",
+            "0x0827DA70+4",
+            "0x0827DA78+4",
+            "0x0827DA80+4",
+            "0x0827DA90+4",
+            "0x0827DA98+4",
+            "0x0827DAA0+4",
+            "0x0827DAA8+4",
+            "0x08507128+236",
+            "0x085072B8+4",
+            "0x085072C8+220",
+            "0x08507430+4",
+            "0x0850744C+4",
+            "0x085C1858+4376",
+            "0x085C3530+976",
+            "0x085C41E4+988",
+            "0x0864F7EC+2176"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 664,
+              "from": "0x8113DF0",
+              "to": "0x81140A0"
+            },
+            "dacoEndROM": {
+              "bytes": 5943,
+              "from": "0x87AC040",
+              "to": "0x87AD77C"
+            }
+          },
+          "ramLiterals": [
+            "0x02000000",
+            "0x0200001E",
+            "0x02000044",
+            "0x02000580",
+            "0x02000582",
+            "0x02013144",
+            "0x02013268",
+            "0x02013398",
+            "0x02017BE0",
+            "0x02030401",
+            "0x02030404",
+            "0x03000000",
+            "0x03000003",
+            "0x03002AEE",
+            "0x04000000",
+            "0x04000004",
+            "0x0400002F",
+            "0x0400004F"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "showStartingStats",
+      "label": "Starting stats (Edit/Lock button)",
+      "section": "Pre-game",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": null,
+      "descriptionSource": null,
+      "dependsOn": null,
+      "notes": "UI-only lock. While false the stat inputs are wrapped in .disabled (CSS: opacity .4/.1, pointer-events:none). Not persisted, not in the URL, has no patch effect.",
+      "uiControl": "button.edit-stats-button \"Edit\"/\"Lock\"",
+      "reducerAction": "toggleShowStartingStats",
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:11205-11213, 13295-13298; css .patcher-form .disabled{pointer-events:none}",
+      "status": "VERIFIED (runtime: editButtonText \"Lock\" after click)",
+      "romFootprint": []
+    },
+    {
+      "key": "startingStats.hp",
+      "label": "HP",
+      "section": "Pre-game",
+      "type": "number",
+      "values": {
+        "min": 1,
+        "max": 30000,
+        "step": "integer (stored as u16; fractional input truncated by &0xFFFF)",
+        "htmlMinMax": "none (clamped in reducer)"
+      },
+      "default": 320,
+      "defaultShanoa": 280,
+      "description": "Sets the stats a new game starts with (click Edit to change). Values are capped to avoid overflow. If the stats stay vanilla the starting-stat code is not touched.",
+      "dependsOn": "showStartingStats (UI lock); character (defaults)",
+      "notes": "Reducer updateStat: Number(value); min 1; max 30000. Whole stats block is URL param st (12 bytes = 6 x u16 LE in order hp, mp, str, con, int, luk) and is only emitted/patched when it differs from Soma vanilla (320/80/10/12/11/9) - so Shanoa defaults always patch. Patch setStartingStat: 12-byte table in the 0x087AC000 pool, code edit 0x08033DB8 (18 B) + pointer at 0x08033DD0.",
+      "evidence": "research/pretty/qol.js:11214-11322 (inputs), 13254-13279 (updateStat clamps), 13102-13175 (E1 stats class), 9793-9804 (setStartingStat)",
+      "status": "VERIFIED (runtime probes hpClampHigh=30000, hpClampLow=1, strClampHigh=9999, conClampHigh=30000, conClampLow=0)",
+      "uiControl": "input[type=number]",
+      "reducerAction": "updateStat",
+      "urlParam": "st",
+      "romFootprint": [
+        {
+          "patcherMethod": "setStartingStat",
+          "measuredInRun": "startingStats non-vanilla (hp=500)",
+          "inPlace": [
+            "0x08033DB8+18",
+            "0x08033DD0+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 12,
+              "from": "0x87AC040",
+              "to": "0x87AC04C"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "startingStats.mp",
+      "label": "MP",
+      "section": "Pre-game",
+      "type": "number",
+      "values": {
+        "min": 1,
+        "max": 30000,
+        "step": "integer (stored as u16; fractional input truncated by &0xFFFF)",
+        "htmlMinMax": "none (clamped in reducer)"
+      },
+      "default": 80,
+      "defaultShanoa": 50,
+      "description": "Sets the stats a new game starts with (click Edit to change). Values are capped to avoid overflow. If the stats stay vanilla the starting-stat code is not touched.",
+      "dependsOn": "showStartingStats (UI lock); character (defaults)",
+      "notes": "Reducer updateStat: Number(value); min 1; max 30000. Whole stats block is URL param st (12 bytes = 6 x u16 LE in order hp, mp, str, con, int, luk) and is only emitted/patched when it differs from Soma vanilla (320/80/10/12/11/9) - so Shanoa defaults always patch. Patch setStartingStat: 12-byte table in the 0x087AC000 pool, code edit 0x08033DB8 (18 B) + pointer at 0x08033DD0.",
+      "evidence": "research/pretty/qol.js:11214-11322 (inputs), 13254-13279 (updateStat clamps), 13102-13175 (E1 stats class), 9793-9804 (setStartingStat)",
+      "status": "VERIFIED (runtime probes hpClampHigh=30000, hpClampLow=1, strClampHigh=9999, conClampHigh=30000, conClampLow=0)",
+      "uiControl": "input[type=number]",
+      "reducerAction": "updateStat",
+      "urlParam": "st",
+      "romFootprint": [
+        {
+          "patcherMethod": "setStartingStat",
+          "measuredInRun": "startingStats non-vanilla (hp=500)",
+          "inPlace": [
+            "0x08033DB8+18",
+            "0x08033DD0+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 12,
+              "from": "0x87AC040",
+              "to": "0x87AC04C"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "startingStats.strength",
+      "label": "STR",
+      "section": "Pre-game",
+      "type": "number",
+      "values": {
+        "min": 0,
+        "max": 9999,
+        "step": "integer (stored as u16; fractional input truncated by &0xFFFF)",
+        "htmlMinMax": "none (clamped in reducer)"
+      },
+      "default": 10,
+      "defaultShanoa": 10,
+      "description": "Sets the stats a new game starts with (click Edit to change). Values are capped to avoid overflow. If the stats stay vanilla the starting-stat code is not touched.",
+      "dependsOn": "showStartingStats (UI lock); character (defaults)",
+      "notes": "Reducer updateStat: Number(value); min 0; max 9999. Whole stats block is URL param st (12 bytes = 6 x u16 LE in order hp, mp, str, con, int, luk) and is only emitted/patched when it differs from Soma vanilla (320/80/10/12/11/9) - so Shanoa defaults always patch. Patch setStartingStat: 12-byte table in the 0x087AC000 pool, code edit 0x08033DB8 (18 B) + pointer at 0x08033DD0.",
+      "evidence": "research/pretty/qol.js:11214-11322 (inputs), 13254-13279 (updateStat clamps), 13102-13175 (E1 stats class), 9793-9804 (setStartingStat)",
+      "status": "VERIFIED (runtime probes hpClampHigh=30000, hpClampLow=1, strClampHigh=9999, conClampHigh=30000, conClampLow=0)",
+      "uiControl": "input[type=number]",
+      "reducerAction": "updateStat",
+      "urlParam": "st",
+      "romFootprint": [
+        {
+          "patcherMethod": "setStartingStat",
+          "measuredInRun": "startingStats non-vanilla (hp=500)",
+          "inPlace": [
+            "0x08033DB8+18",
+            "0x08033DD0+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 12,
+              "from": "0x87AC040",
+              "to": "0x87AC04C"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "startingStats.constitution",
+      "label": "CON",
+      "section": "Pre-game",
+      "type": "number",
+      "values": {
+        "min": 0,
+        "max": 30000,
+        "step": "integer (stored as u16; fractional input truncated by &0xFFFF)",
+        "htmlMinMax": "none (clamped in reducer)"
+      },
+      "default": 12,
+      "defaultShanoa": 0,
+      "description": "Sets the stats a new game starts with (click Edit to change). Values are capped to avoid overflow. If the stats stay vanilla the starting-stat code is not touched.",
+      "dependsOn": "showStartingStats (UI lock); character (defaults)",
+      "notes": "Reducer updateStat: Number(value); min 0; max 30000. Whole stats block is URL param st (12 bytes = 6 x u16 LE in order hp, mp, str, con, int, luk) and is only emitted/patched when it differs from Soma vanilla (320/80/10/12/11/9) - so Shanoa defaults always patch. Patch setStartingStat: 12-byte table in the 0x087AC000 pool, code edit 0x08033DB8 (18 B) + pointer at 0x08033DD0.",
+      "evidence": "research/pretty/qol.js:11214-11322 (inputs), 13254-13279 (updateStat clamps), 13102-13175 (E1 stats class), 9793-9804 (setStartingStat)",
+      "status": "VERIFIED (runtime probes hpClampHigh=30000, hpClampLow=1, strClampHigh=9999, conClampHigh=30000, conClampLow=0)",
+      "uiControl": "input[type=number]",
+      "reducerAction": "updateStat",
+      "urlParam": "st",
+      "romFootprint": [
+        {
+          "patcherMethod": "setStartingStat",
+          "measuredInRun": "startingStats non-vanilla (hp=500)",
+          "inPlace": [
+            "0x08033DB8+18",
+            "0x08033DD0+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 12,
+              "from": "0x87AC040",
+              "to": "0x87AC04C"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "startingStats.intelligence",
+      "label": "INT",
+      "section": "Pre-game",
+      "type": "number",
+      "values": {
+        "min": 0,
+        "max": 9999,
+        "step": "integer (stored as u16; fractional input truncated by &0xFFFF)",
+        "htmlMinMax": "none (clamped in reducer)"
+      },
+      "default": 11,
+      "defaultShanoa": 11,
+      "description": "Sets the stats a new game starts with (click Edit to change). Values are capped to avoid overflow. If the stats stay vanilla the starting-stat code is not touched.",
+      "dependsOn": "showStartingStats (UI lock); character (defaults)",
+      "notes": "Reducer updateStat: Number(value); min 0; max 9999. Whole stats block is URL param st (12 bytes = 6 x u16 LE in order hp, mp, str, con, int, luk) and is only emitted/patched when it differs from Soma vanilla (320/80/10/12/11/9) - so Shanoa defaults always patch. Patch setStartingStat: 12-byte table in the 0x087AC000 pool, code edit 0x08033DB8 (18 B) + pointer at 0x08033DD0.",
+      "evidence": "research/pretty/qol.js:11214-11322 (inputs), 13254-13279 (updateStat clamps), 13102-13175 (E1 stats class), 9793-9804 (setStartingStat)",
+      "status": "VERIFIED (runtime probes hpClampHigh=30000, hpClampLow=1, strClampHigh=9999, conClampHigh=30000, conClampLow=0)",
+      "uiControl": "input[type=number]",
+      "reducerAction": "updateStat",
+      "urlParam": "st",
+      "romFootprint": [
+        {
+          "patcherMethod": "setStartingStat",
+          "measuredInRun": "startingStats non-vanilla (hp=500)",
+          "inPlace": [
+            "0x08033DB8+18",
+            "0x08033DD0+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 12,
+              "from": "0x87AC040",
+              "to": "0x87AC04C"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "startingStats.luck",
+      "label": "LUK",
+      "section": "Pre-game",
+      "type": "number",
+      "values": {
+        "min": 0,
+        "max": 30000,
+        "step": "integer (stored as u16; fractional input truncated by &0xFFFF)",
+        "htmlMinMax": "none (clamped in reducer)"
+      },
+      "default": 9,
+      "defaultShanoa": 9,
+      "description": "Sets the stats a new game starts with (click Edit to change). Values are capped to avoid overflow. If the stats stay vanilla the starting-stat code is not touched.",
+      "dependsOn": "showStartingStats (UI lock); character (defaults)",
+      "notes": "Reducer updateStat: Number(value); min 0; max 30000. Whole stats block is URL param st (12 bytes = 6 x u16 LE in order hp, mp, str, con, int, luk) and is only emitted/patched when it differs from Soma vanilla (320/80/10/12/11/9) - so Shanoa defaults always patch. Patch setStartingStat: 12-byte table in the 0x087AC000 pool, code edit 0x08033DB8 (18 B) + pointer at 0x08033DD0.",
+      "evidence": "research/pretty/qol.js:11214-11322 (inputs), 13254-13279 (updateStat clamps), 13102-13175 (E1 stats class), 9793-9804 (setStartingStat)",
+      "status": "VERIFIED (runtime probes hpClampHigh=30000, hpClampLow=1, strClampHigh=9999, conClampHigh=30000, conClampLow=0)",
+      "uiControl": "input[type=number]",
+      "reducerAction": "updateStat",
+      "urlParam": "st",
+      "romFootprint": [
+        {
+          "patcherMethod": "setStartingStat",
+          "measuredInRun": "startingStats non-vanilla (hp=500)",
+          "inPlace": [
+            "0x08033DB8+18",
+            "0x08033DD0+4"
+          ],
+          "freeSpace": {
+            "dacoEndROM": {
+              "bytes": 12,
+              "from": "0x87AC040",
+              "to": "0x87AC04C"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "action:resetStats",
+      "label": "Reset stats",
+      "section": "Pre-game",
+      "type": "other",
+      "values": [
+        "click"
+      ],
+      "default": null,
+      "description": null,
+      "descriptionSource": null,
+      "dependsOn": "character",
+      "notes": "Restores the CHARACTER-SPECIFIC defaults (Soma 320/80/10/12/11/9, Shanoa 280/50/10/0/11/9).",
+      "uiControl": "button.reset-stats-button \"Reset stats\"",
+      "reducerAction": "resetStats",
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:11323-11333, 13280-13294",
+      "status": "VERIFIED (runtime probe resetStatsWhileShanoa)",
+      "romFootprint": []
+    },
+    {
+      "key": "enableSuspendsWithoutSaving",
+      "label": "Enable suspends",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Vanilla only allows SLEEP (suspend) in the pause menu after the game has been saved once; this lets SLEEP be used from the very start of a new game.",
+      "descriptionSource": "paraphrase of extra-info \"Enable suspends\" (enum l1.PATCHER_SUSPENDS = 2); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Patch: 2-byte branch at 0x0804BD90 (b 0x0804BDA8) skipping the \"has saved\" check. Automates the CopperSoul/IronSoul rule \"save at the first save point to enable suspends\".",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleEnableSuspend",
+      "urlParam": "flags (bit 0)",
+      "helpEnum": "PATCHER_SUSPENDS",
+      "evidence": "research/pretty/qol.js:11339-11355 (control), research/pretty/qol.js:12393-12401 (help text)",
+      "status": "VERIFIED",
+      "romFootprint": [
+        {
+          "patcherMethod": "noSaveRequirementSuspend",
+          "measuredInRun": "enableSuspendsWithoutSaving",
+          "inPlace": [
+            "0x0804BD90+2"
+          ],
+          "freeSpace": {},
+          "ramLiterals": []
+        }
+      ],
+      "labelExactWithWhitespace": " Enable suspends"
+    },
+    {
+      "key": "enableSaveHealOncePerArea",
+      "label": "Save heal only once per area",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "A save statue only heals once per AREA: using any save point in an area consumes that area's heal for all of its save points (e.g. the 3 in Castle Corridor). Areas with save points: Castle Corridor, Chapel, Study, Dance Hall, Inner Quarters, Floating Garden, Clock Tower, Underground Reservoir, Arena, Top Floor, Chaotic Realm, Underground Cemetery.",
+      "descriptionSource": "paraphrase of extra-info \"Save heal once per area\" (enum l1.PATCHER_ONE_SAVE_PER_AREA = 6); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "State lives in the repurposed boss-rush-timer word at EWRAM 0x020000B0: bit N of the low halfword = heal used in area N, where N = area byte 0x0200009E, except that room coords Y 0x10-0x11 / X&0x7F 0x11-0x21 inside area 7 count as area 12 (Underground Cemetery). Hook 0x0805498C (save heal) calls the vanilla heal 0x080213BC only if the bit is clear, then sets it. Hook 0x0800021C runs every frame and writes 0x40 (transition room, value 0x0815D5FC in 0x0200A0CC) / 0x30 (heal used) / 0x38 (heal available) to 0x02001096 (INFERRED: a save-room visual indicator). 0x08051286 := 0x0000 (shared with Mina/Hammer; INFERRED to stop the game touching the boss-rush timer).",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleSaveHealOncePerArea",
+      "urlParam": "flags (bit 3)",
+      "helpEnum": "PATCHER_ONE_SAVE_PER_AREA",
+      "evidence": "research/pretty/qol.js:11356-11372 (control), research/pretty/qol.js:12489-12525 (help text)",
+      "status": "VERIFIED (disassembly of emitted code: tools/re/qol-harness.js disasm '{\"enableSaveHealOncePerArea\":true}'; author confirms boss-rush-timer reuse, research/kemono/ironsoul_channel.txt:5241)",
+      "romFootprint": [
+        {
+          "patcherMethod": "saveHealOncePerArea",
+          "measuredInRun": "enableSaveHealOncePerArea",
+          "inPlace": [
+            "0x0800021C+4",
+            "0x08051286+2",
+            "0x0805498C+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 158,
+              "from": "0x8113DF0",
+              "to": "0x8113E90"
+            }
+          },
+          "ramLiterals": [
+            "0x0200008C",
+            "0x02001096",
+            "0x0200A0CC"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableBossKillGearReset",
+      "label": "Reset gear on boss kill",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "When a boss dies, equipment goes back to the starting gear. The reset happens when the Magic Crystal (heal orb) appears, which can take a few seconds; for Graham and Julius, who drop no orb, it happens on the killing hit.",
+      "descriptionSource": "paraphrase of extra-info \"Reset gear on boss kill\" (enum l1.PATCHER_GEAR_RESET = 5); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Hooks at 0x0806E256 (10 bytes) and 0x080D7078 (4 bytes). 0x080D7078 sits 8 bytes below Fuse's levelexp=BossLevels hook at 0x080D7080 - the author moved it there after an initial conflict (Discord ironsoul_channel.txt:5241). The shared routine (code pool) calls vanilla 0x0804B26C three times (once per equipment slot, INFERRED) and is entered from both hooks.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleGearReset",
+      "urlParam": "flags (bit 2)",
+      "helpEnum": "PATCHER_GEAR_RESET",
+      "evidence": "research/pretty/qol.js:11373-11389 (control), research/pretty/qol.js:12467-12475 (help text)",
+      "status": "VERIFIED (write log + disassembly of call targets); routine meaning INFERRED",
+      "romFootprint": [
+        {
+          "patcherMethod": "resetEquipmentOnBossKill",
+          "measuredInRun": "enableBossKillGearReset",
+          "inPlace": [
+            "0x0806E256+10",
+            "0x080D7078+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 84,
+              "from": "0x8113DF0",
+              "to": "0x8113E46"
+            }
+          },
+          "ramLiterals": []
+        }
+      ],
+      "labelExactWithWhitespace": " Reset gear on boss kill"
+    },
+    {
+      "key": "enableAutoConsumeDuplicates",
+      "label": "Auto-consume duplicates",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Picking up a consumable you already hold uses it immediately, exactly as if used from the inventory (a duplicate rotten/spoiled item heals or hurts depending on Flesh Golem), even when it would have no effect (potion at full HP, uncurse potion while not cursed, ...).",
+      "descriptionSource": "paraphrase of extra-info \"Auto-consume duplicates\" (enum l1.PATCHER_AUTO_CONSUME_DUPLICATES = 7); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Hook 0x0804432A; references inventory RAM 0x0201325C and 0x02000E2C. The CopperSoul rule exempts Anti-Venom and Uncurse Potion, but the help text says those are consumed too (rule exceptions are NOT automated). Does not affect the Weapon Box item.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleAutoConsumeDuplicates",
+      "urlParam": "flags (bit 4)",
+      "helpEnum": "PATCHER_AUTO_CONSUME_DUPLICATES",
+      "evidence": "research/pretty/qol.js:11390-11406 (control), research/pretty/qol.js:12476-12488 (help text)",
+      "status": "VERIFIED (write log; help text)",
+      "romFootprint": [
+        {
+          "patcherMethod": "autoConsumeDuplicatePickups",
+          "measuredInRun": "enableAutoConsumeDuplicates",
+          "inPlace": [
+            "0x0804432A+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 68,
+              "from": "0x8113DF0",
+              "to": "0x8113E34"
+            }
+          },
+          "ramLiterals": [
+            "0x02000E2C",
+            "0x0201325C"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableDisableEquipping",
+      "label": "Disable equipping",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "In the equip menu, pressing A on an item acts like B (cancel), so nothing can be equipped manually.",
+      "descriptionSource": "paraphrase of extra-info \"Disable equipping\" (enum l1.PATCHER_DISABLE_EQUIPPING = 14); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "8 in-place bytes at 0x0804B020 (movs r0,#2; mov r8,r0; ...; b 0x0804B07C). Meant to be combined with Auto-equip items.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleDisableEquipping",
+      "urlParam": "flags (bit 9)",
+      "helpEnum": "PATCHER_DISABLE_EQUIPPING",
+      "evidence": "research/pretty/qol.js:11407-11423 (control), research/pretty/qol.js:12413-12423 (help text)",
+      "status": "VERIFIED",
+      "romFootprint": [
+        {
+          "patcherMethod": "disableEquipping",
+          "measuredInRun": "enableDisableEquipping",
+          "inPlace": [
+            "0x0804B020+8"
+          ],
+          "freeSpace": {},
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "enableAllBosses",
+      "label": "All bosses",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Graham's door only opens once every pre-Graham boss is dead; until then it behaves like Julius's black door and pushes you back. The second candle in the room right of the pink sword statue is replaced by a Skula pickup that only spawns when the item behind Graham is also Skula; collecting either marks both as found.",
+      "descriptionSource": "paraphrase of extra-info \"All bosses\" (enum l1.PATCHER_ALL_BOSSES = 13); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Door entity 0x08520C0C gets type 6 unless (u16 @0x0200037E & 0x9C72) == 0x9C72 (8 boss bits, see in-game tracker). Skula candle: 7-byte entity rewrite at 0x085211E1, compared byte-wise with entity 0x08520BB1 (Graham item) by hook 0x0800F3B2; door hook 0x0800F30E.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleAllBosses",
+      "urlParam": "flags (bit 8)",
+      "helpEnum": "PATCHER_ALL_BOSSES",
+      "evidence": "research/pretty/qol.js:11424-11440 (control), research/pretty/qol.js:12687-12703 (help text)",
+      "status": "VERIFIED (disassembly)",
+      "romFootprint": [
+        {
+          "patcherMethod": "requireKillingAllPreGrahamBosses",
+          "measuredInRun": "enableAllBosses",
+          "inPlace": [
+            "0x0800F30E+4",
+            "0x0800F3B2+4",
+            "0x085211E1+7"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 108,
+              "from": "0x8113DF0",
+              "to": "0x8113E5E"
+            }
+          },
+          "ramLiterals": [
+            "0x0200037E"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableAutoEquipItems",
+      "label": "Auto-equip items",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Weapons, armor and accessories are equipped automatically when picked up, unless they are on the Equipment ban list.",
+      "descriptionSource": "paraphrase of extra-info \"Auto-equip items\" (enum l1.PATCHER_AUTOEQUIP_ITEMS = 3); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Hooks 0x080443B8 and 0x0804446C. When at least one item is banned, ban tables [count, ids...] for weapons and armor/accessories are written to the 0x087AC000 pool and banned item names get the \"[X]\" prefix (in-place text rewrite in the item-name tables scanned from 0x080F2D20 (weapons) / 0x080F30E4 (armor+accessories)). Equipment bans have NO effect unless this is on (the patcher only reads equipmentBans inside this branch).",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleAutoEquipItems",
+      "urlParam": "flags (bit 1)",
+      "helpEnum": "PATCHER_AUTOEQUIP_ITEMS",
+      "evidence": "research/pretty/qol.js:11441-11457 (control), research/pretty/qol.js:12402-12412 (help text)",
+      "status": "VERIFIED (runtime: \"equipmentBans WITHOUT autoEquip\" run changes only the 65 signature bytes)",
+      "romFootprint": [
+        {
+          "patcherMethod": "equipItemsOnPickup",
+          "measuredInRun": "enableAutoEquipItems",
+          "inPlace": [
+            "0x080443B8+4",
+            "0x0804446C+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 36,
+              "from": "0x8113DF0",
+              "to": "0x8113E14"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "equipmentBans",
+      "label": "Equipment ban list",
+      "section": "General",
+      "type": "list",
+      "values": {
+        "weapons": [
+          {
+            "id": 24,
+            "idHex": "18",
+            "name": "Ascalon"
+          },
+          {
+            "id": 17,
+            "idHex": "11",
+            "name": "Balmung"
+          },
+          {
+            "id": 27,
+            "idHex": "1B",
+            "name": "Bamboo Sword"
+          },
+          {
+            "id": 1,
+            "idHex": "01",
+            "name": "Baselard"
+          },
+          {
+            "id": 4,
+            "idHex": "04",
+            "name": "Bastard Sword"
+          },
+          {
+            "id": 38,
+            "idHex": "26",
+            "name": "Battle Axe"
+          },
+          {
+            "id": 18,
+            "idHex": "12",
+            "name": "Broadsword"
+          },
+          {
+            "id": 14,
+            "idHex": "0E",
+            "name": "Burtgang"
+          },
+          {
+            "id": 50,
+            "idHex": "32",
+            "name": "Cestus"
+          },
+          {
+            "id": 25,
+            "idHex": "19",
+            "name": "Claimh Solais"
+          },
+          {
+            "id": 20,
+            "idHex": "14",
+            "name": "Claymore"
+          },
+          {
+            "id": 2,
+            "idHex": "02",
+            "name": "Combat Knife"
+          },
+          {
+            "id": 42,
+            "idHex": "2A",
+            "name": "Cutall"
+          },
+          {
+            "id": 23,
+            "idHex": "17",
+            "name": "Dainslef"
+          },
+          {
+            "id": 39,
+            "idHex": "27",
+            "name": "Death's Sickle"
+          },
+          {
+            "id": 12,
+            "idHex": "0C",
+            "name": "Durandal"
+          },
+          {
+            "id": 41,
+            "idHex": "29",
+            "name": "Estoc"
+          },
+          {
+            "id": 36,
+            "idHex": "24",
+            "name": "Excalibur"
+          },
+          {
+            "id": 26,
+            "idHex": "1A",
+            "name": "Final Sword"
+          },
+          {
+            "id": 47,
+            "idHex": "2F",
+            "name": "Gabolg"
+          },
+          {
+            "id": 6,
+            "idHex": "06",
+            "name": "Gladius"
+          },
+          {
+            "id": 7,
+            "idHex": "07",
+            "name": "Gram"
+          },
+          {
+            "id": 21,
+            "idHex": "15",
+            "name": "Great Sword"
+          },
+          {
+            "id": 48,
+            "idHex": "30",
+            "name": "Gungner"
+          },
+          {
+            "id": 34,
+            "idHex": "22",
+            "name": "Hammer"
+          },
+          {
+            "id": 55,
+            "idHex": "37",
+            "name": "Handgun"
+          },
+          {
+            "id": 9,
+            "idHex": "09",
+            "name": "Hrunting"
+          },
+          {
+            "id": 22,
+            "idHex": "16",
+            "name": "Joyeuse"
+          },
+          {
+            "id": 51,
+            "idHex": "33",
+            "name": "Kaiser Knuckle"
+          },
+          {
+            "id": 15,
+            "idHex": "0F",
+            "name": "Kaladbolg"
+          },
+          {
+            "id": 28,
+            "idHex": "1C",
+            "name": "Katana"
+          },
+          {
+            "id": 0,
+            "idHex": "00",
+            "name": "Knife"
+          },
+          {
+            "id": 31,
+            "idHex": "1F",
+            "name": "Kunitsuna"
+          },
+          {
+            "id": 13,
+            "idHex": "0D",
+            "name": "Laevatain"
+          },
+          {
+            "id": 45,
+            "idHex": "2D",
+            "name": "Lance"
+          },
+          {
+            "id": 52,
+            "idHex": "34",
+            "name": "Mach Punch"
+          },
+          {
+            "id": 8,
+            "idHex": "08",
+            "name": "Milican's Sword"
+          },
+          {
+            "id": 33,
+            "idHex": "21",
+            "name": "Muramasa"
+          },
+          {
+            "id": 10,
+            "idHex": "0A",
+            "name": "Mystletain"
+          },
+          {
+            "id": 30,
+            "idHex": "1E",
+            "name": "Onikiri"
+          },
+          {
+            "id": 29,
+            "idHex": "1D",
+            "name": "Osafune"
+          },
+          {
+            "id": 46,
+            "idHex": "2E",
+            "name": "Partizan"
+          },
+          {
+            "id": 54,
+            "idHex": "36",
+            "name": "Poison Fist"
+          },
+          {
+            "id": 57,
+            "idHex": "39",
+            "name": "Positron Rifle"
+          },
+          {
+            "id": 11,
+            "idHex": "0B",
+            "name": "Rahab's Sword"
+          },
+          {
+            "id": 40,
+            "idHex": "28",
+            "name": "Rapier"
+          },
+          {
+            "id": 49,
+            "idHex": "31",
+            "name": "Ronginus' Spear"
+          },
+          {
+            "id": 19,
+            "idHex": "13",
+            "name": "Scimitar"
+          },
+          {
+            "id": 3,
+            "idHex": "03",
+            "name": "Short Sword"
+          },
+          {
+            "id": 56,
+            "idHex": "38",
+            "name": "Silver Gun"
+          },
+          {
+            "id": 43,
+            "idHex": "2B",
+            "name": "Spear"
+          },
+          {
+            "id": 37,
+            "idHex": "25",
+            "name": "Tallhammer"
+          },
+          {
+            "id": 44,
+            "idHex": "2C",
+            "name": "Trident"
+          },
+          {
+            "id": 58,
+            "idHex": "3A",
+            "name": "Valmanway"
+          },
+          {
+            "id": 16,
+            "idHex": "10",
+            "name": "Vjaya"
+          },
+          {
+            "id": 35,
+            "idHex": "23",
+            "name": "Warhammer"
+          },
+          {
+            "id": 53,
+            "idHex": "35",
+            "name": "Whip Knuckle"
+          },
+          {
+            "id": 5,
+            "idHex": "05",
+            "name": "Whip Sword"
+          },
+          {
+            "id": 32,
+            "idHex": "20",
+            "name": "Yasutsuna"
+          }
+        ],
+        "armorAccessories": [
+          {
+            "id": 32,
+            "idHex": "20",
+            "name": "Ancient Belt"
+          },
+          {
+            "id": 21,
+            "idHex": "15",
+            "name": "Armor of Fire"
+          },
+          {
+            "id": 22,
+            "idHex": "16",
+            "name": "Armor of Water"
+          },
+          {
+            "id": 24,
+            "idHex": "18",
+            "name": "Army Jacket"
+          },
+          {
+            "id": 33,
+            "idHex": "21",
+            "name": "Black Belt"
+          },
+          {
+            "id": 27,
+            "idHex": "1B",
+            "name": "Black Cloak"
+          },
+          {
+            "id": 23,
+            "idHex": "17",
+            "name": "Blocking Mail"
+          },
+          {
+            "id": 25,
+            "idHex": "19",
+            "name": "Cape"
+          },
+          {
+            "id": 0,
+            "idHex": "00",
+            "name": "Casual Clothes"
+          },
+          {
+            "id": 44,
+            "idHex": "2C",
+            "name": "Chaos Ring"
+          },
+          {
+            "id": 1,
+            "idHex": "01",
+            "name": "Cloth Tunic"
+          },
+          {
+            "id": 10,
+            "idHex": "0A",
+            "name": "Copper Plate"
+          },
+          {
+            "id": 26,
+            "idHex": "1A",
+            "name": "Crimson Cloak"
+          },
+          {
+            "id": 19,
+            "idHex": "13",
+            "name": "Death's Robe"
+          },
+          {
+            "id": 20,
+            "idHex": "14",
+            "name": "Demon's Mail"
+          },
+          {
+            "id": 8,
+            "idHex": "08",
+            "name": "Dracula's Tunic"
+          },
+          {
+            "id": 18,
+            "idHex": "12",
+            "name": "Elfin Robe"
+          },
+          {
+            "id": 15,
+            "idHex": "0F",
+            "name": "Eversing"
+          },
+          {
+            "id": 35,
+            "idHex": "23",
+            "name": "Flame Necklace"
+          },
+          {
+            "id": 14,
+            "idHex": "0E",
+            "name": "Gold Plate"
+          },
+          {
+            "id": 43,
+            "idHex": "2B",
+            "name": "Gold Ring"
+          },
+          {
+            "id": 2,
+            "idHex": "02",
+            "name": "Gym Clothes"
+          },
+          {
+            "id": 29,
+            "idHex": "1D",
+            "name": "Heart Pendant"
+          },
+          {
+            "id": 11,
+            "idHex": "0B",
+            "name": "Iron Plate"
+          },
+          {
+            "id": 9,
+            "idHex": "09",
+            "name": "Leather Plate"
+          },
+          {
+            "id": 38,
+            "idHex": "26",
+            "name": "Lucky Charm"
+          },
+          {
+            "id": 4,
+            "idHex": "04",
+            "name": "Ninja Suit"
+          },
+          {
+            "id": 7,
+            "idHex": "07",
+            "name": "Olrox's Suit"
+          },
+          {
+            "id": 28,
+            "idHex": "1C",
+            "name": "Pendant"
+          },
+          {
+            "id": 6,
+            "idHex": "06",
+            "name": "Pitch Black Suit"
+          },
+          {
+            "id": 39,
+            "idHex": "27",
+            "name": "Rare Ring"
+          },
+          {
+            "id": 31,
+            "idHex": "1F",
+            "name": "Red Scarf"
+          },
+          {
+            "id": 41,
+            "idHex": "29",
+            "name": "Rune Ring"
+          },
+          {
+            "id": 16,
+            "idHex": "10",
+            "name": "Samurai Armor"
+          },
+          {
+            "id": 36,
+            "idHex": "24",
+            "name": "Satan's Ring"
+          },
+          {
+            "id": 30,
+            "idHex": "1E",
+            "name": "Scarf"
+          },
+          {
+            "id": 42,
+            "idHex": "2A",
+            "name": "Sherman Ring"
+          },
+          {
+            "id": 17,
+            "idHex": "11",
+            "name": "Silk Robe"
+          },
+          {
+            "id": 13,
+            "idHex": "0D",
+            "name": "Silver Plate"
+          },
+          {
+            "id": 34,
+            "idHex": "22",
+            "name": "Skull Necklace"
+          },
+          {
+            "id": 5,
+            "idHex": "05",
+            "name": "Soldier Uniform"
+          },
+          {
+            "id": 40,
+            "idHex": "28",
+            "name": "Soul Eater Ring"
+          },
+          {
+            "id": 12,
+            "idHex": "0C",
+            "name": "Steel Plate"
+          },
+          {
+            "id": 37,
+            "idHex": "25",
+            "name": "Tear Of Blood"
+          },
+          {
+            "id": 3,
+            "idHex": "03",
+            "name": "War Fatigues"
+          }
+        ]
+      },
+      "default": [],
+      "description": "Requires Auto-equip items. Banned equipment is not auto-equipped on pickup but stays in the inventory (a \"soft ban\"), and is renamed with an \"[X]\" prefix (e.g. \"Positron Rifle\" -> \"[X]PositrnRfle\").",
+      "descriptionSource": "paraphrase of extra-info \"Equipment bans\" (enum l1.PATCHER_EQUIPMENT_BANS = 4); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": "enableAutoEquipItems",
+      "notes": "Stored as a 13-byte bitfield (class AA): weapon id w -> bit w; armor/accessory id a -> bit 59+a (bit k = byte k>>3, mask 1<<(k&7)). URL param ebans. The table container gets class \"disabled\" (pointer-events:none, opacity .1) while Auto-equip is off, but checked bans are kept in state/URL. Renaming algorithm (#ti): \"[X]\" + name, drop the first space if too long, then delete vowels from the end until it fits the original slot (max 14 chars + newline for items). Also used by Weapon Box to exclude weapons.",
+      "uiControl": "2 tables (weapons, armor+accessories): ID (hex) | Name | Ban checkbox; rows sorted by name",
+      "reducerAction": "setEquipmentBan",
+      "urlParam": "ebans",
+      "helpEnum": "PATCHER_EQUIPMENT_BANS",
+      "evidence": "research/pretty/qol.js:11459-11545, 10787-10823 (AA), 9854-9873, 10738-10772 (#ti renamer)",
+      "status": "VERIFIED",
+      "romFootprint": [
+        {
+          "patcherMethod": "equipItemsOnPickup",
+          "measuredInRun": "autoEquip + equipmentBans (Positron Rifle)",
+          "inPlace": [
+            "0x080443B8+4",
+            "0x0804446C+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 86,
+              "from": "0x8113DF0",
+              "to": "0x8113E46"
+            },
+            "dacoEndROM": {
+              "bytes": 3,
+              "from": "0x87AC040",
+              "to": "0x87AC043"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "soulBans",
+      "label": "Soul ban list",
+      "section": "General",
+      "type": "list",
+      "values": {
+        "red": [
+          {
+            "id": 20,
+            "idHex": "14",
+            "name": "Altair"
+          },
+          {
+            "id": 16,
+            "idHex": "10",
+            "name": "Arachne"
+          },
+          {
+            "id": 5,
+            "idHex": "05",
+            "name": "Axe Armor"
+          },
+          {
+            "id": 50,
+            "idHex": "32",
+            "name": "Balore"
+          },
+          {
+            "id": 2,
+            "idHex": "02",
+            "name": "Bat"
+          },
+          {
+            "id": 39,
+            "idHex": "27",
+            "name": "Beam Skeleton"
+          },
+          {
+            "id": 37,
+            "idHex": "25",
+            "name": "Biphron"
+          },
+          {
+            "id": 8,
+            "idHex": "08",
+            "name": "Blue Crow"
+          },
+          {
+            "id": 47,
+            "idHex": "2F",
+            "name": "Bomber Armor"
+          },
+          {
+            "id": 55,
+            "idHex": "37",
+            "name": "Chronomage"
+          },
+          {
+            "id": 22,
+            "idHex": "16",
+            "name": "Cockatrice"
+          },
+          {
+            "id": 43,
+            "idHex": "2B",
+            "name": "Demon Lord"
+          },
+          {
+            "id": 30,
+            "idHex": "1E",
+            "name": "Disc Armor"
+          },
+          {
+            "id": 33,
+            "idHex": "21",
+            "name": "Dryad"
+          },
+          {
+            "id": 13,
+            "idHex": "0D",
+            "name": "Durga"
+          },
+          {
+            "id": 18,
+            "idHex": "12",
+            "name": "Evil Butcher"
+          },
+          {
+            "id": 29,
+            "idHex": "1D",
+            "name": "Fish Head"
+          },
+          {
+            "id": 44,
+            "idHex": "2C",
+            "name": "Flame Demon"
+          },
+          {
+            "id": 17,
+            "idHex": "11",
+            "name": "Fleaman"
+          },
+          {
+            "id": 10,
+            "idHex": "0A",
+            "name": "Ghost"
+          },
+          {
+            "id": 41,
+            "idHex": "29",
+            "name": "Giant Skeleton"
+          },
+          {
+            "id": 42,
+            "idHex": "2A",
+            "name": "Gladiator"
+          },
+          {
+            "id": 24,
+            "idHex": "18",
+            "name": "Harpy"
+          },
+          {
+            "id": 51,
+            "idHex": "33",
+            "name": "Killer Doll"
+          },
+          {
+            "id": 7,
+            "idHex": "07",
+            "name": "Killer Fish"
+          },
+          {
+            "id": 53,
+            "idHex": "35",
+            "name": "Killer Mantle"
+          },
+          {
+            "id": 54,
+            "idHex": "36",
+            "name": "Kyoma Demon"
+          },
+          {
+            "id": 49,
+            "idHex": "31",
+            "name": "Legion"
+          },
+          {
+            "id": 45,
+            "idHex": "2D",
+            "name": "Lightning Doll"
+          },
+          {
+            "id": 27,
+            "idHex": "1B",
+            "name": "Man-Eater"
+          },
+          {
+            "id": 38,
+            "idHex": "26",
+            "name": "Mandragora"
+          },
+          {
+            "id": 4,
+            "idHex": "04",
+            "name": "Merman"
+          },
+          {
+            "id": 21,
+            "idHex": "15",
+            "name": "Mudman"
+          },
+          {
+            "id": 26,
+            "idHex": "1A",
+            "name": "Needles"
+          },
+          {
+            "id": 52,
+            "idHex": "34",
+            "name": "Nemesis"
+          },
+          {
+            "id": 31,
+            "idHex": "1F",
+            "name": "Nightmare"
+          },
+          {
+            "id": 48,
+            "idHex": "30",
+            "name": "Red Minotaur"
+          },
+          {
+            "id": 34,
+            "idHex": "22",
+            "name": "Ripper"
+          },
+          {
+            "id": 14,
+            "idHex": "0E",
+            "name": "Rock Armor"
+          },
+          {
+            "id": 11,
+            "idHex": "0B",
+            "name": "Siren"
+          },
+          {
+            "id": 3,
+            "idHex": "03",
+            "name": "Skeleton"
+          },
+          {
+            "id": 6,
+            "idHex": "06",
+            "name": "Skull Archer"
+          },
+          {
+            "id": 40,
+            "idHex": "28",
+            "name": "Skull Millione"
+          },
+          {
+            "id": 32,
+            "idHex": "20",
+            "name": "Slime"
+          },
+          {
+            "id": 15,
+            "idHex": "0F",
+            "name": "Student Witch"
+          },
+          {
+            "id": 12,
+            "idHex": "0C",
+            "name": "Tiny Devil"
+          },
+          {
+            "id": 28,
+            "idHex": "1C",
+            "name": "Ukoback"
+          },
+          {
+            "id": 25,
+            "idHex": "19",
+            "name": "Une"
+          },
+          {
+            "id": 46,
+            "idHex": "2E",
+            "name": "Valkyrie"
+          },
+          {
+            "id": 19,
+            "idHex": "13",
+            "name": "Waiter Skeleton"
+          },
+          {
+            "id": 35,
+            "idHex": "23",
+            "name": "Werejaguar"
+          },
+          {
+            "id": 36,
+            "idHex": "24",
+            "name": "Weretiger"
+          },
+          {
+            "id": 23,
+            "idHex": "17",
+            "name": "Werewolf"
+          },
+          {
+            "id": 1,
+            "idHex": "01",
+            "name": "Winged Skeleton"
+          },
+          {
+            "id": 9,
+            "idHex": "09",
+            "name": "Zombie Soldier"
+          }
+        ],
+        "blue": [
+          {
+            "id": 23,
+            "idHex": "17",
+            "name": "Alastor"
+          },
+          {
+            "id": 17,
+            "idHex": "11",
+            "name": "Alura Une"
+          },
+          {
+            "id": 12,
+            "idHex": "0C",
+            "name": "Big Golem"
+          },
+          {
+            "id": 3,
+            "idHex": "03",
+            "name": "Black Panther"
+          },
+          {
+            "id": 10,
+            "idHex": "0A",
+            "name": "Bone Pillar"
+          },
+          {
+            "id": 4,
+            "idHex": "04",
+            "name": "Buer"
+          },
+          {
+            "id": 11,
+            "idHex": "0B",
+            "name": "Cagnazzo"
+          },
+          {
+            "id": 9,
+            "idHex": "09",
+            "name": "Catoblepas"
+          },
+          {
+            "id": 14,
+            "idHex": "0E",
+            "name": "Creaking Skull"
+          },
+          {
+            "id": 20,
+            "idHex": "14",
+            "name": "Curly"
+          },
+          {
+            "id": 24,
+            "idHex": "18",
+            "name": "Death"
+          },
+          {
+            "id": 18,
+            "idHex": "12",
+            "name": "Devil"
+          },
+          {
+            "id": 7,
+            "idHex": "07",
+            "name": "Final Guard"
+          },
+          {
+            "id": 1,
+            "idHex": "01",
+            "name": "Flying Armor",
+            "warn": true
+          },
+          {
+            "id": 2,
+            "idHex": "02",
+            "name": "Giant Bat",
+            "warn": true
+          },
+          {
+            "id": 6,
+            "idHex": "06",
+            "name": "Giant Ghost"
+          },
+          {
+            "id": 8,
+            "idHex": "08",
+            "name": "Great Armor"
+          },
+          {
+            "id": 22,
+            "idHex": "16",
+            "name": "Imp"
+          },
+          {
+            "id": 19,
+            "idHex": "13",
+            "name": "Manticore"
+          },
+          {
+            "id": 15,
+            "idHex": "0F",
+            "name": "Medusa Head"
+          },
+          {
+            "id": 16,
+            "idHex": "10",
+            "name": "Persephone"
+          },
+          {
+            "id": 13,
+            "idHex": "0D",
+            "name": "Shadow Knight"
+          },
+          {
+            "id": 21,
+            "idHex": "15",
+            "name": "Sky Fish"
+          },
+          {
+            "id": 5,
+            "idHex": "05",
+            "name": "Witch"
+          }
+        ],
+        "yellow": [
+          {
+            "id": 18,
+            "idHex": "12",
+            "name": "Arc Demon"
+          },
+          {
+            "id": 32,
+            "idHex": "20",
+            "name": "Bael"
+          },
+          {
+            "id": 15,
+            "idHex": "0F",
+            "name": "Basilisk"
+          },
+          {
+            "id": 29,
+            "idHex": "1D",
+            "name": "Dead Crusader"
+          },
+          {
+            "id": 5,
+            "idHex": "05",
+            "name": "Dead Warrior"
+          },
+          {
+            "id": 20,
+            "idHex": "14",
+            "name": "Ectoplasm"
+          },
+          {
+            "id": 16,
+            "idHex": "10",
+            "name": "Erinys"
+          },
+          {
+            "id": 8,
+            "idHex": "08",
+            "name": "Flesh Golem"
+          },
+          {
+            "id": 21,
+            "idHex": "15",
+            "name": "Gargoyle"
+          },
+          {
+            "id": 34,
+            "idHex": "22",
+            "name": "Ghost Dancer"
+          },
+          {
+            "id": 10,
+            "idHex": "0A",
+            "name": "Giant Worm"
+          },
+          {
+            "id": 24,
+            "idHex": "18",
+            "name": "Golem"
+          },
+          {
+            "id": 28,
+            "idHex": "1C",
+            "name": "Gorgon"
+          },
+          {
+            "id": 35,
+            "idHex": "23",
+            "name": "Gremlin"
+          },
+          {
+            "id": 14,
+            "idHex": "0E",
+            "name": "Headhunter"
+          },
+          {
+            "id": 4,
+            "idHex": "04",
+            "name": "Iron Golem"
+          },
+          {
+            "id": 31,
+            "idHex": "1F",
+            "name": "Lilith"
+          },
+          {
+            "id": 13,
+            "idHex": "0D",
+            "name": "Lubicant"
+          },
+          {
+            "id": 17,
+            "idHex": "11",
+            "name": "Mimic"
+          },
+          {
+            "id": 23,
+            "idHex": "17",
+            "name": "Minotaur"
+          },
+          {
+            "id": 6,
+            "idHex": "06",
+            "name": "Peeping Eye"
+          },
+          {
+            "id": 19,
+            "idHex": "13",
+            "name": "Poison Worm"
+          },
+          {
+            "id": 27,
+            "idHex": "1B",
+            "name": "Quezlcoatl"
+          },
+          {
+            "id": 30,
+            "idHex": "1E",
+            "name": "Red Crow"
+          },
+          {
+            "id": 22,
+            "idHex": "16",
+            "name": "Skeleton Knight"
+          },
+          {
+            "id": 2,
+            "idHex": "02",
+            "name": "Skula",
+            "warn": true
+          },
+          {
+            "id": 33,
+            "idHex": "21",
+            "name": "Stolas"
+          },
+          {
+            "id": 7,
+            "idHex": "07",
+            "name": "Succubus"
+          },
+          {
+            "id": 25,
+            "idHex": "19",
+            "name": "Triton"
+          },
+          {
+            "id": 9,
+            "idHex": "09",
+            "name": "Tsuchinoko"
+          },
+          {
+            "id": 1,
+            "idHex": "01",
+            "name": "Undine",
+            "warn": true
+          },
+          {
+            "id": 26,
+            "idHex": "1A",
+            "name": "White Dragon"
+          },
+          {
+            "id": 11,
+            "idHex": "0B",
+            "name": "Wooden Golem"
+          },
+          {
+            "id": 3,
+            "idHex": "03",
+            "name": "Zombie Officer"
+          },
+          {
+            "id": 12,
+            "idHex": "0C",
+            "name": "Zombie"
+          }
+        ]
+      },
+      "default": {
+        "red": [],
+        "blue": [],
+        "yellow": []
+      },
+      "description": "Banned souls cannot be equipped; any banned soul still equipped is removed on entering a new room. Do not ban the souls shown in red. Exceptions: while Graham is alive and you are in his room, banned souls named in the three Ancient Books may be equipped; in the Underground Reservoir waterfall room, banned Manticore/Devil/Curly may be equipped. Banned souls get an \"[X]\" name prefix.",
+      "descriptionSource": "paraphrase of extra-info \"Soul bans\" (enum l1.PATCHER_SOUL_BANS = 15); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Stored as a 15-byte bitfield (class x1): red id r -> bit r, blue id b -> bit 56+b, yellow id y -> bit 81+y (ids are 1-based; bit 0, 56, 81 unused). URL param sbans. Patch only runs when at least one soul is banned: list header + [count, ids...] x3 in the 0x087AC000 pool, checks hooked at 0x080104E0 and 0x08049004 (roles INFERRED: room entry / soul-equip menu), name rewrite (max 17 chars) in soul-name tables scanned from 0x080F3434 (red) / 0x080F37C8 (blue) / 0x080F3954 (yellow). Adapts its code when Doppelganger is on (doppelgangerIsOn, checks the second soul set at 0x0200032E). Red-flagged rows: Flying Armor/Giant Bat (blue) and Undine/Skula (yellow) - movement abilities needed for progression (INFERRED reason).",
+      "uiControl": "3 tables (red/blue/yellow): ID (hex) | Name | Ban checkbox; rows sorted by name; Flying Armor, Giant Bat, Undine, Skula rows have class \"warn\" (red text)",
+      "reducerAction": "setSoulBan",
+      "urlParam": "sbans",
+      "helpEnum": "PATCHER_SOUL_BANS",
+      "evidence": "research/pretty/qol.js:11546-11675, 10825-10867 (x1), 9832-9853",
+      "status": "VERIFIED",
+      "romFootprint": [
+        {
+          "patcherMethod": "soulBans",
+          "measuredInRun": "soulBans (Dryad only)",
+          "inPlace": [
+            "0x080104E0+4",
+            "0x08049004+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 222,
+              "from": "0x8113DF0",
+              "to": "0x8113ED0"
+            },
+            "dacoEndROM": {
+              "bytes": 7,
+              "from": "0x87AC040",
+              "to": "0x87AC047"
+            }
+          },
+          "ramLiterals": [
+            "0x02000088",
+            "0x0200037E",
+            "0x02000E3F",
+            "0x02013269"
+          ]
+        },
+        {
+          "patcherMethod": "soulBans",
+          "measuredInRun": "soulBans (Dryad) + Doppelganger",
+          "inPlace": [
+            "0x080104E0+4",
+            "0x08049004+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 234,
+              "from": "0x8114060",
+              "to": "0x811414C"
+            },
+            "dacoEndROM": {
+              "bytes": 7,
+              "from": "0x87AC1F8",
+              "to": "0x87AC1FF"
+            }
+          },
+          "ramLiterals": [
+            "0x02000088",
+            "0x0200032E",
+            "0x0200037E",
+            "0x02000E3F",
+            "0x02013269"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "minaHeal",
+      "label": "Mina heal",
+      "section": "General",
+      "type": "enum",
+      "values": [
+        {
+          "value": 0,
+          "label": "Default"
+        },
+        {
+          "value": 1,
+          "label": "One time heal"
+        },
+        {
+          "value": 2,
+          "label": "Disabled"
+        }
+      ],
+      "default": 0,
+      "description": "Talking to Mina fully restores HP/MP. Default = vanilla; One time heal = Mina heals only once; Disabled = talking to Mina never heals.",
+      "descriptionSource": "paraphrase of extra-info \"Mina heal\" (enum l1.PATCHER_MINA_HEAL = 8); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "One time: hook 0x0806615C -> code tests bit0 of byte 0x020000B3; if clear it calls the vanilla heal 0x080213BC and sets the bit. Disabled = disableMinaHeal() (hook 0x0800852E in new-game init ORs bit0 into that byte, i.e. pre-marks the heal as used) FOLLOWED BY the one-time patch (switch fall-through). URL param m (1|2; omitted for 0).",
+      "uiControl": "select",
+      "reducerAction": "setMinaHeal",
+      "urlParam": "m",
+      "helpEnum": "PATCHER_MINA_HEAL",
+      "evidence": "research/pretty/qol.js:11676-11701, 11041-11047 (fall-through), 9891-9896, 9904-9908",
+      "status": "VERIFIED (disassembly)",
+      "romFootprint": [
+        {
+          "patcherMethod": "oneMinaHeal",
+          "measuredInRun": "minaHeal=1 (One time heal)",
+          "inPlace": [
+            "0x08051286+2",
+            "0x0806615C+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 36,
+              "from": "0x8113DF0",
+              "to": "0x8113E14"
+            }
+          },
+          "ramLiterals": [
+            "0x020000B0"
+          ]
+        },
+        {
+          "patcherMethod": "disableMinaHeal",
+          "measuredInRun": "minaHeal=2 (Disabled)",
+          "inPlace": [
+            "0x0800852E+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 20,
+              "from": "0x8113DF0",
+              "to": "0x8113E04"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "hammerShop",
+      "label": "Hammer's shop",
+      "section": "General",
+      "type": "enum",
+      "values": [
+        {
+          "value": 0,
+          "label": "Default"
+        },
+        {
+          "value": 1,
+          "label": "One time purchase"
+        },
+        {
+          "value": 2,
+          "label": "Disabled"
+        }
+      ],
+      "default": 0,
+      "description": "Default = vanilla; One time purchase = after buying one item from Hammer nothing else can be bought; Disabled = nothing can be bought from Hammer.",
+      "descriptionSource": "paraphrase of extra-info \"Hammer's shop\" (enum l1.PATCHER_HAMMER_SHOP = 9); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "One time: NOPs at 0x080668F4/0x0806690A (left/right no longer change quantity), quantity limits 9->1 (0x0806715C movs r0,#1; byte 0x08067218 := 0x01), hook 0x08067506 (can-buy check: refuses if bit1 of 0x020000B3 set) and hook 0x08067586 (on purchase: sets that bit). Disabled = disableHammerShop() (hook 0x08008532 ORs bit1 at new game) followed by the one-time patch. URL param h. Author description of the same hooks: ironsoul_channel.txt:5251-5256.",
+      "uiControl": "select",
+      "reducerAction": "setHammerShop",
+      "urlParam": "h",
+      "helpEnum": "PATCHER_HAMMER_SHOP",
+      "evidence": "research/pretty/qol.js:11702-11727, 11048-11054, 9897-9903, 9909-9913",
+      "status": "VERIFIED (disassembly + author description)",
+      "romFootprint": [
+        {
+          "patcherMethod": "hammerShopMax1Item",
+          "measuredInRun": "hammerShop=1 (One time purchase)",
+          "inPlace": [
+            "0x08051286+2",
+            "0x080668F4+2",
+            "0x0806690A+2",
+            "0x0806715C+2",
+            "0x08067218+1",
+            "0x08067506+4",
+            "0x08067586+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 52,
+              "from": "0x8113DF0",
+              "to": "0x8113E24"
+            }
+          },
+          "ramLiterals": [
+            "0x020000B0"
+          ]
+        },
+        {
+          "patcherMethod": "disableHammerShop",
+          "measuredInRun": "hammerShop=2 (Disabled)",
+          "inPlace": [
+            "0x08008532+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 20,
+              "from": "0x8113DF0",
+              "to": "0x8113E04"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "enableIngameTracker",
+      "label": "In-game tracker",
+      "section": "General",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "In-game tracking: (1) pause menu \"ENEMY\" shows the bosses still alive as letters S M A G H D L B (creaking Skull, Manticore, great Armor, big Golem, Headhunter, Death, Legion, Balore); (2) map save points of an area turn gray once its save heal is used; (3) CASTLE MAP 1/2/3 regions are darkened for contrast; (4) Mina heal / Hammer purchase are tracked too; (5) at a new game every save point is revealed on the map - hold Select while confirming the name to skip the reveal.",
+      "descriptionSource": "paraphrase of extra-info \"In-game tracker\" (enum l1.PATCHER_INGAME_TRACKER = 10); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": "enableSaveHealOncePerArea / minaHeal / hammerShop (for the gray-out indicators to mean anything)",
+      "notes": "String \"Boss~SMAGHDLB\" written at 0x080F8EFE; hook 0x08041348 replaces letters whose boss bit is set in u16 0x0200037E with \"_\" (0x5F) using the mask table at the start of its 0x087AC000 block: S=0x0800 M=0x0400 A=0x8000 G=0x1000 H=0x0010 D=0x0002 L=0x0020 B=0x0040 (OR = 0x9C72). Hook 0x08010C96: for each set bit of 0x020000B0 (31..0) a per-bit table (32 offsets; bits 0-9, 12 = areas, 24 = Mina, 25 = Hammer) lists map-icon addresses (u16 + 0x08110000) that are drawn grayed. Hook 0x08008540 (new game): unless KEYINPUT (0x04000130) shows Select held, writes 17 (offset,value) pairs into 0x020000B4+offset (map-explored bits of the 17 save rooms). In-place edits at 0x081183D8/0x081183EE (INFERRED: castle-map palette darkening).",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleIngameTracker",
+      "urlParam": "flags (bit 5)",
+      "helpEnum": "PATCHER_INGAME_TRACKER",
+      "evidence": "research/pretty/qol.js:11728-11744 (control), research/pretty/qol.js:12562-12658 (help text)",
+      "status": "VERIFIED (disassembly of emitted code)",
+      "romFootprint": [
+        {
+          "patcherMethod": "ingameTracker",
+          "measuredInRun": "enableIngameTracker",
+          "inPlace": [
+            "0x08008540+4",
+            "0x08010C96+4",
+            "0x08041348+4",
+            "0x080F8EFE+13",
+            "0x081183D8+4",
+            "0x081183EE+2"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 246,
+              "from": "0x8113DF0",
+              "to": "0x8113EE6"
+            },
+            "dacoEndROM": {
+              "bytes": 150,
+              "from": "0x87AC040",
+              "to": "0x87AC0D7"
+            }
+          },
+          "ramLiterals": [
+            "0x020000B0",
+            "0x020000B4",
+            "0x0200037E",
+            "0x04000130"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableDownToSave",
+      "label": "Press down to save",
+      "section": "Save modifiers",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Vanilla opens the save prompt with Up at a save statue (which also heals); this adds Down as an alternative that opens the save prompt WITHOUT using the heal.",
+      "descriptionSource": "paraphrase of extra-info \"Press down to save\" (enum l1.PATCHER_DOWN_TO_SAVE = 16); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Edits at 0x0805490E, 0x0805491A, 0x08054928, 0x08054932, 0x08054988 plus 42 bytes of code. Pairs naturally with Save heal only once per area.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleDownToSave",
+      "urlParam": "flags (bit 10)",
+      "helpEnum": "PATCHER_DOWN_TO_SAVE",
+      "evidence": "research/pretty/qol.js:11749-11765 (control), research/pretty/qol.js:12704-12712 (help text)",
+      "status": "VERIFIED (write log)",
+      "romFootprint": [
+        {
+          "patcherMethod": "pressDownToSave",
+          "measuredInRun": "enableDownToSave",
+          "inPlace": [
+            "0x0805490E+2",
+            "0x0805491A+4",
+            "0x08054928+4",
+            "0x08054932+2",
+            "0x08054988+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 42,
+              "from": "0x8113DF0",
+              "to": "0x8113E1A"
+            }
+          },
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "enableSoftcore",
+      "label": "Softcore mode",
+      "section": "Save modifiers",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Makes \"CopperSoul with deaths allowed\" workable by auto-writing parts of the save file so that dying/reloading cannot be abused: (1) the game is saved on entering a pre-Graham boss fight while the boss is alive (locks you into the fight); (2) the suspend slot is deleted when a main save is loaded; (3) picking up a non-major room item (not a soul/book) saves that item's discovery flag (not the inventory); (4) a monster drop saves its drop discovery flag (relevant with the randomizer's \"Drop Each Drop Slot Once Only Mode\"); (5) using a consumable writes min(current, saved) quantity to the save (not for Rotten Meat / Spoiled Milk); (6) \"bad\" equipment equipped by Auto-equip items is written to the save. Bad = weapons without poison that are fast (<10 frames/hit) with ATK<25 or slow (>=10) with ATK<34; armor with DEF<20; every accessory except Rune Ring and Chaos Ring.",
+      "descriptionSource": "paraphrase of extra-info \"Softcore mode\" (enum l1.PATCHER_SOFTCORE = 17); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": "enableAutoEquipItems (rule 6 only matters with it)",
+      "notes": "Largest code feature (686 bytes in the 0x08113DF0 pool, 7 hooks: 0x08007642, 0x0800EC34 (14 B), 0x080108BE, 0x08044532, 0x0804B29E, 0x0804B842, 0x080685D0). 0x080685D0 is 4 bytes from Fuse dropOnce writes at 0x080685C4-0x080685D5 (adjacent, not overlapping). RAM refs 0x02000338, 0x02000360 (pickup flags), 0x0200037E (boss flags), 0x02000428, 0x0201325C/0x02013294/0x020133B0 (inventory/save buffer).",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleSoftcore",
+      "urlParam": "flags (bit 11)",
+      "helpEnum": "PATCHER_SOFTCORE",
+      "evidence": "research/pretty/qol.js:11766-11782 (control), research/pretty/qol.js:12713-12853 (help text)",
+      "status": "VERIFIED (write log); semantics from help text",
+      "romFootprint": [
+        {
+          "patcherMethod": "softcoreMode",
+          "measuredInRun": "enableSoftcore",
+          "inPlace": [
+            "0x08007642+4",
+            "0x0800EC34+14",
+            "0x080108BE+4",
+            "0x08044532+4",
+            "0x0804B29E+4",
+            "0x0804B842+4",
+            "0x080685D0+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 686,
+              "from": "0x8113DF0",
+              "to": "0x81140A6"
+            }
+          },
+          "ramLiterals": [
+            "0x02000338",
+            "0x02000360",
+            "0x0200037E",
+            "0x02000428",
+            "0x0201325C",
+            "0x02013294",
+            "0x020133B0"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableHODQuicksave",
+      "label": "HoD quicksave",
+      "section": "Save modifiers",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "SLEEP in the pause menu also acts as a quicksave (Harmony of Dissonance style): it writes both the main save slot and the suspend slot, the main slot keeping its save-room location. Before the first real save only the suspend slot is written.",
+      "descriptionSource": "paraphrase of extra-info \"HoD quicksave\" (enum l1.PATCHER_HOD_QUICKSAVE = 19); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": "enableSuspendsWithoutSaving (useful together; not required by code)",
+      "notes": "Hook 0x0804BE6C; RAM ref 0x02000038.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleHODQuicksave",
+      "urlParam": "flags (bit 13)",
+      "helpEnum": "PATCHER_HOD_QUICKSAVE",
+      "evidence": "research/pretty/qol.js:11783-11799 (control), research/pretty/qol.js:12854-12868 (help text)",
+      "status": "VERIFIED (write log)",
+      "romFootprint": [
+        {
+          "patcherMethod": "harmonyOfDissonanceQuicksave",
+          "measuredInRun": "enableHODQuicksave",
+          "inPlace": [
+            "0x0804BE6C+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 106,
+              "from": "0x8113DF0",
+              "to": "0x8113E5A"
+            }
+          },
+          "ramLiterals": [
+            "0x02000038"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableWeaponBox",
+      "label": "Skull Key to Weapon Box",
+      "section": "Extra",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Gives the otherwise useless Skull Key a purpose: it becomes \"Weapon Box\", a consumable that replaces the current weapon with a random weapon that is not on the equipment ban list (a portable random weapon drop usable any time). Not affected by Auto-consume duplicates.",
+      "descriptionSource": "paraphrase of extra-info \"Skull Key to Weapon Box\" (enum l1.PATCHER_WEAPON_BOX = 11); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": "equipmentBans are honoured only when enableAutoEquipItems is on and something is banned (weaponBansAddr is set by the auto-equip patch, which runs first)",
+      "notes": "Renames item text at 0x080F2C9A (\"Weapon Box\") and description at 0x080F3F02, rewrites two 64-byte icon/graphics rows at 0x081C6A44/0x081C6C44, hook 0x0804B48C. If the weapon ban list holds >= 59 entries the box does nothing. Quirk: when weaponBansAddr is null the code reads ROM byte 0 (bytes[null & ...]) for the count check - harmless on a real ROM (0x2E < 59). Not part of either preset on purpose (Discord ironsoul_channel.txt:5533).",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleWeaponBox",
+      "urlParam": "flags (bit 6)",
+      "helpEnum": "PATCHER_WEAPON_BOX",
+      "evidence": "research/pretty/qol.js:11804-11821, 10010-10027",
+      "status": "VERIFIED",
+      "romFootprint": [
+        {
+          "patcherMethod": "skullKeyToRandomWeapon",
+          "measuredInRun": "enableWeaponBox",
+          "inPlace": [
+            "0x0804B48C+4",
+            "0x080F2C9A+12",
+            "0x080F3F02+45",
+            "0x081C6A44+64",
+            "0x081C6C44+64"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 58,
+              "from": "0x8113DF0",
+              "to": "0x8113E2A"
+            }
+          },
+          "ramLiterals": [
+            "0x02000E43"
+          ]
+        },
+        {
+          "patcherMethod": "skullKeyToRandomWeapon",
+          "measuredInRun": "weaponBox + autoEquip + ban (box honours ban list)",
+          "inPlace": [
+            "0x0804B48C+4",
+            "0x080F2C9A+12",
+            "0x080F3F02+45",
+            "0x081C6A44+64",
+            "0x081C6C44+64"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 86,
+              "from": "0x8113E48",
+              "to": "0x8113E9E"
+            }
+          },
+          "ramLiterals": [
+            "0x02000E43"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "enableRevealBestiary",
+      "label": "Reveal bestiary",
+      "section": "Extra",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Reveals every enemy-data entry in the pause menu (spoils resistances/weaknesses/HP); meant to make the challenge easier.",
+      "descriptionSource": "paraphrase of extra-info \"Reveal bestiary\" (enum l1.PATCHER_REVEAL_BESTIARY = 12); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Two 2-byte edits at 0x0804D41C and 0x0804D754 (orrs instead of the vanilla test).",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleRevealBestiary",
+      "urlParam": "flags (bit 7)",
+      "helpEnum": "PATCHER_REVEAL_BESTIARY",
+      "evidence": "research/pretty/qol.js:11822-11838 (control), research/pretty/qol.js:12676-12686 (help text)",
+      "status": "VERIFIED",
+      "romFootprint": [
+        {
+          "patcherMethod": "completeBestiary",
+          "measuredInRun": "enableRevealBestiary",
+          "inPlace": [
+            "0x0804D41C+2",
+            "0x0804D754+2"
+          ],
+          "freeSpace": {},
+          "ramLiterals": []
+        }
+      ]
+    },
+    {
+      "key": "enableDoppelganger",
+      "label": "Doppelganger",
+      "section": "Extra",
+      "type": "bool",
+      "values": [
+        false,
+        true
+      ],
+      "default": false,
+      "description": "Two soul sets (A/B) that can be swapped on the fly like Dawn of Sorrow's Doppelganger: Select swaps sets; Up+Select opens the map (Up must be exact - Up-Left/Up-Right + Select swaps). In the soul menu Left/Right switches between set A and B.",
+      "descriptionSource": "paraphrase of extra-info \"Doppelganger\" (enum l1.PATCHER_DOPPELGANGER = 18); verbatim: node tools/re/qol-harness.js dump -> extraInfo",
+      "dependsOn": null,
+      "notes": "Changed 2025/08/27 from Attack+Ability to Select. Second soul-set struct at EWRAM 0x0200032D; soul-menu help text pointer 0x085078C0 -> new text in the 0x087AC000 pool; 9 hooks (0x08000256, 0x080008E0, 0x0804773E, 0x08048F6E, 0x08048F86, 0x080494EC, 0x08049A88, 0x0805D01C, 0x085078C0) + two DIRECT byte writes (0x1F,0x00 at 0x080E5D6C and 0x08266798, done via bytes[] not write()). Soul bans adapt to it.",
+      "uiControl": "input[type=checkbox]",
+      "reducerAction": "toggleDoppelganger",
+      "urlParam": "flags (bit 12)",
+      "helpEnum": "PATCHER_DOPPELGANGER",
+      "evidence": "research/pretty/qol.js:11839-11855 (control), research/pretty/qol.js:12869-12889 (help text)",
+      "status": "VERIFIED (write log incl. direct writes)",
+      "romFootprint": [
+        {
+          "patcherMethod": "dawnOfSorrowDoppelganger",
+          "measuredInRun": "enableDoppelganger",
+          "inPlace": [
+            "0x08000256+4",
+            "0x080008E0+4",
+            "0x0804773E+4",
+            "0x08048F6E+2",
+            "0x08048F86+4",
+            "0x080494EC+4",
+            "0x08049A88+4",
+            "0x0805D01C+4",
+            "0x085078C0+4"
+          ],
+          "freeSpace": {
+            "germanBestiaryFlavorText": {
+              "bytes": 614,
+              "from": "0x8113DF0",
+              "to": "0x8114060"
+            },
+            "dacoEndROM": {
+              "bytes": 440,
+              "from": "0x87AC040",
+              "to": "0x87AC1F8"
+            }
+          },
+          "ramLiterals": [
+            "0x02000014",
+            "0x02000064",
+            "0x02000088",
+            "0x0200032D",
+            "0x02013269"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "action:download",
+      "label": "Download patched ROM",
+      "section": "Extra",
+      "type": "other",
+      "values": [
+        "click"
+      ],
+      "default": null,
+      "description": null,
+      "descriptionSource": null,
+      "dependsOn": "rom",
+      "notes": "Runs yh(state): builds a fresh patcher over a copy of the ROM, applies the features in a FIXED order, then downloads a Blob (application/octet-stream) named state.outFile. The button gets class \"disabled\" for 1 s.",
+      "uiControl": "button.save-patch-button \"Download patched ROM\"",
+      "reducerAction": null,
+      "urlParam": null,
+      "helpEnum": null,
+      "evidence": "research/pretty/qol.js:10983-11063, 11857-11861",
+      "status": "VERIFIED (runtime e2e identicalToDirectRun=true)",
+      "romFootprint": []
+    }
+  ],
+  "presets": {
+    "----- (value 0: no-op)": {
+      "note": "Selecting \"-----\" only sets preset=0; all other settings stay as they are. Values below are the app defaults (initial state / Reset settings).",
+      "preset": 0,
+      "muteBGM": "(unchanged - kept from current state/localStorage)",
+      "character": 0,
+      "showStartingStats": false,
+      "startingStats.hp": 320,
+      "startingStats.mp": 80,
+      "startingStats.strength": 10,
+      "startingStats.constitution": 12,
+      "startingStats.intelligence": 11,
+      "startingStats.luck": 9,
+      "enableSuspendsWithoutSaving": false,
+      "enableSaveHealOncePerArea": false,
+      "enableBossKillGearReset": false,
+      "enableAutoConsumeDuplicates": false,
+      "enableDisableEquipping": false,
+      "enableAllBosses": false,
+      "enableAutoEquipItems": false,
+      "equipmentBans": [],
+      "soulBans": {
+        "red": [],
+        "blue": [],
+        "yellow": []
+      },
+      "minaHeal": 0,
+      "hammerShop": 0,
+      "enableIngameTracker": false,
+      "enableDownToSave": false,
+      "enableSoftcore": false,
+      "enableHODQuicksave": false,
+      "enableWeaponBox": false,
+      "enableRevealBestiary": false,
+      "enableDoppelganger": false,
+      "shareQuery": ""
+    },
+    "CopperSoul": {
+      "preset": 1,
+      "muteBGM": "(unchanged - kept from current state/localStorage)",
+      "character": 0,
+      "showStartingStats": false,
+      "startingStats.hp": 320,
+      "startingStats.mp": 80,
+      "startingStats.strength": 10,
+      "startingStats.constitution": 12,
+      "startingStats.intelligence": 11,
+      "startingStats.luck": 9,
+      "enableSuspendsWithoutSaving": true,
+      "enableSaveHealOncePerArea": true,
+      "enableBossKillGearReset": true,
+      "enableAutoConsumeDuplicates": true,
+      "enableDisableEquipping": true,
+      "enableAllBosses": true,
+      "enableAutoEquipItems": true,
+      "equipmentBans": [],
+      "soulBans": {
+        "red": [
+          "Dryad",
+          "Kyoma Demon"
+        ],
+        "blue": [
+          "Alura Une",
+          "Curly",
+          "Devil",
+          "Final Guard",
+          "Manticore",
+          "Persephone"
+        ],
+        "yellow": [
+          "Giant Worm",
+          "Succubus"
+        ]
+      },
+      "minaHeal": 1,
+      "hammerShop": 1,
+      "enableIngameTracker": true,
+      "enableDownToSave": false,
+      "enableSoftcore": false,
+      "enableHODQuicksave": false,
+      "enableWeaponBox": false,
+      "enableRevealBestiary": false,
+      "enableDoppelganger": false,
+      "shareQuery": "?flags=0PwMAAA&sbans=0AAAAAAIAQIAAHwAJAAAA&m=1&h=1"
+    },
+    "IronSoul": {
+      "preset": 2,
+      "muteBGM": "(unchanged - kept from current state/localStorage)",
+      "character": 0,
+      "showStartingStats": false,
+      "startingStats.hp": 320,
+      "startingStats.mp": 80,
+      "startingStats.strength": 10,
+      "startingStats.constitution": 12,
+      "startingStats.intelligence": 11,
+      "startingStats.luck": 9,
+      "enableSuspendsWithoutSaving": true,
+      "enableSaveHealOncePerArea": true,
+      "enableBossKillGearReset": true,
+      "enableAutoConsumeDuplicates": true,
+      "enableDisableEquipping": true,
+      "enableAllBosses": true,
+      "enableAutoEquipItems": true,
+      "equipmentBans": [
+        "Ascalon",
+        "Balmung",
+        "Claimh Solais",
+        "Death's Sickle",
+        "Excalibur",
+        "Final Sword",
+        "Positron Rifle"
+      ],
+      "soulBans": {
+        "red": [
+          "Dryad",
+          "Kyoma Demon",
+          "Nightmare",
+          "Slime"
+        ],
+        "blue": [
+          "Alura Une",
+          "Curly",
+          "Devil",
+          "Final Guard",
+          "Manticore",
+          "Persephone"
+        ],
+        "yellow": [
+          "Giant Worm",
+          "Succubus"
+        ]
+      },
+      "minaHeal": 2,
+      "hammerShop": 2,
+      "enableIngameTracker": true,
+      "enableDownToSave": false,
+      "enableSoftcore": false,
+      "enableHODQuicksave": false,
+      "enableWeaponBox": false,
+      "enableRevealBestiary": false,
+      "enableDoppelganger": false,
+      "shareQuery": "?flags=0PwMAAA&ebans=13A1C1B154A1I7A&sbans=0AAAAgAMAQIAAHwAJAAAA&m=2&h=2"
+    }
+  },
+  "changelog": [
+    {
+      "version/date": "2025/09/01",
+      "text": "Shanoa: pause-menu portrait added.",
+      "items": [
+        "Shanoa: pause-menu portrait added."
+      ],
+      "itemCountInApp": 1
+    },
+    {
+      "version/date": "2025/08/28",
+      "text": "Shanoa: minimum red-soul cooldown raised to 50f. Shanoa: 400f red-soul cooldowns lowered to 350f. Shanoa: Man-Eater cooldown 80f -> 150f. Shanoa: Giant Bat nerf - MP capped at 27 while in bat form, cost unchanged. Shanoa: damage dealt while a familiar is active restores MP.",
+      "items": [
+        "Shanoa: minimum red-soul cooldown raised to 50f.",
+        "Shanoa: 400f red-soul cooldowns lowered to 350f.",
+        "Shanoa: Man-Eater cooldown 80f -> 150f.",
+        "Shanoa: Giant Bat nerf - MP capped at 27 while in bat form, cost unchanged.",
+        "Shanoa: damage dealt while a familiar is active restores MP."
+      ],
+      "itemCountInApp": 6
+    },
+    {
+      "version/date": "2025/08/27",
+      "text": "Doppelganger swap input changed from Attack+Ability to Select; map is now Up+Select.",
+      "items": [
+        "Doppelganger swap input changed from Attack+Ability to Select; map is now Up+Select."
+      ],
+      "itemCountInApp": 1
+    },
+    {
+      "version/date": "2025/08/25",
+      "text": "Doppelganger feature added. Soul ban list adjusted for Doppelganger. Harmony of Dissonance quicksave added. Play as Shanoa added. Adjustable starting stats added. The \"Select Data\" description in the main menu is changed by the patch so a patched ROM is recognisable. BGM mute added.",
+      "items": [
+        "Doppelganger feature added.",
+        "Soul ban list adjusted for Doppelganger.",
+        "Harmony of Dissonance quicksave added.",
+        "Play as Shanoa added.",
+        "Adjustable starting stats added.",
+        "The \"Select Data\" description in the main menu is changed by the patch so a patched ROM is recognisable.",
+        "BGM mute added."
+      ],
+      "itemCountInApp": 7
+    },
+    {
+      "version/date": "2025/07/20",
+      "text": "Press down to save added. Softcore mode added.",
+      "items": [
+        "Press down to save added.",
+        "Softcore mode added."
+      ],
+      "itemCountInApp": 2
+    },
+    {
+      "version/date": "2025/07/11",
+      "text": "Manual equipping can be disabled. Soul ban list added. Banned equipment is renamed to show it is banned (example given: \"Positron Rifle\" -> \"[X]PositrnRfle\"; this example is a bare text node inside the <ul>, not an <li>). Ban list tables sorted alphabetically by name.",
+      "items": [
+        "Manual equipping can be disabled.",
+        "Soul ban list added.",
+        "Banned equipment is renamed to show it is banned (example given: \"Positron Rifle\" -> \"[X]PositrnRfle\"; this example is a bare text node inside the <ul>, not an <li>).",
+        "Ban list tables sorted alphabetically by name."
+      ],
+      "itemCountInApp": 5
+    }
+  ],
+  "changelogNotes": "Items are paraphrased from the \"Change log\" tab (research/pretty/qol.js:11960-12046); verbatim via `node tools/re/qol-harness.js dump` -> changelog. The tab also has an empty \"Tracker\" changelog box.",
+  "externalTimeline": [
+    {
+      "date": "2025-06-02",
+      "source": "research/kemono/ironsoul_channel.txt:5133-5136 (dacoyaqi)",
+      "text": "First public release of the QoL patch + tracker at https://coppersoulqol.surge.sh/ (demo.mp4, tracker_example.mp4 attachments not downloadable)."
+    },
+    {
+      "date": "2025-06-02",
+      "source": "ironsoul_channel.txt:5223-5258",
+      "text": "Author: custom code lives in the German bestiary flavor text; conflict at 0x080D7080 with the randomizer moved; boss-rush timer repurposed for save-heal/Mina/Hammer state; description of the Hammer shop hooks. fusecv notes a Thumb \"cmp r0,r1\" with two low registers in hi-register form (0x4508) at 0x08113EEC in that build."
+    },
+    {
+      "date": "2025-06-02",
+      "source": "ironsoul_channel.txt:5261",
+      "text": "Small Lua tracker script fix pushed."
+    },
+    {
+      "date": "2025-07-07",
+      "source": "ironsoul_channel.txt:5529-5537",
+      "text": "\"BIG update\": presets (CopperSoul, IronSoul) and Weapon Box (deliberately in neither preset; honours the weapon ban list)."
+    },
+    {
+      "date": "2025-07-13",
+      "source": "ironsoul_channel.txt:5572-5576",
+      "text": "Soul bans added (in-app changelog dates this 2025/07/11)."
+    },
+    {
+      "date": "2025-07-20",
+      "source": "ironsoul_channel.txt:5633-5637",
+      "text": "Softcore mode added."
+    },
+    {
+      "date": "2025-08-26",
+      "source": "ironsoul_channel.txt:5961-5968",
+      "text": "Starting stats, Doppelganger, HoD quicksave, Shanoa mode added."
+    },
+    {
+      "date": "2025-08-27",
+      "source": "ironsoul_channel.txt:6309-6314",
+      "text": "Doppelganger input changed to Select / Up+Select map."
+    },
+    {
+      "date": "2025-08-28",
+      "source": "ironsoul_channel.txt:6429-6434",
+      "text": "Shanoa cooldown adjustments."
+    },
+    {
+      "date": "2025-08-29",
+      "source": "ironsoul_channel.txt:6554-6560",
+      "text": "Shanoa bat/familiar changes (27 MP chosen = MP needed to reach a specific item with double jump)."
+    },
+    {
+      "date": "2025-09-01",
+      "source": "ironsoul_channel.txt:6700, 6722",
+      "text": "Final update (\"good enough\"); author states code pool starts 0x08113DF0 (German bestiary text) and data pool 0x087AC000 (\"7ac0 -> taco -> daco\")."
+    },
+    {
+      "date": "2026-02-15",
+      "source": "ironsoul_channel.txt:7260-7261",
+      "text": "fusecv publishes copper_qol20260213.tar, a RELINK-patch re-implementation of a subset of the QoL features for Fuse's relink patcher (ejectable parts, includes an IronSoul weapon-ban part). Attachment not downloadable."
+    }
+  ],
+  "persistence": {
+    "localStorage": [
+      {
+        "key": "muteBGM",
+        "value": "JSON boolean string (\"true\"/\"false\")",
+        "writtenBy": "toggleMuteBGM",
+        "readAt": "initial state, Reset settings",
+        "evidence": "research/pretty/qol.js:13193-13198"
+      }
+    ],
+    "sessionStorage": [],
+    "cookies": [],
+    "urlQuery": "All other option state is mirrored into the page URL (history.replaceState on every change) - see shareUrl. preset, showStartingStats, muteBGM, rom are not in the URL."
+  },
+  "shareUrl": {
+    "evidence": "research/pretty/qol.js:9378-9432 (codec), 13398 (flag order), 13400-13468 (decode/encode), 13477-13480 (replaceState)",
+    "status": "VERIFIED (codec cross-checked on 500 random inputs; preset round-trips equal)",
+    "params": [
+      {
+        "name": "flags",
+        "when": "any of the 14 boolean flags is on",
+        "content": "u32 LE bitfield (4 bytes) packed with the byte codec",
+        "bitOrder": [
+          {
+            "bit": 0,
+            "key": "enableSuspendsWithoutSaving",
+            "singleFlagValue": "11A1Q4A"
+          },
+          {
+            "bit": 1,
+            "key": "enableAutoEquipItems",
+            "singleFlagValue": "11A1g4A"
+          },
+          {
+            "bit": 2,
+            "key": "enableBossKillGearReset",
+            "singleFlagValue": "11B5A"
+          },
+          {
+            "bit": 3,
+            "key": "enableSaveHealOncePerArea",
+            "singleFlagValue": "11C5A"
+          },
+          {
+            "bit": 4,
+            "key": "enableAutoConsumeDuplicates",
+            "singleFlagValue": "11E5A"
+          },
+          {
+            "bit": 5,
+            "key": "enableIngameTracker",
+            "singleFlagValue": "11I5A"
+          },
+          {
+            "bit": 6,
+            "key": "enableWeaponBox",
+            "singleFlagValue": "11Q5A"
+          },
+          {
+            "bit": 7,
+            "key": "enableRevealBestiary",
+            "singleFlagValue": "11g5A"
+          },
+          {
+            "bit": 8,
+            "key": "enableAllBosses",
+            "singleFlagValue": "12A1E3A"
+          },
+          {
+            "bit": 9,
+            "key": "enableDisableEquipping",
+            "singleFlagValue": "12A1I3A"
+          },
+          {
+            "bit": 10,
+            "key": "enableDownToSave",
+            "singleFlagValue": "12A1Q3A"
+          },
+          {
+            "bit": 11,
+            "key": "enableSoftcore",
+            "singleFlagValue": "12A1g3A"
+          },
+          {
+            "bit": 12,
+            "key": "enableDoppelganger",
+            "singleFlagValue": "11A1B4A"
+          },
+          {
+            "bit": 13,
+            "key": "enableHODQuicksave",
+            "singleFlagValue": "11A1C4A"
+          }
+        ],
+        "decodeRule": "if present, EVERY flag is set from its bit (absent bits -> false); invalid -> console.error(\"Invalid flags query string\") and defaults kept"
+      },
+      {
+        "name": "st",
+        "when": "startingStats differ from Soma vanilla",
+        "content": "12 bytes: u16 LE hp, mp, strength, constitution, intelligence, luck; packed with the byte codec; decoded with wA.fromBytes (no clamping on load)"
+      },
+      {
+        "name": "ebans",
+        "when": "any equipment ban bit set",
+        "content": "13-byte bitfield (weapon id -> bit id, armor/accessory id -> bit 59+id), byte codec"
+      },
+      {
+        "name": "sbans",
+        "when": "any soul ban bit set",
+        "content": "15-byte bitfield (red id -> bit id, blue -> 56+id, yellow -> 81+id), byte codec"
+      },
+      {
+        "name": "m",
+        "when": "minaHeal != 0",
+        "content": "decimal 1|2; values outside 0..2 ignored"
+      },
+      {
+        "name": "h",
+        "when": "hammerShop != 0",
+        "content": "decimal 1|2; values outside 0..2 ignored"
+      },
+      {
+        "name": "ch",
+        "when": "character != Soma",
+        "content": "decimal 1 (Shanoa); other values ignored"
+      }
+    ],
+    "byteCodec": "Cl(bytes): b = base64url(bytes) without \"=\" padding; rle = for each run of identical chars (max 63) emit ALPHABET[runLength] + char, ALPHABET = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-\"; result = (b.length < rle.length) ? \"0\"+b : \"1\"+rle. Decoder H(s): \"1\" -> run-length expand then base64url-decode; \"0\" -> base64url-decode; any other first char returns the remaining STRING (bug: callers then treat it as bytes).",
+    "examples": {
+      "CopperSoul": "?flags=0PwMAAA&sbans=0AAAAAAIAQIAAHwAJAAAA&m=1&h=1",
+      "IronSoul": "?flags=0PwMAAA&ebans=13A1C1B154A1I7A&sbans=0AAAAgAMAQIAAHwAJAAAA&m=2&h=2",
+      "ShanoaDefaultsOnly": "?st=0GAEyAAoAAAALAAkA&ch=1"
+    }
+  },
+  "patchApplicationOrder": [
+    "(constructor) signature text + Select Data pointer",
+    "muteBGM",
+    "playAsShanoa (character=Shanoa)",
+    "setStartingStat (stats != Soma vanilla)",
+    "noSaveRequirementSuspend",
+    "dawnOfSorrowDoppelganger",
+    "equipItemsOnPickup (auto-equip; ban tables only if any ban)",
+    "soulBans (only if any soul banned)",
+    "disableEquipping",
+    "resetEquipmentOnBossKill",
+    "saveHealOncePerArea",
+    "autoConsumeDuplicatePickups",
+    "ingameTracker",
+    "skullKeyToRandomWeapon",
+    "completeBestiary",
+    "requireKillingAllPreGrahamBosses",
+    "minaHeal: 2 -> disableMinaHeal then oneMinaHeal; 1 -> oneMinaHeal",
+    "hammerShop: 2 -> disableHammerShop then hammerShopMax1Item; 1 -> hammerShopMax1Item",
+    "pressDownToSave",
+    "softcoreMode",
+    "harmonyOfDissonanceQuicksave"
+  ],
+  "patchApplicationOrderNotes": "research/pretty/qol.js:10983-11061. Free space is handed out by a bump allocator (class JM: pools germanBestiaryFlavorText=0x08113DF0 and dacoEndROM=0x087AC000, each allocation rounded up to 4) in this order, so the address of every piece of injected code/data depends on which earlier features are enabled. A byte-identical re-implementation must keep this order.",
+  "freeSpaceUse": {
+    "baseline (no options): constructor only": {
+      "germanBestiaryFlavorText": "0x8113DF0",
+      "dacoEndROM": "0x87AC040"
+    },
+    "PRESET CopperSoul": {
+      "germanBestiaryFlavorText": "0x81141F0",
+      "dacoEndROM": "0x87AC0E8"
+    },
+    "PRESET IronSoul": {
+      "germanBestiaryFlavorText": "0x811424C",
+      "dacoEndROM": "0x87AC0F8"
+    },
+    "EVERYTHING on (IronSoul bans, Shanoa, all flags, mina/hammer disabled, muteBGM)": {
+      "germanBestiaryFlavorText": "0x8114B20",
+      "dacoEndROM": "0x87AD9F8"
+    }
+  },
+  "ramMap": {
+    "0x020000B0": "u32 repurposed boss-rush timer: bits 0..15 = save heal used in area N (bit N; 12 = Underground Cemetery); bit 24 (byte 0x020000B3 bit0) = Mina heal used; bit 25 (0x020000B3 bit1) = Hammer item bought. VERIFIED (disassembly + Lua comment + author).",
+    "0x020000B4+": "map explored bitfield (in-game tracker writes 17 save-room entries at new game). INFERRED.",
+    "0x0200037E": "u16 boss-defeated flags; masks S 0x0800, M 0x0400, A 0x8000, G 0x1000, H 0x0010, D 0x0002, L 0x0020, B 0x0040; all 8 = 0x9C72. VERIFIED (emitted table + All bosses check).",
+    "0x0200008C/8D/9E": "room map X (bit7 = lower half row), room map Y, area index. VERIFIED (save-heal helper + Lua).",
+    "0x0200A0CC": "equals 0x0815D5FC while in an area-transition room. VERIFIED (save-heal hook + Lua).",
+    "0x0200032D..": "Doppelganger second soul-set struct (soulSetStructAddr = 33555245). VERIFIED (constant).",
+    "0x02001096": "byte written each frame by the save-heal feature (0x40/0x30/0x38). Meaning INFERRED (visual)."
+  },
+  "romOverlapWithFuse": {
+    "method": "node tools/re/qol-harness.js overlap (QoL write log of every single-feature run vs docs/re/fuse-rom-usage.json patchedRanges + freeSpaceRegions)",
+    "overlappingRanges": 0,
+    "within8Bytes": {
+      "resetEquipmentOnBossKill": [
+        {
+          "qol": {
+            "addr": "0x80D7078",
+            "end": "0x80D707C",
+            "kind": "inPlace"
+          },
+          "fuse": {
+            "start": "0x080D7080",
+            "endExclusive": "0x080D7088",
+            "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+            "optionKey": "levelexp",
+            "writtenWhen": "levelexp=BossLevels4 | levelexp=BossLevels6"
+          }
+        }
+      ],
+      "saveHealOncePerArea": [
+        {
+          "qol": {
+            "addr": "0x800021C",
+            "end": "0x8000220",
+            "kind": "inPlace"
+          },
+          "fuse": {
+            "start": "0x08000220",
+            "endExclusive": "0x08000228",
+            "feature": "Teleport to start (L+Select)",
+            "optionKey": "telestart",
+            "writtenWhen": "telestart=true"
+          }
+        }
+      ],
+      "requireKillingAllPreGrahamBosses": [
+        {
+          "qol": {
+            "addr": "0x85211E1",
+            "end": "0x85211E8",
+            "kind": "inPlace"
+          },
+          "fuse": {
+            "start": "0x085211EE",
+            "endExclusive": "0x085211EF",
+            "feature": "Item placement write-back: item-location entities (type +5 := 4, +6 item kind, +8 pickup flag 160..191, +10 item id)",
+            "optionKey": "always",
+            "writtenWhen": "default settings (always or default value)"
+          }
+        }
+      ],
+      "softcoreMode": [
+        {
+          "qol": {
+            "addr": "0x80685D0",
+            "end": "0x80685D4",
+            "kind": "inPlace"
+          },
+          "fuse": {
+            "start": "0x080685C4",
+            "endExclusive": "0x080685CC",
+            "feature": "Drop each drop slot once only",
+            "optionKey": "dropOnce",
+            "writtenWhen": "dropOnce=true"
+          }
+        },
+        {
+          "qol": {
+            "addr": "0x80685D0",
+            "end": "0x80685D4",
+            "kind": "inPlace"
+          },
+          "fuse": {
+            "start": "0x080685D4",
+            "endExclusive": "0x080685D6",
+            "feature": "Drop each drop slot once only",
+            "optionKey": "dropOnce",
+            "writtenWhen": "dropOnce=true"
+          }
+        }
+      ],
+      "dawnOfSorrowDoppelganger": [
+        {
+          "qol": {
+            "addr": "0x805D01C",
+            "end": "0x805D020",
+            "kind": "inPlace"
+          },
+          "fuse": {
+            "start": "0x0805D014",
+            "endExclusive": "0x0805D015",
+            "feature": "Starting soul randomize (2 bytes)",
+            "optionKey": "always",
+            "writtenWhen": "default settings (always or default value)"
+          }
+        }
+      ]
+    },
+    "caveat": "Both sides traced on synthetic ROMs; Fuse data-dependent writes (item placement tables etc.) are only as complete as fuse-rom-usage.json."
+  },
+  "helpTexts": {
+    "note": "Non-option help panels (paraphrased). Option help is in options[].description.",
+    "patcher": {
+      "RULES": "Copper Soul = an AoS challenge built on specific randomizer settings plus extra rules. Highlighted (= automated by this patch) rules: books may name a banned soul which is then allowed for the whole Graham fight; Graham only after all earlier bosses (or as many as possible if Skula is behind Graham); one save-room heal per area (orbs allowed); Mina heals once; one Hammer purchase; save at the first save point to enable suspends; new weapons/armor/accessories (duplicates too) must be equipped at once; killing a boss \"breaks\" current equipment back to the initial loadout (default gear does not break); carry one of each found consumable, duplicates consumed at once (Anti-Venom and Uncurse Potion excepted); soul bans - healing (Dryad, Persephone, Alura Une, Succubus, Giant Worm), rush (Manticore, Devil, Curly; only for the waterfall), invincibility (Kyoma Demon, Final Guard). Not automated: glitchless; death ends the run; Flesh Golem may be used for Rotten Food.",
+      "PATCH_ORDER": "Works whenever the unpatched AoS ROM has CRC32 35536183. It can be applied before or after the randomizer; the order only changes how the graphics in the top corners of the naming screen are arranged (screenshot name_screen-8_gznpfN.png)."
+    },
+    "tracker": {
+      "KEEP_TRACK_OF_ITEMS_PICKED_UP": {
+        "title": "Item marker",
+        "text": "An orange/yellow marker is placed on the map when you enter a room with items; it turns gray once ALL items in that room are picked up. (item_pickup-CDaK7_Ec.gif)"
+      },
+      "KEEP_TRACK_OF_CONNECTING_EXITS": {
+        "title": "Connecting exits",
+        "text": "The first time you leave an area, colored points are drawn on the map showing where the two exits connect; an alternative view is under View > Connecting exits. (connecting_exits-CABGsr7T.gif, window_view_connecting_exits-CCBY9bHN.png)"
+      },
+      "KEEP_TRACK_OF_BOSSES": {
+        "title": "Bosses",
+        "text": "Boss icons light up right after the boss door opens following the kill; only the required pre-Graham bosses are shown. (boss_icons-CSPiYHx9.png)"
+      },
+      "KEEP_TRACK_OF_BOOKS": {
+        "title": "Ancient books",
+        "text": "The 3 Ancient Books name the souls that must be equipped for the final blow on Graham's 2nd phase; the tracker shows which books are in your inventory. (inline PNG)"
+      },
+      "KEEP_TRACK_OF_SAVE_HEAL": {
+        "title": "Save heals",
+        "text": "Save points are marked with a red \"+\"; using a save grays out every save point of that area. (saves-DkFJ65oy.gif)"
+      },
+      "KEEP_TRACK_OF_MINA_HEAL": {
+        "title": "Mina heal",
+        "text": "The Mina icon grays out once Mina has healed you."
+      },
+      "KEEP_TRACK_OF_HAMMER": {
+        "title": "Hammer shop",
+        "text": "The Hammer icon grays out once one purchase has been made and the shop screen is closed."
+      },
+      "SETUP_EXTRACT_ZIP": {
+        "title": "Extract the zip",
+        "text": "(screenshot only: extract-fuXpnXmI.png)"
+      },
+      "SETUP_SCRIPT": {
+        "title": "Run Lua script",
+        "text": "In mGBA: Tools > Scripting, then in the Scripting window File > Load script... and pick coppersoul_tracker.lua from the tracker zip. (tracker_setup_script-DLf-FB4Q.png)"
+      }
+    },
+    "extraPanelPlaceholder": "Placeholder in the right panel: explains that fuller explanations appear there after clicking a \"?\" box in the middle panel.",
+    "helpIndexEnums": {
+      "RULES": 0,
+      "PATCH_ORDER": 1,
+      "PATCHER_SUSPENDS": 2,
+      "PATCHER_AUTOEQUIP_ITEMS": 3,
+      "PATCHER_EQUIPMENT_BANS": 4,
+      "PATCHER_GEAR_RESET": 5,
+      "PATCHER_ONE_SAVE_PER_AREA": 6,
+      "PATCHER_AUTO_CONSUME_DUPLICATES": 7,
+      "PATCHER_MINA_HEAL": 8,
+      "PATCHER_HAMMER_SHOP": 9,
+      "PATCHER_INGAME_TRACKER": 10,
+      "PATCHER_WEAPON_BOX": 11,
+      "PATCHER_REVEAL_BESTIARY": 12,
+      "PATCHER_ALL_BOSSES": 13,
+      "PATCHER_DISABLE_EQUIPPING": 14,
+      "PATCHER_SOUL_BANS": 15,
+      "PATCHER_DOWN_TO_SAVE": 16,
+      "PATCHER_SOFTCORE": 17,
+      "PATCHER_DOPPELGANGER": 18,
+      "PATCHER_HOD_QUICKSAVE": 19,
+      "PATCHER_STARTING_STATS": 20,
+      "PATCHER_PLAY_AS": 21
+    },
+    "trackerHelpIndexEnums": {
+      "KEEP_TRACK_OF_ITEMS_PICKED_UP": 0,
+      "KEEP_TRACK_OF_CONNECTING_EXITS": 1,
+      "KEEP_TRACK_OF_BOSSES": 2,
+      "KEEP_TRACK_OF_BOOKS": 3,
+      "KEEP_TRACK_OF_SAVE_HEAL": 4,
+      "KEEP_TRACK_OF_MINA_HEAL": 5,
+      "KEEP_TRACK_OF_HAMMER": 6,
+      "SETUP_EXTRACT_ZIP": 7,
+      "SETUP_SCRIPT": 8
+    }
+  },
+  "trackerPage": {
+    "title": "CopperSoul Tracker",
+    "requires": "mGBA (link https://mgba.io/downloads.html)",
+    "download": "./tracker/1.1/coppersoul_tracker_1.1.zip",
+    "zipContents": "coppersoul_tracker.lua + CopperSoulTracker.exe (+ README.txt in our copy)",
+    "listedFeatures": [
+      "Items picked up",
+      "Connecting exits",
+      "Required bosses",
+      "Books in possession",
+      "Save heal availability",
+      "Mina heal availability",
+      "Hammer's shop availability"
+    ],
+    "menus": [
+      "File > Reset (reset tracker)",
+      "View > Connecting exits (alternate view)"
+    ],
+    "evidence": "research/pretty/qol.js:11867-11959"
+  },
+  "tracker": {
+    "files": {
+      "lua": "research/qol/tracker/coppersoul_tracker.lua",
+      "readme": "research/qol/tracker/README.txt",
+      "exe": "CopperSoulTracker.exe (NOT available / not extracted)"
+    },
+    "setup": "mGBA: load the patched ROM, Tools > Scripting > File > Load script... coppersoul_tracker.lua (once per emulator start), then run CopperSoulTracker.exe.",
+    "luaWrites": "none - the script only reads emulator memory (emu:read8/16/32) and never writes RAM/ROM.",
+    "ramReads": [
+      {
+        "addr": "0x02000000",
+        "size": "u32",
+        "use": "global frame timer (only in a commented-out throttle in frameCallback)",
+        "status": "VERIFIED (code, inactive)"
+      },
+      {
+        "addr": "0x02000064",
+        "size": "u8",
+        "use": "== 1 while in game and not in menu/map/screen transition (author comment); broadcast gate",
+        "status": "VERIFIED (code); meaning from author comment"
+      },
+      {
+        "addr": "0x02000088",
+        "size": "u32",
+        "use": "ROM pointer to the current room struct; 0 when not in game (title screen etc.). Sent as \"room pointer\". Also compared with 0x0851AE84 (Underground Cemetery entrance room).",
+        "status": "VERIFIED (code)"
+      },
+      {
+        "addr": "0x0200008C",
+        "size": "u8",
+        "use": "room map X; bit 7 set = room sits on the lower half row (y = 2*Y+1, x = X-0x80)",
+        "status": "VERIFIED (code; same byte read by the QoL save-heal helper)"
+      },
+      {
+        "addr": "0x0200008D",
+        "size": "u8",
+        "use": "room map Y (doubled by convertRoomCoords)",
+        "status": "VERIFIED"
+      },
+      {
+        "addr": "0x0200009E",
+        "size": "u8",
+        "use": "area index; overridden to 0x0C (Underground Cemetery) when Y in 0x10..0x11 and (X & ~0x80) in 0x11..0x21 (same rule as the QoL patch, which additionally requires area 7)",
+        "status": "VERIFIED"
+      },
+      {
+        "addr": "0x020000B0",
+        "size": "u32",
+        "use": "QoL flags (repurposed boss-rush timer): low 16 bits = save heals used (bit = area index), byte 3 bit0 = Mina heal used, bit1 = Hammer purchase. Written ONLY by the QoL patch features saveHealOncePerArea / minaHeal / hammerShop; without them the value is whatever the vanilla game keeps there.",
+        "status": "VERIFIED (Lua comment + disassembly of QoL code + author Discord msg ironsoul_channel.txt:5241)"
+      },
+      {
+        "addr": "0x02000360 + (bitflag >> 3)",
+        "size": "u32 read, bit test",
+        "use": "item pickup-flag bitfield; bit (bitflag % 8) of the byte for the entity's flag index (entity +8). POTENTIAL BUG (INFERRED): the script computes bitflag/8 with Lua float division and reads 32 bits at an unaligned address; mGBA bus reads align to 4, so for flag bytes not at a multiple of 4 the tested bit comes from the wrong byte. A re-implementation should use read8(0x02000360 + (flag >> 3)) & (1 << (flag & 7)).",
+        "status": "VERIFIED (code); bug INFERRED (not run)"
+      },
+      {
+        "addr": "0x0200037E",
+        "size": "u16",
+        "use": "boss-defeated flags, sent unchanged (masks S 0x0800, M 0x0400, A 0x8000, G 0x1000, H 0x0010, D 0x0002, L 0x0020, B 0x0040 - from the QoL in-game tracker table)",
+        "status": "VERIFIED"
+      },
+      {
+        "addr": "0x020003DC",
+        "size": "u32",
+        "use": "pointer to the current room's entity list (12-byte records: +0 u16 x (0x7FFF terminates), +2 u16 y, +5 u8 type (1 monster, 2 door, 3 candle?, 4 item), +6 u8 subtype (items: 1 money, 2 consumable, 3 weapon, 4 armor/accessory, 5 red, 6 blue, 7 yellow, 8 ability soul), +8 u16 pickup-flag index, +10 u16 id); at most 129 records scanned",
+        "status": "VERIFIED (code); field layout agrees with Fuse item-location entities in docs/re/fuse-rom-usage.json"
+      },
+      {
+        "addr": "0x0200A09A",
+        "size": "u16",
+        "use": "Soma/camera X (room-relative screen coordinate) -> map units: (v >> 8) + ((v & 0xFF) // 0x88), added to room map X",
+        "status": "VERIFIED (code); \"camera(?)\" per author comment"
+      },
+      {
+        "addr": "0x0200A09E",
+        "size": "u16",
+        "use": "Soma/camera Y, same conversion, added to room map Y",
+        "status": "VERIFIED"
+      },
+      {
+        "addr": "0x0200A0CC",
+        "size": "u32",
+        "use": "== 0x0815D5FC while in an area-transition room (inTransitionalRoom)",
+        "status": "VERIFIED"
+      },
+      {
+        "addr": "0x020132AE",
+        "size": "u8",
+        "use": "Ancient Book 1 count (>0 -> books bit0 \"red\")",
+        "status": "VERIFIED (code); item identity INFERRED from bit naming"
+      },
+      {
+        "addr": "0x020132AF",
+        "size": "u8",
+        "use": "Ancient Book 2 (bit1 \"blue\")",
+        "status": "VERIFIED"
+      },
+      {
+        "addr": "0x020132B0",
+        "size": "u8",
+        "use": "Ancient Book 3 (bit2 \"yellow\")",
+        "status": "VERIFIED"
+      }
+    ],
+    "romReads": [
+      {
+        "addr": "0x0815D5FC",
+        "use": "constant compared with 0x0200A0CC (transition room marker value; not dereferenced)"
+      },
+      {
+        "addr": "0x0851AE84",
+        "use": "constant: room struct of the Underground Cemetery entrance (compared with 0x02000088)"
+      },
+      {
+        "addr": "<room ptr> + 0x22 / + 0x23",
+        "use": "u8 map X / map Y of a room struct (left/right neighbour rooms)"
+      },
+      {
+        "addr": "<room ptr> - 0x20",
+        "use": "exit record (16 bytes): +0 u32 destination room ptr (\"left\"), +0xA u16 x, +0xC u16 y (converted to map units)"
+      },
+      {
+        "addr": "<room ptr> - 0x10",
+        "use": "second exit record (\"right\"), same layout; only in transition rooms (cemetery entrance uses the room itself as the right side)"
+      }
+    ],
+    "protocol": {
+      "transport": "TCP; the Lua script is the SERVER (mGBA socket API: socket.bind(nil, port), listen, accept on the server \"received\" event). Port 8888; on ADDRESS_IN_USE it tries 8889, 8890, ... and logs \"Socket server listening on port N\".",
+      "direction": "one-way, emulator -> clients. Client sockets only get an \"error\" handler (closes them); nothing is ever read from clients; no handshake, no request/response.",
+      "cadence": "frameCallback on every emulated frame (~59.73 Hz); a record is broadcast to every connected client when room pointer != 0 AND u8 0x02000064 == 1 (so nothing is sent on the title screen, in menus, on the map screen or during transitions).",
+      "framing": "none - fixed 21-byte records back-to-back on the stream (client must re-chunk); little-endian; string.pack(\"<I4I1I1I1I2I1I2I1I1I1I1I1I1I1I2\")",
+      "record": [
+        {
+          "off": "0x00",
+          "size": 4,
+          "field": "room pointer (u32, ROM address of current room struct)"
+        },
+        {
+          "off": "0x04",
+          "size": 1,
+          "field": "area index (0x0C for Underground Cemetery override)"
+        },
+        {
+          "off": "0x05",
+          "size": 1,
+          "field": "room X in map units (after convertRoomCoords)"
+        },
+        {
+          "off": "0x06",
+          "size": 1,
+          "field": "room Y in map units (doubled + half-row bit)"
+        },
+        {
+          "off": "0x07",
+          "size": 2,
+          "field": "number of not-yet-picked-up item entities in the room (items + soul canisters + money)"
+        },
+        {
+          "off": "0x09",
+          "size": 1,
+          "field": "books bitfield: bit0 book1 (red), bit1 book2 (blue), bit2 book3 (yellow)"
+        },
+        {
+          "off": "0x0A",
+          "size": 2,
+          "field": "save heals used (u32 0x020000B0 & 0xFFFF)"
+        },
+        {
+          "off": "0x0C",
+          "size": 1,
+          "field": "Mina/Hammer flags (0x020000B0 >> 24): bit0 Mina heal used, bit1 Hammer purchase made"
+        },
+        {
+          "off": "0x0D",
+          "size": 1,
+          "field": "connecting exit 1 X (map units; 0 when not in a transition room)"
+        },
+        {
+          "off": "0x0E",
+          "size": 1,
+          "field": "connecting exit 1 Y"
+        },
+        {
+          "off": "0x0F",
+          "size": 1,
+          "field": "connecting exit 2 X"
+        },
+        {
+          "off": "0x10",
+          "size": 1,
+          "field": "connecting exit 2 Y"
+        },
+        {
+          "off": "0x11",
+          "size": 1,
+          "field": "Soma X in map units (room X + screen offset)"
+        },
+        {
+          "off": "0x12",
+          "size": 1,
+          "field": "Soma Y in map units"
+        },
+        {
+          "off": "0x13",
+          "size": 2,
+          "field": "boss-defeated flags (u16 0x0200037E)"
+        }
+      ],
+      "status": "VERIFIED (static reading of the Lua: getState, serializeState, frameCallback, broadcast, ST_accept and the bind loop)"
+    },
+    "exeRequirements": [
+      "Connect as a TCP client to 127.0.0.1:8888 (and probably try 8889+ if the Lua had to move; how the real exe chooses the port is UNKNOWN).",
+      "Read the stream continuously and split it into 21-byte records (no length prefix); tolerate partial reads; never send anything.",
+      "Keep its own persistent state - the Lua sends only the CURRENT room: remembered item markers per room (orange when entered with count > 0, gray at 0), connecting-exit pairs recorded the first time each transition room is seen, boss icons from the 8 masks, book icons, save-point \"+\" icons grayed per area bit, Mina/Hammer icons, Soma position marker.",
+      "Needs its own castle-map geometry and the list/positions of save points per area (not sent by the Lua).",
+      "Offer File > Reset (clear remembered state) and View > Connecting exits (alternate view) as described on the site; whether state is saved to disk between sessions is UNKNOWN (exe not examined).",
+      "Must assume the QoL patch is applied for save/Mina/Hammer indicators; items, exits, books, bosses come from vanilla RAM and work on any ROM."
+    ],
+    "knownIssues": [
+      "Unaligned/float item-flag read (see ramReads 0x02000360) - INFERRED.",
+      "fusecv (ironsoul_channel.txt:5231) notes the socket approach is mGBA-specific; BizHawk would need a socket DLL."
+    ],
+    "evidence": "research/qol/tracker/coppersoul_tracker.lua: constants L1-18, Entity() L20-40, getCurrentRoomItems() L42-91, inTransitionalRoom/inUndergroundCemeteryEntrance L93-99, convertRoomCoords L101-114, screen_coord_to_map L116-124, getState() L126-215, serializeState() L217-254, frameCallback() L256-271, broadcast/ST_* L273-315, callbacks L317, bind loop L320-340"
+  },
+  "shanoaData": {
+    "constants": {
+      "MP_AUTO_RECOVERY_COOLDOWN": 48,
+      "DEFAULT_WEAPON_MP_COST": 5,
+      "DEFAULT_WEAPON_CANCEL_MP_COST": 5,
+      "RED_SOUL_COOL_DOWN_ALMOST_EXPIRED": 15,
+      "WOODEN_GOLEM_RECOVERY": 3,
+      "GIANT_BAT_MP_CONSTANT": 27,
+      "startingStats": {
+        "hp": 280,
+        "mp": 50,
+        "strength": 10,
+        "constitution": 0,
+        "intelligence": 11,
+        "luck": 9
+      }
+    },
+    "familiarSouls": [
+      "Alastor",
+      "Big Golem",
+      "Cagnazzo",
+      "Creaking Skull",
+      "Imp",
+      "Shadow Knight"
+    ],
+    "weaponMp": {
+      "Ascalon": {
+        "id": 24,
+        "attackCost": 11,
+        "cancelCost": 12
+      },
+      "Balmung": {
+        "id": 17,
+        "attackCost": 11,
+        "cancelCost": 20
+      },
+      "Bamboo Sword": {
+        "id": 27,
+        "attackCost": 1,
+        "cancelCost": 0
+      },
+      "Baselard": {
+        "id": 1,
+        "attackCost": 3,
+        "cancelCost": 2
+      },
+      "Bastard Sword": {
+        "id": 4,
+        "attackCost": 4,
+        "cancelCost": 2
+      },
+      "Battle Axe": {
+        "id": 38,
+        "attackCost": 7,
+        "cancelCost": 12
+      },
+      "Broadsword": {
+        "id": 18,
+        "attackCost": 3,
+        "cancelCost": 2
+      },
+      "Burtgang": {
+        "id": 14,
+        "attackCost": 8,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Cestus": {
+        "id": 50,
+        "attackCost": 4,
+        "cancelCost": 2
+      },
+      "Claimh Solais": {
+        "id": 25,
+        "attackCost": 16,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Claymore": {
+        "id": 20,
+        "attackCost": 5,
+        "cancelCost": 5
+      },
+      "Combat Knife": {
+        "id": 2,
+        "attackCost": 4,
+        "cancelCost": 4
+      },
+      "Cutall": {
+        "id": 42,
+        "attackCost": 4,
+        "cancelCost": 4
+      },
+      "Dainslef": {
+        "id": 23,
+        "attackCost": 9,
+        "cancelCost": 10
+      },
+      "Death's Sickle": {
+        "id": 39,
+        "attackCost": 11,
+        "cancelCost": 12
+      },
+      "Durandal": {
+        "id": 12,
+        "attackCost": 8,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Estoc": {
+        "id": 41,
+        "attackCost": 4,
+        "cancelCost": 4
+      },
+      "Excalibur": {
+        "id": 36,
+        "attackCost": 12,
+        "cancelCost": 20
+      },
+      "Final Sword": {
+        "id": 26,
+        "attackCost": 12,
+        "cancelCost": 20
+      },
+      "Gabolg": {
+        "id": 47,
+        "attackCost": 7,
+        "cancelCost": 10
+      },
+      "Gladius": {
+        "id": 6,
+        "attackCost": 5,
+        "cancelCost": 6
+      },
+      "Gram": {
+        "id": 7,
+        "attackCost": 5,
+        "cancelCost": 6
+      },
+      "Great Sword": {
+        "id": 21,
+        "attackCost": 6,
+        "cancelCost": 9
+      },
+      "Gungner": {
+        "id": 48,
+        "attackCost": 9,
+        "cancelCost": 10
+      },
+      "Hammer": {
+        "id": 34,
+        "attackCost": 4,
+        "cancelCost": 6
+      },
+      "Handgun": {
+        "id": 55,
+        "attackCost": 1,
+        "cancelCost": 0
+      },
+      "Hrunting": {
+        "id": 9,
+        "attackCost": 5,
+        "cancelCost": 6
+      },
+      "Joyeuse": {
+        "id": 22,
+        "attackCost": 8,
+        "cancelCost": 8
+      },
+      "Kaiser Knuckle": {
+        "id": 51,
+        "attackCost": 1,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Kaladbolg": {
+        "id": 15,
+        "attackCost": 10,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Katana": {
+        "id": 28,
+        "attackCost": 4,
+        "cancelCost": 4
+      },
+      "Knife": {
+        "id": 0,
+        "attackCost": 1,
+        "cancelCost": 4
+      },
+      "Kunitsuna": {
+        "id": 31,
+        "attackCost": 8,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Laevatain": {
+        "id": 13,
+        "attackCost": 10,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Lance": {
+        "id": 45,
+        "attackCost": 4,
+        "cancelCost": 4
+      },
+      "Mach Punch": {
+        "id": 52,
+        "attackCost": 4,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Milican's Sword": {
+        "id": 8,
+        "attackCost": 5,
+        "cancelCost": 6
+      },
+      "Muramasa": {
+        "id": 33,
+        "attackCost": 8,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Mystletain": {
+        "id": 10,
+        "attackCost": 7,
+        "cancelCost": 9
+      },
+      "Onikiri": {
+        "id": 30,
+        "attackCost": 7,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Osafune": {
+        "id": 29,
+        "attackCost": 7,
+        "cancelCost": 7
+      },
+      "Partizan": {
+        "id": 46,
+        "attackCost": 5,
+        "cancelCost": 6
+      },
+      "Poison Fist": {
+        "id": 54,
+        "attackCost": 10,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Positron Rifle": {
+        "id": 57,
+        "attackCost": 14,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Rahab's Sword": {
+        "id": 11,
+        "attackCost": 8,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Rapier": {
+        "id": 40,
+        "attackCost": 4,
+        "cancelCost": 2
+      },
+      "Ronginus' Spear": {
+        "id": 49,
+        "attackCost": 9,
+        "cancelCost": 18
+      },
+      "Scimitar": {
+        "id": 19,
+        "attackCost": 4,
+        "cancelCost": 2
+      },
+      "Short Sword": {
+        "id": 3,
+        "attackCost": 1,
+        "cancelCost": 5
+      },
+      "Silver Gun": {
+        "id": 56,
+        "attackCost": 4,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Spear": {
+        "id": 43,
+        "attackCost": 3,
+        "cancelCost": 2
+      },
+      "Tallhammer": {
+        "id": 37,
+        "attackCost": 8,
+        "cancelCost": 10
+      },
+      "Trident": {
+        "id": 44,
+        "attackCost": 4,
+        "cancelCost": 4
+      },
+      "Valmanway": {
+        "id": 58,
+        "attackCost": 0,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Vjaya": {
+        "id": 16,
+        "attackCost": 10,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Warhammer": {
+        "id": 35,
+        "attackCost": 7,
+        "cancelCost": 12
+      },
+      "Whip Knuckle": {
+        "id": 53,
+        "attackCost": 6,
+        "cancelCost": "can't cancel (255)"
+      },
+      "Whip Sword": {
+        "id": 5,
+        "attackCost": 4,
+        "cancelCost": 2
+      },
+      "Yasutsuna": {
+        "id": 32,
+        "attackCost": 8,
+        "cancelCost": "can't cancel (255)"
+      }
+    },
+    "redSoulCooldownFrames": {
+      "Altair": {
+        "id": 20,
+        "frames": 90
+      },
+      "Arachne": {
+        "id": 16,
+        "frames": 50
+      },
+      "Axe Armor": {
+        "id": 5,
+        "frames": 60
+      },
+      "Balore": {
+        "id": 50,
+        "frames": 300
+      },
+      "Bat": {
+        "id": 2,
+        "frames": 50
+      },
+      "Beam Skeleton": {
+        "id": 39,
+        "frames": 240
+      },
+      "Biphron": {
+        "id": 37,
+        "frames": 350
+      },
+      "Blue Crow": {
+        "id": 8,
+        "frames": 50
+      },
+      "Bomber Armor": {
+        "id": 47,
+        "frames": 350
+      },
+      "Chronomage": {
+        "id": 55,
+        "frames": 600
+      },
+      "Cockatrice": {
+        "id": 22,
+        "frames": 120
+      },
+      "Demon Lord": {
+        "id": 43,
+        "frames": 300
+      },
+      "Disc Armor": {
+        "id": 30,
+        "frames": 300
+      },
+      "Dryad": {
+        "id": 33,
+        "frames": 300
+      },
+      "Durga": {
+        "id": 13,
+        "frames": 60
+      },
+      "Evil Butcher": {
+        "id": 18,
+        "frames": 50
+      },
+      "Fish Head": {
+        "id": 29,
+        "frames": 50
+      },
+      "Flame Demon": {
+        "id": 44,
+        "frames": 240
+      },
+      "Fleaman": {
+        "id": 17,
+        "frames": 50
+      },
+      "Ghost": {
+        "id": 10,
+        "frames": 120
+      },
+      "Giant Skeleton": {
+        "id": 41,
+        "frames": 240
+      },
+      "Gladiator": {
+        "id": 42,
+        "frames": 240
+      },
+      "Harpy": {
+        "id": 24,
+        "frames": 50
+      },
+      "Killer Doll": {
+        "id": 51,
+        "frames": 50
+      },
+      "Killer Fish": {
+        "id": 7,
+        "frames": 60
+      },
+      "Killer Mantle": {
+        "id": 53,
+        "frames": 240
+      },
+      "Kyoma Demon": {
+        "id": 54,
+        "frames": 600
+      },
+      "Legion": {
+        "id": 49,
+        "frames": 350
+      },
+      "Lightning Doll": {
+        "id": 45,
+        "frames": 240
+      },
+      "Man-Eater": {
+        "id": 27,
+        "frames": 150
+      },
+      "Mandragora": {
+        "id": 38,
+        "frames": 350
+      },
+      "Merman": {
+        "id": 4,
+        "frames": 50
+      },
+      "Mudman": {
+        "id": 21,
+        "frames": 60
+      },
+      "Needles": {
+        "id": 26,
+        "frames": 90
+      },
+      "Nemesis": {
+        "id": 52,
+        "frames": 600
+      },
+      "Nightmare": {
+        "id": 31,
+        "frames": 350
+      },
+      "Red Minotaur": {
+        "id": 48,
+        "frames": 350
+      },
+      "Ripper": {
+        "id": 34,
+        "frames": 180
+      },
+      "Rock Armor": {
+        "id": 14,
+        "frames": 120
+      },
+      "Siren": {
+        "id": 11,
+        "frames": 100
+      },
+      "Skeleton": {
+        "id": 3,
+        "frames": 60
+      },
+      "Skull Archer": {
+        "id": 6,
+        "frames": 50
+      },
+      "Skull Millione": {
+        "id": 40,
+        "frames": 120
+      },
+      "Slime": {
+        "id": 32,
+        "frames": 240
+      },
+      "Student Witch": {
+        "id": 15,
+        "frames": 120
+      },
+      "Tiny Devil": {
+        "id": 12,
+        "frames": 70
+      },
+      "Ukoback": {
+        "id": 28,
+        "frames": 50
+      },
+      "Une": {
+        "id": 25,
+        "frames": 90
+      },
+      "Valkyrie": {
+        "id": 46,
+        "frames": 350
+      },
+      "Waiter Skeleton": {
+        "id": 19,
+        "frames": 50
+      },
+      "Werejaguar": {
+        "id": 35,
+        "frames": 300
+      },
+      "Weretiger": {
+        "id": 36,
+        "frames": 300
+      },
+      "Werewolf": {
+        "id": 23,
+        "frames": 300
+      },
+      "Winged Skeleton": {
+        "id": 1,
+        "frames": 50
+      },
+      "Zombie Soldier": {
+        "id": 9,
+        "frames": 60
+      }
+    },
+    "romTextFormats": {
+      "weapon": "\"<short description>/ <A>mp attack; <C>mp cancel\" (or \"--\" when the weapon cannot cancel)",
+      "redSoul": "\"<short description>/ <N>f cooldown\"",
+      "woodenGolem": "MP recovery rate is increased.<3>x vanilla Wooden Golem rate.",
+      "runeRing": "Doubles the rate MP is restored.Halves red soul cooldown.",
+      "arcDemon": "Take damage to restore MP andreset red soul cooldown.",
+      "chaosRingTextAt0x080F502A": "0MP costs + no red soul cooldown"
+    },
+    "graphicsBlobs": [
+      {
+        "addr": "0x81604A8",
+        "len": 8192
+      },
+      {
+        "addr": "0x81624AC",
+        "len": 8192
+      },
+      {
+        "addr": "0x81644B0",
+        "len": 8192
+      },
+      {
+        "addr": "0x81664B4",
+        "len": 8192
+      },
+      {
+        "addr": "0x81684B8",
+        "len": 8192
+      },
+      {
+        "addr": "0x816A4BC",
+        "len": 8192
+      },
+      {
+        "addr": "0x816C4C0",
+        "len": 8192
+      },
+      {
+        "addr": "0x816E4C4",
+        "len": 8192
+      },
+      {
+        "addr": "0x81704C8",
+        "len": 8192
+      },
+      {
+        "addr": "0x81724CC",
+        "len": 8192
+      },
+      {
+        "addr": "0x81744D0",
+        "len": 8192
+      },
+      {
+        "addr": "0x81764D4",
+        "len": 8192
+      },
+      {
+        "addr": "0x81784D8",
+        "len": 8192
+      },
+      {
+        "addr": "0x817A4DC",
+        "len": 8192
+      },
+      {
+        "addr": "0x817C4E0",
+        "len": 8192
+      },
+      {
+        "addr": "0x817E4E4",
+        "len": 8192
+      },
+      {
+        "addr": "0x81804E8",
+        "len": 8192
+      },
+      {
+        "addr": "0x81824EC",
+        "len": 8192
+      },
+      {
+        "addr": "0x81844F0",
+        "len": 8192
+      },
+      {
+        "addr": "0x81864F4",
+        "len": 8192
+      },
+      {
+        "addr": "0x81884F8",
+        "len": 8192
+      },
+      {
+        "addr": "0x818E504",
+        "len": 8192
+      },
+      {
+        "addr": "0x8190508",
+        "len": 8192
+      },
+      {
+        "addr": "0x819250C",
+        "len": 8192
+      },
+      {
+        "addr": "0x8194510",
+        "len": 8192
+      },
+      {
+        "addr": "0x8196514",
+        "len": 8192
+      },
+      {
+        "addr": "0x8198518",
+        "len": 8192
+      },
+      {
+        "addr": "0x819A51C",
+        "len": 8192
+      },
+      {
+        "addr": "0x819C520",
+        "len": 8192
+      },
+      {
+        "addr": "0x819E524",
+        "len": 8192
+      },
+      {
+        "addr": "0x81A0528",
+        "len": 8192
+      },
+      {
+        "addr": "0x81A252C",
+        "len": 8192
+      },
+      {
+        "addr": "0x81A4530",
+        "len": 8192
+      },
+      {
+        "addr": "0x81A6534",
+        "len": 8192
+      },
+      {
+        "addr": "0x81AA53C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AAD40",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AB544",
+        "len": 2048
+      },
+      {
+        "addr": "0x81ABD48",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AC54C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81ACD50",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AD554",
+        "len": 2048
+      },
+      {
+        "addr": "0x81ADD58",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AE55C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AED60",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AF564",
+        "len": 2048
+      },
+      {
+        "addr": "0x81AFD68",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B056C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B0D70",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B1574",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B1D78",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B257C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B2D80",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B3584",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B3D88",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B458C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B4D90",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B5594",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B5D98",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B659C",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B6DA0",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B75A4",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B7DA8",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B85AC",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B8DB0",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B95B4",
+        "len": 2048
+      },
+      {
+        "addr": "0x81B9DB8",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BA5BC",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BADC0",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BB5C4",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BBDC8",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BC5CC",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BCDD0",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BD5D4",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BDDD8",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BE5DC",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BEDE0",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BF5E4",
+        "len": 2048
+      },
+      {
+        "addr": "0x81BFDE8",
+        "len": 2048
+      },
+      {
+        "addr": "0x81C05EC",
+        "len": 2048
+      },
+      {
+        "addr": "0x81C0DF0",
+        "len": 2048
+      },
+      {
+        "addr": "0x81D00E4",
+        "len": 2048
+      },
+      {
+        "addr": "0x81DB13C",
+        "len": 2048
+      },
+      {
+        "addr": "0x8264E80",
+        "len": 2428
+      },
+      {
+        "addr": "0x85C1858",
+        "len": 4376
+      },
+      {
+        "addr": "0x85C3530",
+        "len": 976
+      },
+      {
+        "addr": "0x85C41E4",
+        "len": 988
+      },
+      {
+        "addr": "0x864F7EC",
+        "len": 2176
+      }
+    ],
+    "pausePortraitPalette": {
+      "addr": "0x082097D8",
+      "colors": 16,
+      "encoding": "BGR555 from 8-bit RGB via (c*31/255)&31"
+    },
+    "evidence": "research/pretty/qol.js:9522-9533, 10167-10700, 9433-9521"
+  },
+  "enums": {
+    "WEAPONS": {
+      "Ascalon": 24,
+      "Balmung": 17,
+      "Bamboo Sword": 27,
+      "Baselard": 1,
+      "Bastard Sword": 4,
+      "Battle Axe": 38,
+      "Broadsword": 18,
+      "Burtgang": 14,
+      "Cestus": 50,
+      "Claimh Solais": 25,
+      "Claymore": 20,
+      "Combat Knife": 2,
+      "Cutall": 42,
+      "Dainslef": 23,
+      "Death's Sickle": 39,
+      "Durandal": 12,
+      "Estoc": 41,
+      "Excalibur": 36,
+      "Final Sword": 26,
+      "Gabolg": 47,
+      "Gladius": 6,
+      "Gram": 7,
+      "Great Sword": 21,
+      "Gungner": 48,
+      "Hammer": 34,
+      "Handgun": 55,
+      "Hrunting": 9,
+      "Joyeuse": 22,
+      "Kaiser Knuckle": 51,
+      "Kaladbolg": 15,
+      "Katana": 28,
+      "Knife": 0,
+      "Kunitsuna": 31,
+      "Laevatain": 13,
+      "Lance": 45,
+      "Mach Punch": 52,
+      "Milican's Sword": 8,
+      "Muramasa": 33,
+      "Mystletain": 10,
+      "Onikiri": 30,
+      "Osafune": 29,
+      "Partizan": 46,
+      "Poison Fist": 54,
+      "Positron Rifle": 57,
+      "Rahab's Sword": 11,
+      "Rapier": 40,
+      "Ronginus' Spear": 49,
+      "Scimitar": 19,
+      "Short Sword": 3,
+      "Silver Gun": 56,
+      "Spear": 43,
+      "Tallhammer": 37,
+      "Trident": 44,
+      "Valmanway": 58,
+      "Vjaya": 16,
+      "Warhammer": 35,
+      "Whip Knuckle": 53,
+      "Whip Sword": 5,
+      "Yasutsuna": 32
+    },
+    "ARMOR_ACCESSORIES": {
+      "Ancient Belt": 32,
+      "Armor of Fire": 21,
+      "Armor of Water": 22,
+      "Army Jacket": 24,
+      "Black Belt": 33,
+      "Black Cloak": 27,
+      "Blocking Mail": 23,
+      "Cape": 25,
+      "Casual Clothes": 0,
+      "Chaos Ring": 44,
+      "Cloth Tunic": 1,
+      "Copper Plate": 10,
+      "Crimson Cloak": 26,
+      "Death's Robe": 19,
+      "Demon's Mail": 20,
+      "Dracula's Tunic": 8,
+      "Elfin Robe": 18,
+      "Eversing": 15,
+      "Flame Necklace": 35,
+      "Gold Plate": 14,
+      "Gold Ring": 43,
+      "Gym Clothes": 2,
+      "Heart Pendant": 29,
+      "Iron Plate": 11,
+      "Leather Plate": 9,
+      "Lucky Charm": 38,
+      "Ninja Suit": 4,
+      "Olrox's Suit": 7,
+      "Pendant": 28,
+      "Pitch Black Suit": 6,
+      "Rare Ring": 39,
+      "Red Scarf": 31,
+      "Rune Ring": 41,
+      "Samurai Armor": 16,
+      "Satan's Ring": 36,
+      "Scarf": 30,
+      "Sherman Ring": 42,
+      "Silk Robe": 17,
+      "Silver Plate": 13,
+      "Skull Necklace": 34,
+      "Soldier Uniform": 5,
+      "Soul Eater Ring": 40,
+      "Steel Plate": 12,
+      "Tear Of Blood": 37,
+      "War Fatigues": 3
+    },
+    "RED": {
+      "Altair": 20,
+      "Arachne": 16,
+      "Axe Armor": 5,
+      "Balore": 50,
+      "Bat": 2,
+      "Beam Skeleton": 39,
+      "Biphron": 37,
+      "Blue Crow": 8,
+      "Bomber Armor": 47,
+      "Chronomage": 55,
+      "Cockatrice": 22,
+      "Demon Lord": 43,
+      "Disc Armor": 30,
+      "Dryad": 33,
+      "Durga": 13,
+      "Evil Butcher": 18,
+      "Fish Head": 29,
+      "Flame Demon": 44,
+      "Fleaman": 17,
+      "Ghost": 10,
+      "Giant Skeleton": 41,
+      "Gladiator": 42,
+      "Harpy": 24,
+      "Killer Doll": 51,
+      "Killer Fish": 7,
+      "Killer Mantle": 53,
+      "Kyoma Demon": 54,
+      "Legion": 49,
+      "Lightning Doll": 45,
+      "Man-Eater": 27,
+      "Mandragora": 38,
+      "Merman": 4,
+      "Mudman": 21,
+      "Needles": 26,
+      "Nemesis": 52,
+      "Nightmare": 31,
+      "Red Minotaur": 48,
+      "Ripper": 34,
+      "Rock Armor": 14,
+      "Siren": 11,
+      "Skeleton": 3,
+      "Skull Archer": 6,
+      "Skull Millione": 40,
+      "Slime": 32,
+      "Student Witch": 15,
+      "Tiny Devil": 12,
+      "Ukoback": 28,
+      "Une": 25,
+      "Valkyrie": 46,
+      "Waiter Skeleton": 19,
+      "Werejaguar": 35,
+      "Weretiger": 36,
+      "Werewolf": 23,
+      "Winged Skeleton": 1,
+      "Zombie Soldier": 9
+    },
+    "BLUE": {
+      "Alastor": 23,
+      "Alura Une": 17,
+      "Big Golem": 12,
+      "Black Panther": 3,
+      "Bone Pillar": 10,
+      "Buer": 4,
+      "Cagnazzo": 11,
+      "Catoblepas": 9,
+      "Creaking Skull": 14,
+      "Curly": 20,
+      "Death": 24,
+      "Devil": 18,
+      "Final Guard": 7,
+      "Flying Armor": 1,
+      "Giant Bat": 2,
+      "Giant Ghost": 6,
+      "Great Armor": 8,
+      "Imp": 22,
+      "Manticore": 19,
+      "Medusa Head": 15,
+      "Persephone": 16,
+      "Shadow Knight": 13,
+      "Sky Fish": 21,
+      "Witch": 5
+    },
+    "YELLOW": {
+      "Arc Demon": 18,
+      "Bael": 32,
+      "Basilisk": 15,
+      "Dead Crusader": 29,
+      "Dead Warrior": 5,
+      "Ectoplasm": 20,
+      "Erinys": 16,
+      "Flesh Golem": 8,
+      "Gargoyle": 21,
+      "Ghost Dancer": 34,
+      "Giant Worm": 10,
+      "Golem": 24,
+      "Gorgon": 28,
+      "Gremlin": 35,
+      "Headhunter": 14,
+      "Iron Golem": 4,
+      "Lilith": 31,
+      "Lubicant": 13,
+      "Mimic": 17,
+      "Minotaur": 23,
+      "Peeping Eye": 6,
+      "Poison Worm": 19,
+      "Quezlcoatl": 27,
+      "Red Crow": 30,
+      "Skeleton Knight": 22,
+      "Skula": 2,
+      "Stolas": 33,
+      "Succubus": 7,
+      "Triton": 25,
+      "Tsuchinoko": 9,
+      "Undine": 1,
+      "White Dragon": 26,
+      "Wooden Golem": 11,
+      "Zombie Officer": 3,
+      "Zombie": 12
+    },
+    "CHARACTER": {
+      "SOMA": 0,
+      "SHANOA": 1
+    },
+    "PRESET": {
+      "COPPER_SOUL": 1,
+      "IRON_SOUL": 2
+    },
+    "CONTENT": {
+      "QOL": 0,
+      "TRACKER": 1,
+      "CHANGE_LOG": 2
+    },
+    "PATCHER_HELP": {
+      "RULES": 0,
+      "PATCH_ORDER": 1,
+      "PATCHER_SUSPENDS": 2,
+      "PATCHER_AUTOEQUIP_ITEMS": 3,
+      "PATCHER_EQUIPMENT_BANS": 4,
+      "PATCHER_GEAR_RESET": 5,
+      "PATCHER_ONE_SAVE_PER_AREA": 6,
+      "PATCHER_AUTO_CONSUME_DUPLICATES": 7,
+      "PATCHER_MINA_HEAL": 8,
+      "PATCHER_HAMMER_SHOP": 9,
+      "PATCHER_INGAME_TRACKER": 10,
+      "PATCHER_WEAPON_BOX": 11,
+      "PATCHER_REVEAL_BESTIARY": 12,
+      "PATCHER_ALL_BOSSES": 13,
+      "PATCHER_DISABLE_EQUIPPING": 14,
+      "PATCHER_SOUL_BANS": 15,
+      "PATCHER_DOWN_TO_SAVE": 16,
+      "PATCHER_SOFTCORE": 17,
+      "PATCHER_DOPPELGANGER": 18,
+      "PATCHER_HOD_QUICKSAVE": 19,
+      "PATCHER_STARTING_STATS": 20,
+      "PATCHER_PLAY_AS": 21
+    },
+    "TRACKER_HELP": {
+      "KEEP_TRACK_OF_ITEMS_PICKED_UP": 0,
+      "KEEP_TRACK_OF_CONNECTING_EXITS": 1,
+      "KEEP_TRACK_OF_BOSSES": 2,
+      "KEEP_TRACK_OF_BOOKS": 3,
+      "KEEP_TRACK_OF_SAVE_HEAL": 4,
+      "KEEP_TRACK_OF_MINA_HEAL": 5,
+      "KEEP_TRACK_OF_HAMMER": 6,
+      "SETUP_EXTRACT_ZIP": 7,
+      "SETUP_SCRIPT": 8
+    }
+  },
+  "bitfields": {
+    "equipmentBans": {
+      "sizeBytes": 13,
+      "weaponBitBase": 0,
+      "armAccBitBase": 59
+    },
+    "soulBans": {
+      "sizeBytes": 15,
+      "redBitBase": 0,
+      "blueBitBase": 56,
+      "yellowBitBase": 81
+    }
+  }
+}

@@ -1,0 +1,992 @@
+{
+ "generatedBy": "node tools/re/qol-blobs.js",
+ "binDir": "tools/re/out-qol-blobs",
+ "bundle": "research/qol/assets/index-BvE3OyEr.js",
+ "bundleSha256": "2a3abb45f40d19b9e6ac966c06abd15a9e4840df5ab8d5fe6b425dd9241d3b7d",
+ "files": [
+  {
+   "file": "s2/0x081604A8.bin",
+   "len": 8192,
+   "sha1": "f7b8ae9d69032af4a3f332dd16b4e6d12a6e7fc1",
+   "gba": "0x081604A8",
+   "fileOffset": "0x1604A8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2475
+  },
+  {
+   "file": "s2/0x081624AC.bin",
+   "len": 8192,
+   "sha1": "b560b9016379dae9bd4794734d24499a67c95661",
+   "gba": "0x081624AC",
+   "fileOffset": "0x1624AC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2631
+  },
+  {
+   "file": "s2/0x081644B0.bin",
+   "len": 8192,
+   "sha1": "e2794bf345330db776ecaa6913a90907b78f4383",
+   "gba": "0x081644B0",
+   "fileOffset": "0x1644B0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2519
+  },
+  {
+   "file": "s2/0x081664B4.bin",
+   "len": 8192,
+   "sha1": "652ac80a92abacea6d8fa0965500230d04349ce5",
+   "gba": "0x081664B4",
+   "fileOffset": "0x1664B4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2961
+  },
+  {
+   "file": "s2/0x081684B8.bin",
+   "len": 8192,
+   "sha1": "db03f8ad944380fa7d3aa1096968f7d2a17398e8",
+   "gba": "0x081684B8",
+   "fileOffset": "0x1684B8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2563
+  },
+  {
+   "file": "s2/0x0816A4BC.bin",
+   "len": 8192,
+   "sha1": "bda78a43c39eb0389b9e6a59e637125fcb70751c",
+   "gba": "0x0816A4BC",
+   "fileOffset": "0x16A4BC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3339
+  },
+  {
+   "file": "s2/0x0816C4C0.bin",
+   "len": 8192,
+   "sha1": "d323e191c2ee02d09aa0c5c3378a01224599bf71",
+   "gba": "0x0816C4C0",
+   "fileOffset": "0x16C4C0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3009
+  },
+  {
+   "file": "s2/0x0816E4C4.bin",
+   "len": 8192,
+   "sha1": "10a22b0044be77dd53a47cec3aeeacc9c6187e97",
+   "gba": "0x0816E4C4",
+   "fileOffset": "0x16E4C4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2351
+  },
+  {
+   "file": "s2/0x081704C8.bin",
+   "len": 8192,
+   "sha1": "35bdb1a4d1e9018047a7bb7cef9a9173efcf8b01",
+   "gba": "0x081704C8",
+   "fileOffset": "0x1704C8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2255
+  },
+  {
+   "file": "s2/0x081724CC.bin",
+   "len": 8192,
+   "sha1": "c406ab12cc180c93dee5bb61488d00d8ea2cd93f",
+   "gba": "0x081724CC",
+   "fileOffset": "0x1724CC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2251
+  },
+  {
+   "file": "s2/0x081744D0.bin",
+   "len": 8192,
+   "sha1": "a6937b6f605c71dbce5051a33b443829b748b854",
+   "gba": "0x081744D0",
+   "fileOffset": "0x1744D0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 4531
+  },
+  {
+   "file": "s2/0x081764D4.bin",
+   "len": 8192,
+   "sha1": "60c6e6b5c58e52df2551e8f16b601e70b28b9d28",
+   "gba": "0x081764D4",
+   "fileOffset": "0x1764D4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2907
+  },
+  {
+   "file": "s2/0x081784D8.bin",
+   "len": 8192,
+   "sha1": "314911413a369f268060d4fa8d57e6feffa8d738",
+   "gba": "0x081784D8",
+   "fileOffset": "0x1784D8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3055
+  },
+  {
+   "file": "s2/0x0817A4DC.bin",
+   "len": 8192,
+   "sha1": "76a6aa2fab46b5f4303687f72db43da8104a7ead",
+   "gba": "0x0817A4DC",
+   "fileOffset": "0x17A4DC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2905
+  },
+  {
+   "file": "s2/0x0817C4E0.bin",
+   "len": 8192,
+   "sha1": "74aaec43cddd622e47132299f1440372e23a896b",
+   "gba": "0x0817C4E0",
+   "fileOffset": "0x17C4E0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2995
+  },
+  {
+   "file": "s2/0x0817E4E4.bin",
+   "len": 8192,
+   "sha1": "459c4126355178424fc6d1823813419fc80760b8",
+   "gba": "0x0817E4E4",
+   "fileOffset": "0x17E4E4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3213
+  },
+  {
+   "file": "s2/0x081804E8.bin",
+   "len": 8192,
+   "sha1": "b5086a3fdc206adaa70b89bb8d63a194bb674023",
+   "gba": "0x081804E8",
+   "fileOffset": "0x1804E8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2987
+  },
+  {
+   "file": "s2/0x081824EC.bin",
+   "len": 8192,
+   "sha1": "e4c331341164ea2a9be3abf751d84163ee227884",
+   "gba": "0x081824EC",
+   "fileOffset": "0x1824EC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2965
+  },
+  {
+   "file": "s2/0x081844F0.bin",
+   "len": 8192,
+   "sha1": "789d974bb1e82ff8a2c2ba3a224cce3f545ce6c8",
+   "gba": "0x081844F0",
+   "fileOffset": "0x1844F0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1795
+  },
+  {
+   "file": "s2/0x081864F4.bin",
+   "len": 8192,
+   "sha1": "655a4fb57a16e1ae38f187026621b26ddebf0e94",
+   "gba": "0x081864F4",
+   "fileOffset": "0x1864F4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2627
+  },
+  {
+   "file": "s2/0x081884F8.bin",
+   "len": 8192,
+   "sha1": "bff50368c51d41b2e002164f0529dfc861ce5a34",
+   "gba": "0x081884F8",
+   "fileOffset": "0x1884F8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2901
+  },
+  {
+   "file": "s2/0x0818E504.bin",
+   "len": 8192,
+   "sha1": "8f163a554da78995dcea33525901aa9eb830958b",
+   "gba": "0x0818E504",
+   "fileOffset": "0x18E504",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2697
+  },
+  {
+   "file": "s2/0x08190508.bin",
+   "len": 8192,
+   "sha1": "1dba9de41fa443e5ce919230c28849534402a2f8",
+   "gba": "0x08190508",
+   "fileOffset": "0x190508",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2557
+  },
+  {
+   "file": "s2/0x0819250C.bin",
+   "len": 8192,
+   "sha1": "f0f30b4f501b33b38f7b57026082ef79e39e6925",
+   "gba": "0x0819250C",
+   "fileOffset": "0x19250C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2533
+  },
+  {
+   "file": "s2/0x08194510.bin",
+   "len": 8192,
+   "sha1": "db83a275f1524ff4f3661842003049113c6a6ad3",
+   "gba": "0x08194510",
+   "fileOffset": "0x194510",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3679
+  },
+  {
+   "file": "s2/0x08196514.bin",
+   "len": 8192,
+   "sha1": "731fe21408e9e5a595590bf74b26bd8fcb402f43",
+   "gba": "0x08196514",
+   "fileOffset": "0x196514",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2845
+  },
+  {
+   "file": "s2/0x08198518.bin",
+   "len": 8192,
+   "sha1": "8fb1353d7e87ae1d4de9efd320ff02b08611174d",
+   "gba": "0x08198518",
+   "fileOffset": "0x198518",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2853
+  },
+  {
+   "file": "s2/0x0819A51C.bin",
+   "len": 8192,
+   "sha1": "cd7e8c3eca1fab3b1f2b42fcaf90e21bbf399874",
+   "gba": "0x0819A51C",
+   "fileOffset": "0x19A51C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2471
+  },
+  {
+   "file": "s2/0x0819C520.bin",
+   "len": 8192,
+   "sha1": "45dbbb12e43b23c3fb35123a350d96c90b48b48b",
+   "gba": "0x0819C520",
+   "fileOffset": "0x19C520",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3031
+  },
+  {
+   "file": "s2/0x0819E524.bin",
+   "len": 8192,
+   "sha1": "e21087c2e1c51a706b02459076952eb89a1c2a6b",
+   "gba": "0x0819E524",
+   "fileOffset": "0x19E524",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2689
+  },
+  {
+   "file": "s2/0x081A0528.bin",
+   "len": 8192,
+   "sha1": "04513467676fc9f15010b36e4885db475b166df6",
+   "gba": "0x081A0528",
+   "fileOffset": "0x1A0528",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3243
+  },
+  {
+   "file": "s2/0x081A252C.bin",
+   "len": 8192,
+   "sha1": "6212435f3afba33e46f9a2db3eba5958777cfea1",
+   "gba": "0x081A252C",
+   "fileOffset": "0x1A252C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2961
+  },
+  {
+   "file": "s2/0x081A4530.bin",
+   "len": 8192,
+   "sha1": "64cffec928be4cb0291c0c004e26f1850568d3ee",
+   "gba": "0x081A4530",
+   "fileOffset": "0x1A4530",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 3239
+  },
+  {
+   "file": "s2/0x081A6534.bin",
+   "len": 8192,
+   "sha1": "1666eddd83ea35a22d343857a5207639f1ff0c36",
+   "gba": "0x081A6534",
+   "fileOffset": "0x1A6534",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2507
+  },
+  {
+   "file": "s2/0x081AA53C.bin",
+   "len": 2048,
+   "sha1": "b15ca0441e920c9d326c4b1f39027c3fc9a9ef37",
+   "gba": "0x081AA53C",
+   "fileOffset": "0x1AA53C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 723
+  },
+  {
+   "file": "s2/0x081AAD40.bin",
+   "len": 2048,
+   "sha1": "8d3cf0caaec3db6d20c93f97c771bdb799624421",
+   "gba": "0x081AAD40",
+   "fileOffset": "0x1AAD40",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1147
+  },
+  {
+   "file": "s2/0x081AB544.bin",
+   "len": 2048,
+   "sha1": "94ed7035e17f08e2d8c20ef21c37bd43f3e8a92d",
+   "gba": "0x081AB544",
+   "fileOffset": "0x1AB544",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1677
+  },
+  {
+   "file": "s2/0x081ABD48.bin",
+   "len": 2048,
+   "sha1": "aaf6231066a32f36254a56fe092e907e7cb11b56",
+   "gba": "0x081ABD48",
+   "fileOffset": "0x1ABD48",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2175
+  },
+  {
+   "file": "s2/0x081AC54C.bin",
+   "len": 2048,
+   "sha1": "0d0ad73e2f9d2ceadcf0a9dbb759127a8582a917",
+   "gba": "0x081AC54C",
+   "fileOffset": "0x1AC54C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 303
+  },
+  {
+   "file": "s2/0x081ACD50.bin",
+   "len": 2048,
+   "sha1": "995373ca32064488280e75ee122e6a33410d0958",
+   "gba": "0x081ACD50",
+   "fileOffset": "0x1ACD50",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 383
+  },
+  {
+   "file": "s2/0x081AD554.bin",
+   "len": 2048,
+   "sha1": "91333a077f5c1471845b92eeb0393a64ca05cc23",
+   "gba": "0x081AD554",
+   "fileOffset": "0x1AD554",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 653
+  },
+  {
+   "file": "s2/0x081ADD58.bin",
+   "len": 2048,
+   "sha1": "ab6d66cb40cda4dbe2396267ea586282e7639bd0",
+   "gba": "0x081ADD58",
+   "fileOffset": "0x1ADD58",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1397
+  },
+  {
+   "file": "s2/0x081AE55C.bin",
+   "len": 2048,
+   "sha1": "13bd1b823b9a50b0742eab607e6efdb6aadde018",
+   "gba": "0x081AE55C",
+   "fileOffset": "0x1AE55C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1371
+  },
+  {
+   "file": "s2/0x081AED60.bin",
+   "len": 2048,
+   "sha1": "059ab394c3633cbe9899765081fd95ab3ecd39c8",
+   "gba": "0x081AED60",
+   "fileOffset": "0x1AED60",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2105
+  },
+  {
+   "file": "s2/0x081AF564.bin",
+   "len": 2048,
+   "sha1": "8cc3aa2e530855e8a945e6089b5c0625924c27aa",
+   "gba": "0x081AF564",
+   "fileOffset": "0x1AF564",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 659
+  },
+  {
+   "file": "s2/0x081AFD68.bin",
+   "len": 2048,
+   "sha1": "a502945f4ed527c24aaa4eefeab6bf14b964bdff",
+   "gba": "0x081AFD68",
+   "fileOffset": "0x1AFD68",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2213
+  },
+  {
+   "file": "s2/0x081B056C.bin",
+   "len": 2048,
+   "sha1": "9fc0043a9c796f2b4ff01408bdecd571d24b2157",
+   "gba": "0x081B056C",
+   "fileOffset": "0x1B056C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1489
+  },
+  {
+   "file": "s2/0x081B0D70.bin",
+   "len": 2048,
+   "sha1": "b0416aa9b358a5004842bc27855c38b8462d71d7",
+   "gba": "0x081B0D70",
+   "fileOffset": "0x1B0D70",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 935
+  },
+  {
+   "file": "s2/0x081B1574.bin",
+   "len": 2048,
+   "sha1": "2e550413f4de061ca0328b97278dfeb316dcd43b",
+   "gba": "0x081B1574",
+   "fileOffset": "0x1B1574",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 865
+  },
+  {
+   "file": "s2/0x081B1D78.bin",
+   "len": 2048,
+   "sha1": "79fbaf0cc0d0cc2f56a1f59a5b029bc49382d335",
+   "gba": "0x081B1D78",
+   "fileOffset": "0x1B1D78",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1159
+  },
+  {
+   "file": "s2/0x081B257C.bin",
+   "len": 2048,
+   "sha1": "76dc5d3a40547597d4e9835e8620099a733cf909",
+   "gba": "0x081B257C",
+   "fileOffset": "0x1B257C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 973
+  },
+  {
+   "file": "s2/0x081B2D80.bin",
+   "len": 2048,
+   "sha1": "69f16aeec26b130cb2a74947625c201c969bd754",
+   "gba": "0x081B2D80",
+   "fileOffset": "0x1B2D80",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 985
+  },
+  {
+   "file": "s2/0x081B3584.bin",
+   "len": 2048,
+   "sha1": "105f14e91047ff01b7ffb633b8e6d9087a00dba8",
+   "gba": "0x081B3584",
+   "fileOffset": "0x1B3584",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2029
+  },
+  {
+   "file": "s2/0x081B3D88.bin",
+   "len": 2048,
+   "sha1": "e30d9e0e369e1acb596b32c2b7d94db87ca9a696",
+   "gba": "0x081B3D88",
+   "fileOffset": "0x1B3D88",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1499
+  },
+  {
+   "file": "s2/0x081B458C.bin",
+   "len": 2048,
+   "sha1": "0687c2b84d6eb41259b64f9b5790995087aa626c",
+   "gba": "0x081B458C",
+   "fileOffset": "0x1B458C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 975
+  },
+  {
+   "file": "s2/0x081B4D90.bin",
+   "len": 2048,
+   "sha1": "47746896565beca91e41502e9e1b34c5f7dd9710",
+   "gba": "0x081B4D90",
+   "fileOffset": "0x1B4D90",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 895
+  },
+  {
+   "file": "s2/0x081B5594.bin",
+   "len": 2048,
+   "sha1": "eb09386a20c32bc77cbf2c5e9194d98e2d9bd89b",
+   "gba": "0x081B5594",
+   "fileOffset": "0x1B5594",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 853
+  },
+  {
+   "file": "s2/0x081B5D98.bin",
+   "len": 2048,
+   "sha1": "435cdc6af792697d3435c1d481fab9d8ac449811",
+   "gba": "0x081B5D98",
+   "fileOffset": "0x1B5D98",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 793
+  },
+  {
+   "file": "s2/0x081B659C.bin",
+   "len": 2048,
+   "sha1": "599fd7798ed7f0850bce3aa0fe57361eb0c5d7c5",
+   "gba": "0x081B659C",
+   "fileOffset": "0x1B659C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1077
+  },
+  {
+   "file": "s2/0x081B6DA0.bin",
+   "len": 2048,
+   "sha1": "8ba259f611919a71c458fda052ceee25e237dcde",
+   "gba": "0x081B6DA0",
+   "fileOffset": "0x1B6DA0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2581
+  },
+  {
+   "file": "s2/0x081B75A4.bin",
+   "len": 2048,
+   "sha1": "d74ab7bea14738da8a5b7b11a107c89ef37abdf1",
+   "gba": "0x081B75A4",
+   "fileOffset": "0x1B75A4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1089
+  },
+  {
+   "file": "s2/0x081B7DA8.bin",
+   "len": 2048,
+   "sha1": "f9c2988010442adf3ae1c4d955f8d340b5a56d13",
+   "gba": "0x081B7DA8",
+   "fileOffset": "0x1B7DA8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1181
+  },
+  {
+   "file": "s2/0x081B85AC.bin",
+   "len": 2048,
+   "sha1": "c147bd3cb48c08053b616929aed0881bcf056a70",
+   "gba": "0x081B85AC",
+   "fileOffset": "0x1B85AC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1001
+  },
+  {
+   "file": "s2/0x081B8DB0.bin",
+   "len": 2048,
+   "sha1": "1e12f83fed2b20298bc0f5015e112ea0a8eade1d",
+   "gba": "0x081B8DB0",
+   "fileOffset": "0x1B8DB0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1145
+  },
+  {
+   "file": "s2/0x081B95B4.bin",
+   "len": 2048,
+   "sha1": "67927136ef8620023ea215140a863fccc1733571",
+   "gba": "0x081B95B4",
+   "fileOffset": "0x1B95B4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2709
+  },
+  {
+   "file": "s2/0x081B9DB8.bin",
+   "len": 2048,
+   "sha1": "77a5ad746e9f659664176cb69e984610b7958bb1",
+   "gba": "0x081B9DB8",
+   "fileOffset": "0x1B9DB8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2367
+  },
+  {
+   "file": "s2/0x081BA5BC.bin",
+   "len": 2048,
+   "sha1": "10ad9f924371a67e3280bc0588056e7e9fdb54d4",
+   "gba": "0x081BA5BC",
+   "fileOffset": "0x1BA5BC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1307
+  },
+  {
+   "file": "s2/0x081BADC0.bin",
+   "len": 2048,
+   "sha1": "e7425a5a5d8f778fa5bdbb1d3a45bd50423b3777",
+   "gba": "0x081BADC0",
+   "fileOffset": "0x1BADC0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1065
+  },
+  {
+   "file": "s2/0x081BB5C4.bin",
+   "len": 2048,
+   "sha1": "f54853a1444b772d99e4b9666a245ae034aa947c",
+   "gba": "0x081BB5C4",
+   "fileOffset": "0x1BB5C4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 637
+  },
+  {
+   "file": "s2/0x081BBDC8.bin",
+   "len": 2048,
+   "sha1": "86bcffbfaa5f05eed98d47f7882407bbba0f556e",
+   "gba": "0x081BBDC8",
+   "fileOffset": "0x1BBDC8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1639
+  },
+  {
+   "file": "s2/0x081BC5CC.bin",
+   "len": 2048,
+   "sha1": "8e786dd5a4f9f4dc7449af62b02138af40491d08",
+   "gba": "0x081BC5CC",
+   "fileOffset": "0x1BC5CC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2257
+  },
+  {
+   "file": "s2/0x081BCDD0.bin",
+   "len": 2048,
+   "sha1": "2910d91398a1ff6d7f7637aa2d014e0a50575716",
+   "gba": "0x081BCDD0",
+   "fileOffset": "0x1BCDD0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1227
+  },
+  {
+   "file": "s2/0x081BD5D4.bin",
+   "len": 2048,
+   "sha1": "bc410842543c2a3c2d2f528f1d366e2bc0e0cb78",
+   "gba": "0x081BD5D4",
+   "fileOffset": "0x1BD5D4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1193
+  },
+  {
+   "file": "s2/0x081BDDD8.bin",
+   "len": 2048,
+   "sha1": "d387b80aab03bdc133b5fb1b3ec5b9fcca7a88c0",
+   "gba": "0x081BDDD8",
+   "fileOffset": "0x1BDDD8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1505
+  },
+  {
+   "file": "s2/0x081BE5DC.bin",
+   "len": 2048,
+   "sha1": "a746168c3606d590742aa9a4a3a57375781838d4",
+   "gba": "0x081BE5DC",
+   "fileOffset": "0x1BE5DC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1131
+  },
+  {
+   "file": "s2/0x081BEDE0.bin",
+   "len": 2048,
+   "sha1": "37de37572990d4d67a4ec7c116855d98990ea642",
+   "gba": "0x081BEDE0",
+   "fileOffset": "0x1BEDE0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1573
+  },
+  {
+   "file": "s2/0x081BF5E4.bin",
+   "len": 2048,
+   "sha1": "2c71b69728174b9b3b4a3c50f2f812526b7757cc",
+   "gba": "0x081BF5E4",
+   "fileOffset": "0x1BF5E4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1467
+  },
+  {
+   "file": "s2/0x081BFDE8.bin",
+   "len": 2048,
+   "sha1": "397cb3895a25728f9c38a309b03fd8f694949fef",
+   "gba": "0x081BFDE8",
+   "fileOffset": "0x1BFDE8",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 707
+  },
+  {
+   "file": "s2/0x081C05EC.bin",
+   "len": 2048,
+   "sha1": "a5652589f2892bcd3753d58d683a95d0712dd819",
+   "gba": "0x081C05EC",
+   "fileOffset": "0x1C05EC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1091
+  },
+  {
+   "file": "s2/0x081C0DF0.bin",
+   "len": 2048,
+   "sha1": "21a2455a590c35800a97b0443aca9ce46662cb5c",
+   "gba": "0x081C0DF0",
+   "fileOffset": "0x1C0DF0",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1579
+  },
+  {
+   "file": "s2/0x081D00E4.bin",
+   "len": 2048,
+   "sha1": "7ad73165255a0010f33b4a8dc5d5269a5b9a852c",
+   "gba": "0x081D00E4",
+   "fileOffset": "0x1D00E4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2297
+  },
+  {
+   "file": "s2/0x081DB13C.bin",
+   "len": 2048,
+   "sha1": "9a2353c49f6f24fba8c00462b7f528544bd29537",
+   "gba": "0x081DB13C",
+   "fileOffset": "0x1DB13C",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 2553
+  },
+  {
+   "file": "s2/0x08264E80.bin",
+   "len": 2428,
+   "sha1": "65ffb5bed9bdcb4cd0676a493ef208ffe325f4e8",
+   "gba": "0x08264E80",
+   "fileOffset": "0x264E80",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('0'+base64url)",
+   "encodedChars": 3239
+  },
+  {
+   "file": "s2/0x085C1858.bin",
+   "len": 4376,
+   "sha1": "677676e019a3c89f80ce8ce1a47600c6a410e505",
+   "gba": "0x085C1858",
+   "fileOffset": "0x5C1858",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('0'+base64url)",
+   "encodedChars": 5836
+  },
+  {
+   "file": "s2/0x085C3530.bin",
+   "len": 976,
+   "sha1": "5304f3c9bcea626342c0e005811aa7201e2e3fa8",
+   "gba": "0x085C3530",
+   "fileOffset": "0x5C3530",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('1'+RLE(base64url)): base64url, then run-length coded as <count char><char> pairs over the 64-symbol alphabet 0-9a-zA-Z_-",
+   "encodedChars": 1301
+  },
+  {
+   "file": "s2/0x085C41E4.bin",
+   "len": 988,
+   "sha1": "3fc0d77f2472c8f0395816831c9c20b42468ce2c",
+   "gba": "0x085C41E4",
+   "fileOffset": "0x5C41E4",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('0'+base64url)",
+   "encodedChars": 1319
+  },
+  {
+   "file": "s2/0x0864F7EC.bin",
+   "len": 2176,
+   "sha1": "079d9788e2d90895c0123fc355def63620ffcec4",
+   "gba": "0x0864F7EC",
+   "fileOffset": "0x64F7EC",
+   "writtenBy": "playAsShanoa (character = Shanoa)",
+   "encoding": "H('0'+base64url)",
+   "encodedChars": 2903
+  },
+  {
+   "file": "shanoa-palette-0x082097D8.bin",
+   "len": 32,
+   "sha1": "8eca19dbe1a5172afbe1951a9cca607e7f12fad8",
+   "gba": "0x082097D8",
+   "writtenBy": "playAsShanoa",
+   "what": "16 BGR555 colours, generated by #r2(r,g,b) = (b*31/255&31)<<10 | (g*31/255&31)<<5 | (r*31/255&31) from 16 RGB triples in the code"
+  },
+  {
+   "file": "shanoa-weapon-mp-table.bin",
+   "len": 118,
+   "sha1": "460f48c1005ef9c3035fa653aabbd8860bdb4b4e",
+   "writtenBy": "playAsShanoa (first dacoEndROM allocation)",
+   "what": "h.weaponData: 59 weapons x [attack MP cost, cancel MP cost] (255 = cannot cancel), indexed by weapon id"
+  },
+  {
+   "file": "shanoa-redsoul-cooldown-table.bin",
+   "len": 112,
+   "sha1": "7a0e77fa98d73571d9e5bbccdf6c289b6e8fb0b9",
+   "writtenBy": "playAsShanoa (right after the weapon table)",
+   "what": "h.redSoulData: 56 x u16 LE red-soul cooldown in frames, indexed by red soul id (0 unused)"
+  },
+  {
+   "file": "doppelganger-gfx-0-K.bin",
+   "len": 64,
+   "sha1": "ac7b06f7013cea66048f40114f30abdb8d956215",
+   "writtenBy": "dawnOfSorrowDoppelganger",
+   "what": "Latin-1 string literal \"K\" (4bpp tile data, INFERRED: soul-set indicator graphics), copied by the hook code with length 64",
+   "allocatedAt": "0x087AC040"
+  },
+  {
+   "file": "doppelganger-gfx-1-g1.bin",
+   "len": 64,
+   "sha1": "d7bb077c3a4dc39626ed37fb632474eefc9f5a4d",
+   "writtenBy": "dawnOfSorrowDoppelganger",
+   "what": "Latin-1 string literal \"g1\" (4bpp tile data, INFERRED: soul-set indicator graphics), copied by the hook code with length 64",
+   "allocatedAt": "0x087AC080"
+  },
+  {
+   "file": "doppelganger-gfx-2-M1.bin",
+   "len": 64,
+   "sha1": "54b40f47cc8d9c794078f26bec5e0047255e0a99",
+   "writtenBy": "dawnOfSorrowDoppelganger",
+   "what": "Latin-1 string literal \"M1\" (4bpp tile data, INFERRED: soul-set indicator graphics), copied by the hook code with length 64",
+   "allocatedAt": "0x087AC0C0"
+  },
+  {
+   "file": "doppelganger-gfx-3-A1.bin",
+   "len": 64,
+   "sha1": "aa29d11743f392529140cda3d586129195c833e9",
+   "writtenBy": "dawnOfSorrowDoppelganger",
+   "what": "Latin-1 string literal \"A1\" (4bpp tile data, INFERRED: soul-set indicator graphics), copied by the hook code with length 64",
+   "allocatedAt": "0x087AC100"
+  },
+  {
+   "file": "doppelganger-gfx-4-z1.bin",
+   "len": 64,
+   "sha1": "a9af5663c66200652982ab2ed8d521b1b36f1382",
+   "writtenBy": "dawnOfSorrowDoppelganger",
+   "what": "Latin-1 string literal \"z1\" (4bpp tile data, INFERRED: soul-set indicator graphics), copied by the hook code with length 64",
+   "allocatedAt": "0x087AC140"
+  },
+  {
+   "file": "doppelganger-gfx-5-j1.bin",
+   "len": 64,
+   "sha1": "d07bcd0b2c24b0f54e343ebadfc051399c49cf4c",
+   "writtenBy": "dawnOfSorrowDoppelganger",
+   "what": "Latin-1 string literal \"j1\" (4bpp tile data, INFERRED: soul-set indicator graphics), copied by the hook code with length 64",
+   "allocatedAt": "0x087AC180"
+  },
+  {
+   "file": "weaponbox-gfx-0x081C6A44.bin",
+   "len": 64,
+   "sha1": "0a16918616005763d09cba0958a87dd34bcadfa8",
+   "gba": "0x081C6A44",
+   "writtenBy": "skullKeyToRandomWeapon",
+   "what": "64-byte 4bpp graphics (INFERRED: Weapon Box item icon, 2 tiles)"
+  },
+  {
+   "file": "weaponbox-gfx-0x081C6C44.bin",
+   "len": 64,
+   "sha1": "ccf076676b4f792d2bad29ad4983c43d7d61ef00",
+   "gba": "0x081C6C44",
+   "writtenBy": "skullKeyToRandomWeapon",
+   "what": "64-byte 4bpp graphics (INFERRED: Weapon Box item icon, 2 tiles)"
+  },
+  {
+   "file": "ingame-tracker-data-0.bin",
+   "len": 16,
+   "sha1": "10d79f9e6b4144f13f927d968c2190cccca64bf1",
+   "writtenBy": "ingameTracker",
+   "allocatedAt": "0x087AC040",
+   "what": "8 x u16 LE boss-defeated bit masks (0x0800,0x0400,0x8000,0x1000,0x0010,0x0002,0x0020,0x0040; tested against the boss flags halfword)"
+  },
+  {
+   "file": "ingame-tracker-data-1.bin",
+   "len": 83,
+   "sha1": "83b6efff7c668fcb24f06390d5b06a2707190c95",
+   "writtenBy": "ingameTracker",
+   "allocatedAt": "0x087AC050",
+   "what": "save-room table: 32-byte header (one byte per area index 0..31: 0xFF = none, else offset of its list) + lists [count, lo16 of room-data address 0x0811xxxx ...]"
+  },
+  {
+   "file": "ingame-tracker-data-2.bin",
+   "len": 51,
+   "sha1": "a459a3bc2607aaddbf803c704598defc49c9c6c4",
+   "writtenBy": "ingameTracker",
+   "allocatedAt": "0x087AC0A4",
+   "what": "17 x [u16 LE flag index, u8 bit mask] (INFERRED: flags counted by the tracker HUD)"
+  },
+  {
+   "file": "enums.json",
+   "what": "enums, flag bit order, ban bit layout, preset settings (from the bundle)"
+  }
+ ]
+}

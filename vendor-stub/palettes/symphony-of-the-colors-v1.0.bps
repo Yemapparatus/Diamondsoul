@@ -1,0 +1,5 @@
+aos-vendor-stub:palette symphony-of-the-colors-v1.0
+Public-build stand-in for vendor/palettes/symphony-of-the-colors-v1.0.bps ("Symphony of the Colors" v1.0,
+a palette mod by JonataGuitar). It contains no third-party material and is deliberately not a BPS patch:
+src/engines/palette recognises the marker above, reports that the patch is not included in this build,
+and the page asks for the user's own copy of the .bps file instead.

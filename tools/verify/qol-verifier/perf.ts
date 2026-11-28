@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { engine, S, all, FLAG_KEYS, QOL_WEAPONS, QOL_ARMOR, QOL_RED_SOULS, QOL_BLUE_SOULS, QOL_YELLOW_SOULS, SHANOA_STATS } from './common';
+const rom = new Uint8Array(fs.readFileSync(process.env.AOS_ROM!));
+const s = S({ muteBGM: true, character: 'shanoa', startingStats: { ...SHANOA_STATS }, minaHeal: 2, hammerShop: 2 });
+for (const k of FLAG_KEYS) (s as any)[k] = true;
+s.equipmentBans = { weapons: all(QOL_WEAPONS), armor: all(QOL_ARMOR) };
+s.soulBans = { red: all(QOL_RED_SOULS), blue: all(QOL_BLUE_SOULS), yellow: all(QOL_YELLOW_SOULS) };
+engine.patch(rom, s);
+const t0 = performance.now(); for (let i = 0; i < 20; i++) engine.patch(rom, s); console.log('everything ms/patch', ((performance.now() - t0) / 20).toFixed(1));
+const t1 = performance.now(); for (let i = 0; i < 20; i++) engine.patch(rom, S()); console.log('defaults ms/patch', ((performance.now() - t1) / 20).toFixed(1));

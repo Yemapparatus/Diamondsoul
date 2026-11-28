@@ -1,0 +1,6 @@
+{
+  "module": "scimitarCurse",
+  "main": "scimitar.asm",
+  "hook": "cs_frame",
+  "description": "Curse of Scimitar: while Soma holds the Scimitar (weapon 0x13) he is cursed (the game's curse status, as an Ectoplasm hit gives it), kept from running out; replacing the Scimitar ends it on the next frame"
+}

@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "tool": "tools/re/golden-run.js",
+  "gap": "G1",
+  "romKind": "user-supplied ROM",
+  "groundTruth": true,
+  "generatedAt": "2026-10-24T23:32:06.593Z",
+  "node": "v22.23.3",
+  "argv": ["--rom","--out","docs/re/golden","--all-presets","--seeds","20","--option-seeds","3","--work","D:/AriaShowcaseWork/fuse-beta-analysis/golden-work","--update-rom-usage"],
+  "bundles": {
+   "fuse": {
+    "sha256": "91937f9711b60d2c1a1d1ff901e20f6f4c89c5b16391c5b7a2283ffd7fbb51bf",
+    "pageVersion": "20260913"
+   },
+   "qol": {
+    "sha256": "2a3abb45f40d19b9e6ac966c06abd15a9e4840df5ab8d5fe6b425dd9241d3b7d"
+   }
+  },
+  "seeds": [0,1,2,3,4,5,6,7,8,9,42,1234,4242,12345,31337,20260531,2147483647,-1,-77,-2147483648],
+  "optionSeeds": [0,12345,-1],
+  "presets": ["Normal","Beginner","SpicyNormal","ExtraFastNormal","Area","AreaBeginner","AreaSpicy","AreaAllBosses","AreaExtraFast","AreaExpert","AreaRequireAllSouls","DoorAllBossesEasy","DoorAllBosses","IronSoul","CopperSoul2024","CopperSoul2026","SGLive2020","Tournament2021","SGLive2021","Tournament2022","SGLive2022","Tournament2023","SGLive2023_Element","SGLive2023_Backdash","SGLive2023_Magician","SGLive2024_Dracula","SGLive2024_Thief","SGLive2024_StatsEnemies","SGLive2025_PartialEnemy","SGLive2025_StatSpiral"],
+  "crosscheck": "all"
+ },
+ "facts": {
+  "note": "harness-derived counts (golden-run.js romFacts), layouts from docs/re/fuse-logic.md section 19; no ROM bytes",
+  "itemLocations": {
+   "count": 118,
+   "kindHistogram": {
+    "2": 2,
+    "3": 1,
+    "4": 115
+   },
+   "nonPickup": 3,
+   "pickupFlagPool": 32,
+   "poolSufficient": true
+  },
+  "enemyRandoGraph": {
+   "roomsVisited": 339,
+   "roomsWithEntities": 339,
+   "enemyEntities": 833,
+   "randomizableEnemyEntities": 793,
+   "pickupEntities": 115,
+   "doors": 725,
+   "leftEdgeDoors": 295,
+   "badPointers": 0,
+   "distinctRandomizableIdsPerRoomHistogram": {
+    "0": 139,
+    "1": 72,
+    "2": 56,
+    "3": 68,
+    "4": 4
+   },
+   "capped": false
+  },
+  "weaponIcons": {
+   "weapons": 59,
+   "iconIdAtLeast128": 0
+  },
+  "qolNameTables": [
+   {
+    "table": "weapons",
+    "base": "0x080F2D20",
+    "entriesExpected": 59,
+    "markersFound": 60,
+    "slotLengths": [12,16,20,20,20,16,16,12,24,16,16,20,16,16,16,16,12,16,16,16,16,20,16,16,16,20,20,20,12,16,16,16,16,16,12,16,16,16,16,20,12,12,12,12,16,12,16,12,16,24,12,20,16,20,20,16,16,20,16]
+   },
+   {
+    "table": "armor",
+    "base": "0x080F30E4",
+    "entriesExpected": 45,
+    "markersFound": 46,
+    "slotLengths": [20,20,20,20,16,24,24,20,24,20,20,16,20,20,16,16,20,16,16,20,20,20,20,20,20,12,20,20,16,20,12,16,20,16,20,20,20,20,20,16,24,16,20,16,16]
+   },
+   {
+    "table": "red",
+    "base": "0x080F3434",
+    "entriesExpected": 55,
+    "markersFound": 56,
+    "slotLengths": [24,12,16,12,16,20,20,16,20,12,12,16,12,16,20,16,16,20,24,12,12,16,16,12,12,16,16,16,16,16,16,12,12,12,16,16,16,16,20,20,20,16,16,20,20,16,20,20,12,12,20,16,20,20,16]
+   },
+   {
+    "table": "blue",
+    "base": "0x080F37C8",
+    "entriesExpected": 24,
+    "markersFound": 25,
+    "slotLengths": [20,16,20,12,12,20,20,20,16,20,16,16,20,20,20,16,16,12,16,12,16,12,16,12]
+   },
+   {
+    "table": "yellow",
+    "base": "0x080F3954",
+    "entriesExpected": 35,
+    "markersFound": 36,
+    "slotLengths": [12,12,20,16,20,20,16,20,16,16,20,12,16,16,16,12,12,16,20,16,16,24,16,12,12,20,16,12,20,16,12,12,12,20,16]
+   }
+  ],
+  "entryByte0Below59": true
+ }
+}

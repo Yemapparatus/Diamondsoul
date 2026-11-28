@@ -1,0 +1,7 @@
+{
+ "stub": true,
+ "note": "Public-build placeholder: the CopperSoul QoL Shanoa graphics are not included in this build (see docs/PUBLIC-RELEASE.md).",
+ "bundleSha256": "2a3abb45f40d19b9e6ac966c06abd15a9e4840df5ab8d5fe6b425dd9241d3b7d",
+ "romCrc32": "35536183",
+ "blobs": []
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fuse worker check</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 14px/1.4 ui-monospace, monospace; margin: 16px; }
+    </style>
+  </head>
+  <body>
+    <p>DEV ONLY. Runs one Fuse generation in the Web Worker. Query: ?seed=N&amp;opts={"area":"AreaRandom"}&amp;main=0</p>
+    <pre id="out"></pre>
+    <script type="module" src="./worker-check.ts"></script>
+  </body>
+</html>

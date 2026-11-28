@@ -1,0 +1,5 @@
+{
+  "module": "enemySpeed",
+  "main": "speed.asm",
+  "description": "Plus or minus speed (per-enemy-type speed classes, bosses included) and Graham always faster: a wrapper at UpdateEntities' only update call (0x08000B96) runs a classified room entity's update twice (plus) or not at all (minus) on k of every 8 frames; boss parts follow their boss (companions, room-wide rule) and bosses are only changed while their fight runs. No frame hook: everything happens inside the wrapper."
+}

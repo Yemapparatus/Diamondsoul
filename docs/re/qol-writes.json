@@ -1,0 +1,9598 @@
+{
+ "note": "qol-diffmap.js: coalesced $M.write() calls per variant on synthetic fill A (seed 1) with [DEBUG-SYNTH] name tables; addresses of allocated blocks depend on which features run. directStores = bytes stored without write() (ban renames, doppelganger palette indices). Written bytes left out (run with --bytes into tools/re/out-*/ for them).",
+ "default": [
+  {
+   "feature": "(constructor)",
+   "gba": "0x087AC000",
+   "len": 61
+  },
+  {
+   "feature": "(constructor)",
+   "gba": "0x08507888",
+   "len": 4
+  }
+ ],
+ "variants": {
+  "muteBGM": {
+   "options": {
+    "muteBGM": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD40",
+     "file": "0x27CD40",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD48",
+     "file": "0x27CD48",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD50",
+     "file": "0x27CD50",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD58",
+     "file": "0x27CD58",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD60",
+     "file": "0x27CD60",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD68",
+     "file": "0x27CD68",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD70",
+     "file": "0x27CD70",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD78",
+     "file": "0x27CD78",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD80",
+     "file": "0x27CD80",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD88",
+     "file": "0x27CD88",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD90",
+     "file": "0x27CD90",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD98",
+     "file": "0x27CD98",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDA0",
+     "file": "0x27CDA0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDA8",
+     "file": "0x27CDA8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDB0",
+     "file": "0x27CDB0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDB8",
+     "file": "0x27CDB8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDC0",
+     "file": "0x27CDC0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDC8",
+     "file": "0x27CDC8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDD0",
+     "file": "0x27CDD0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDD8",
+     "file": "0x27CDD8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDE0",
+     "file": "0x27CDE0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDE8",
+     "file": "0x27CDE8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDF0",
+     "file": "0x27CDF0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDF8",
+     "file": "0x27CDF8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE00",
+     "file": "0x27CE00",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE08",
+     "file": "0x27CE08",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE10",
+     "file": "0x27CE10",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE18",
+     "file": "0x27CE18",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE20",
+     "file": "0x27CE20",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE28",
+     "file": "0x27CE28",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE30",
+     "file": "0x27CE30",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE38",
+     "file": "0x27CE38",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE40",
+     "file": "0x27CE40",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE48",
+     "file": "0x27CE48",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE50",
+     "file": "0x27CE50",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE58",
+     "file": "0x27CE58",
+     "len": 4,
+     "region": "fixed"
+    }
+   ],
+   "allocations": [],
+   "directStores": []
+  },
+  "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)": {
+   "options": {
+    "character": "SHANOA"
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081604A8",
+     "file": "0x1604A8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081624AC",
+     "file": "0x1624AC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081644B0",
+     "file": "0x1644B0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081664B4",
+     "file": "0x1664B4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081684B8",
+     "file": "0x1684B8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0816A4BC",
+     "file": "0x16A4BC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0816C4C0",
+     "file": "0x16C4C0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0816E4C4",
+     "file": "0x16E4C4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081704C8",
+     "file": "0x1704C8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081724CC",
+     "file": "0x1724CC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081744D0",
+     "file": "0x1744D0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081764D4",
+     "file": "0x1764D4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081784D8",
+     "file": "0x1784D8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0817A4DC",
+     "file": "0x17A4DC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0817C4E0",
+     "file": "0x17C4E0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0817E4E4",
+     "file": "0x17E4E4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081804E8",
+     "file": "0x1804E8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081824EC",
+     "file": "0x1824EC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081844F0",
+     "file": "0x1844F0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081864F4",
+     "file": "0x1864F4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081884F8",
+     "file": "0x1884F8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0818E504",
+     "file": "0x18E504",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08190508",
+     "file": "0x190508",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819250C",
+     "file": "0x19250C",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08194510",
+     "file": "0x194510",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08196514",
+     "file": "0x196514",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08198518",
+     "file": "0x198518",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819A51C",
+     "file": "0x19A51C",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819C520",
+     "file": "0x19C520",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819E524",
+     "file": "0x19E524",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A0528",
+     "file": "0x1A0528",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A252C",
+     "file": "0x1A252C",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A4530",
+     "file": "0x1A4530",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A6534",
+     "file": "0x1A6534",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AA53C",
+     "file": "0x1AA53C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AAD40",
+     "file": "0x1AAD40",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AB544",
+     "file": "0x1AB544",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081ABD48",
+     "file": "0x1ABD48",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AC54C",
+     "file": "0x1AC54C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081ACD50",
+     "file": "0x1ACD50",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AD554",
+     "file": "0x1AD554",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081ADD58",
+     "file": "0x1ADD58",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AE55C",
+     "file": "0x1AE55C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AED60",
+     "file": "0x1AED60",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AF564",
+     "file": "0x1AF564",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AFD68",
+     "file": "0x1AFD68",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B056C",
+     "file": "0x1B056C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B0D70",
+     "file": "0x1B0D70",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B1574",
+     "file": "0x1B1574",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B1D78",
+     "file": "0x1B1D78",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B257C",
+     "file": "0x1B257C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B2D80",
+     "file": "0x1B2D80",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B3584",
+     "file": "0x1B3584",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B3D88",
+     "file": "0x1B3D88",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B458C",
+     "file": "0x1B458C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B4D90",
+     "file": "0x1B4D90",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B5594",
+     "file": "0x1B5594",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B5D98",
+     "file": "0x1B5D98",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B659C",
+     "file": "0x1B659C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B6DA0",
+     "file": "0x1B6DA0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B75A4",
+     "file": "0x1B75A4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B7DA8",
+     "file": "0x1B7DA8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B85AC",
+     "file": "0x1B85AC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B8DB0",
+     "file": "0x1B8DB0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B95B4",
+     "file": "0x1B95B4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B9DB8",
+     "file": "0x1B9DB8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BA5BC",
+     "file": "0x1BA5BC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BADC0",
+     "file": "0x1BADC0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BB5C4",
+     "file": "0x1BB5C4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BBDC8",
+     "file": "0x1BBDC8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BC5CC",
+     "file": "0x1BC5CC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BCDD0",
+     "file": "0x1BCDD0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BD5D4",
+     "file": "0x1BD5D4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BDDD8",
+     "file": "0x1BDDD8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BE5DC",
+     "file": "0x1BE5DC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BEDE0",
+     "file": "0x1BEDE0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BF5E4",
+     "file": "0x1BF5E4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BFDE8",
+     "file": "0x1BFDE8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081C05EC",
+     "file": "0x1C05EC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081C0DF0",
+     "file": "0x1C0DF0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081D00E4",
+     "file": "0x1D00E4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081DB13C",
+     "file": "0x1DB13C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08264E80",
+     "file": "0x264E80",
+     "len": 2428,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085C1858",
+     "file": "0x5C1858",
+     "len": 4376,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085C3530",
+     "file": "0x5C3530",
+     "len": 976,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085C41E4",
+     "file": "0x5C41E4",
+     "len": 988,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0864F7EC",
+     "file": "0x64F7EC",
+     "len": 2176,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x082097D8",
+     "file": "0x2097D8",
+     "len": 32,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9B8",
+     "file": "0x27D9B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9C0",
+     "file": "0x27D9C0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9C8",
+     "file": "0x27D9C8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9D0",
+     "file": "0x27D9D0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9D8",
+     "file": "0x27D9D8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9E0",
+     "file": "0x27D9E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9E8",
+     "file": "0x27D9E8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F0",
+     "file": "0x27D9F0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F8",
+     "file": "0x27D9F8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA00",
+     "file": "0x27DA00",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA08",
+     "file": "0x27DA08",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA10",
+     "file": "0x27DA10",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA18",
+     "file": "0x27DA18",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA20",
+     "file": "0x27DA20",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA28",
+     "file": "0x27DA28",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA30",
+     "file": "0x27DA30",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA38",
+     "file": "0x27DA38",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA40",
+     "file": "0x27DA40",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA48",
+     "file": "0x27DA48",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA50",
+     "file": "0x27DA50",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA58",
+     "file": "0x27DA58",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA60",
+     "file": "0x27DA60",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA68",
+     "file": "0x27DA68",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA70",
+     "file": "0x27DA70",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA78",
+     "file": "0x27DA78",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA80",
+     "file": "0x27DA80",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA90",
+     "file": "0x27DA90",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA98",
+     "file": "0x27DA98",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DAA0",
+     "file": "0x27DAA0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DAA8",
+     "file": "0x27DAA8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F8",
+     "file": "0x27D9F8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F0",
+     "file": "0x27D9F0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA18",
+     "file": "0x27DA18",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA90",
+     "file": "0x27DA90",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA68",
+     "file": "0x27DA68",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA28",
+     "file": "0x27DA28",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D420",
+     "file": "0x27D420",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D428",
+     "file": "0x27D428",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 230,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AC128",
+     "file": "0x7AC128",
+     "len": 25,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AC144",
+     "file": "0x7AC144",
+     "len": 5472,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085072C8",
+     "file": "0x5072C8",
+     "len": 220,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08507128",
+     "file": "0x507128",
+     "len": 236,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 74,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801997C",
+     "file": "0x1997C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113E3C",
+     "file": "0x113E3C",
+     "len": 10,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801BEB8",
+     "file": "0x1BEB8",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801BEE2",
+     "file": "0x1BEE2",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113E48",
+     "file": "0x113E48",
+     "len": 80,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AD6A4",
+     "file": "0x7AD6A4",
+     "len": 32,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113E98",
+     "file": "0x113E98",
+     "len": 98,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113EFC",
+     "file": "0x113EFC",
+     "len": 32,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08021834",
+     "file": "0x21834",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F1C",
+     "file": "0x113F1C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08021BE2",
+     "file": "0x21BE2",
+     "len": 26,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08021C0E",
+     "file": "0x21C0E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F2C",
+     "file": "0x113F2C",
+     "len": 40,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0806BABA",
+     "file": "0x6BABA",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F54",
+     "file": "0x113F54",
+     "len": 62,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08019580",
+     "file": "0x19580",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F94",
+     "file": "0x113F94",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0802DE82",
+     "file": "0x2DE82",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FA4",
+     "file": "0x113FA4",
+     "len": 18,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0802DF4C",
+     "file": "0x2DF4C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FB8",
+     "file": "0x113FB8",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FC8",
+     "file": "0x113FC8",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801C57C",
+     "file": "0x1C57C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FE0",
+     "file": "0x113FE0",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801955A",
+     "file": "0x1955A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08114028",
+     "file": "0x114028",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x080197F0",
+     "file": "0x197F0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08114050",
+     "file": "0x114050",
+     "len": 50,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08043BEC",
+     "file": "0x43BEC",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08114084",
+     "file": "0x114084",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08032304",
+     "file": "0x32304",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AD6C4",
+     "file": "0x7AD6C4",
+     "len": 184,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x080F502A",
+     "file": "0xF502A",
+     "len": 34,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085072B8",
+     "file": "0x5072B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08507430",
+     "file": "0x507430",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0850744C",
+     "file": "0x50744C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x087AD77C",
+     "file": "0x7AD77C",
+     "len": 12,
+     "region": "data"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x08033DB8",
+     "file": "0x33DB8",
+     "len": 18,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x08033DD0",
+     "file": "0x33DD0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x087AD77C",
+     "file": "0x7AD77C",
+     "len": 12,
+     "region": "data"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC126",
+     "len": 230
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AC128",
+     "end": "0x87AC141",
+     "len": 25
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AC144",
+     "end": "0x87AD6A4",
+     "len": 5472
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E3A",
+     "len": 38
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E3C",
+     "end": "0x8113E46",
+     "len": 10
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E48",
+     "end": "0x8113E64",
+     "len": 28
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E64",
+     "end": "0x8113E74",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E74",
+     "end": "0x8113E98",
+     "len": 36
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AD6A4",
+     "end": "0x87AD6C4",
+     "len": 32
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E98",
+     "end": "0x8113EDC",
+     "len": 68
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113EDC",
+     "end": "0x8113EEC",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113EEC",
+     "end": "0x8113EFA",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113EFC",
+     "end": "0x8113F1C",
+     "len": 32
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F1C",
+     "end": "0x8113F2A",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F2C",
+     "end": "0x8113F34",
+     "len": 8
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F34",
+     "end": "0x8113F44",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F44",
+     "end": "0x8113F54",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F54",
+     "end": "0x8113F74",
+     "len": 32
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F74",
+     "end": "0x8113F92",
+     "len": 30
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F94",
+     "end": "0x8113FA2",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FA4",
+     "end": "0x8113FB6",
+     "len": 18
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FB8",
+     "end": "0x8113FC6",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FC8",
+     "end": "0x8113FDE",
+     "len": 22
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FE0",
+     "end": "0x8114026",
+     "len": 70
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8114028",
+     "end": "0x811404E",
+     "len": 38
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8114050",
+     "end": "0x8114082",
+     "len": 50
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8114084",
+     "end": "0x81140A0",
+     "len": 28
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AD6C4",
+     "end": "0x87AD77C",
+     "len": 184
+    },
+    {
+     "feature": "setStartingStat",
+     "region": "data",
+     "start": "0x87AD77C",
+     "end": "0x87AD788",
+     "len": 12
+    }
+   ],
+   "directStores": []
+  },
+  "startingStats.hp=999": {
+   "options": {
+    "startingStats": {
+     "hp": 999
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 12,
+     "region": "data"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x08033DB8",
+     "file": "0x33DB8",
+     "len": 18,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x08033DD0",
+     "file": "0x33DD0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 12,
+     "region": "data"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "setStartingStat",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC04C",
+     "len": 12
+    }
+   ],
+   "directStores": []
+  },
+  "enableSuspendsWithoutSaving": {
+   "options": {
+    "enableSuspendsWithoutSaving": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "noSaveRequirementSuspend",
+     "gba": "0x0804BD90",
+     "file": "0x4BD90",
+     "len": 2,
+     "region": "fixed"
+    }
+   ],
+   "allocations": [],
+   "directStores": []
+  },
+  "enableAutoEquipItems": {
+   "options": {
+    "enableAutoEquipItems": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x080443B8",
+     "file": "0x443B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x0804446C",
+     "file": "0x4446C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E06",
+     "file": "0x113E06",
+     "len": 14,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    }
+   ],
+   "directStores": []
+  },
+  "enableBossKillGearReset": {
+   "options": {
+    "enableBossKillGearReset": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x080D7078",
+     "file": "0xD7078",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113E14",
+     "file": "0x113E14",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x0806E256",
+     "file": "0x6E256",
+     "len": 10,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113E24",
+     "file": "0x113E24",
+     "len": 34,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E22",
+     "len": 14
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113E24",
+     "end": "0x8113E46",
+     "len": 34
+    }
+   ],
+   "directStores": []
+  },
+  "enableSaveHealOncePerArea": {
+   "options": {
+    "enableSaveHealOncePerArea": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0805498C",
+     "file": "0x5498C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113E20",
+     "file": "0x113E20",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113E48",
+     "file": "0x113E48",
+     "len": 12,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0800021C",
+     "file": "0x21C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113E54",
+     "file": "0x113E54",
+     "len": 60,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E20",
+     "len": 48
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113E20",
+     "end": "0x8113E46",
+     "len": 38
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113E48",
+     "end": "0x8113E54",
+     "len": 12
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113E54",
+     "end": "0x8113E90",
+     "len": 60
+    }
+   ],
+   "directStores": []
+  },
+  "enableAutoConsumeDuplicates": {
+   "options": {
+    "enableAutoConsumeDuplicates": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x0804432A",
+     "file": "0x4432A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 68,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E34",
+     "len": 68
+    }
+   ],
+   "directStores": []
+  },
+  "enableIngameTracker": {
+   "options": {
+    "enableIngameTracker": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x080F8EFE",
+     "file": "0xF8EFE",
+     "len": 13,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 16,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08041348",
+     "file": "0x41348",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183EE",
+     "file": "0x1183EE",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183D8",
+     "file": "0x1183D8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC050",
+     "file": "0x7AC050",
+     "len": 39,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC050",
+     "file": "0x7AC050",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC077",
+     "file": "0x7AC077",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC051",
+     "file": "0x7AC051",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC07A",
+     "file": "0x7AC07A",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC052",
+     "file": "0x7AC052",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC07D",
+     "file": "0x7AC07D",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC053",
+     "file": "0x7AC053",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC082",
+     "file": "0x7AC082",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC054",
+     "file": "0x7AC054",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC085",
+     "file": "0x7AC085",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC055",
+     "file": "0x7AC055",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC08A",
+     "file": "0x7AC08A",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC056",
+     "file": "0x7AC056",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC08F",
+     "file": "0x7AC08F",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC057",
+     "file": "0x7AC057",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC094",
+     "file": "0x7AC094",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC058",
+     "file": "0x7AC058",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC097",
+     "file": "0x7AC097",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC059",
+     "file": "0x7AC059",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC09A",
+     "file": "0x7AC09A",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC05C",
+     "file": "0x7AC05C",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC09D",
+     "file": "0x7AC09D",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC068",
+     "file": "0x7AC068",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0A0",
+     "file": "0x7AC0A0",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC069",
+     "file": "0x7AC069",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08010C96",
+     "file": "0x10C96",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08113E2C",
+     "file": "0x113E2C",
+     "len": 64,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08113E5E",
+     "file": "0x113E5E",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08113E6C",
+     "file": "0x113E6C",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0A4",
+     "file": "0x7AC0A4",
+     "len": 51,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08008540",
+     "file": "0x8540",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08113EA0",
+     "file": "0x113EA0",
+     "len": 70,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC050",
+     "len": 16
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E2C",
+     "len": 60
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC050",
+     "end": "0x87AC0A3",
+     "len": 83
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8113E2C",
+     "end": "0x8113E6C",
+     "len": 64
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8113E6C",
+     "end": "0x8113EA0",
+     "len": 52
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC0A4",
+     "end": "0x87AC0D7",
+     "len": 51
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8113EA0",
+     "end": "0x8113EE6",
+     "len": 70
+    }
+   ],
+   "directStores": []
+  },
+  "enableWeaponBox": {
+   "options": {
+    "enableWeaponBox": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x080F2C9A",
+     "file": "0xF2C9A",
+     "len": 12,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x080F3F02",
+     "file": "0xF3F02",
+     "len": 45,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x081C6A44",
+     "file": "0x1C6A44",
+     "len": 64,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x081C6C44",
+     "file": "0x1C6C44",
+     "len": 64,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x0804B48C",
+     "file": "0x4B48C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x08113E04",
+     "file": "0x113E04",
+     "len": 38,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E04",
+     "len": 20
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "region": "code",
+     "start": "0x8113E04",
+     "end": "0x8113E2A",
+     "len": 38
+    }
+   ],
+   "directStores": []
+  },
+  "enableRevealBestiary": {
+   "options": {
+    "enableRevealBestiary": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "completeBestiary",
+     "gba": "0x0804D41C",
+     "file": "0x4D41C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "completeBestiary",
+     "gba": "0x0804D754",
+     "file": "0x4D754",
+     "len": 2,
+     "region": "fixed"
+    }
+   ],
+   "allocations": [],
+   "directStores": []
+  },
+  "enableAllBosses": {
+   "options": {
+    "enableAllBosses": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F30E",
+     "file": "0xF30E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 46,
+     "region": "code"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E1",
+     "file": "0x5211E1",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E2",
+     "file": "0x5211E2",
+     "len": 6,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F3B2",
+     "file": "0xF3B2",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x08113E20",
+     "file": "0x113E20",
+     "len": 62,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E1E",
+     "len": 46
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x8113E20",
+     "end": "0x8113E5E",
+     "len": 62
+    }
+   ],
+   "directStores": []
+  },
+  "enableDisableEquipping": {
+   "options": {
+    "enableDisableEquipping": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableEquipping",
+     "gba": "0x0804B020",
+     "file": "0x4B020",
+     "len": 8,
+     "region": "fixed"
+    }
+   ],
+   "allocations": [],
+   "directStores": []
+  },
+  "enableDownToSave": {
+   "options": {
+    "enableDownToSave": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x0805490E",
+     "file": "0x5490E",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x0805491A",
+     "file": "0x5491A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 8,
+     "region": "code"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08054932",
+     "file": "0x54932",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08054928",
+     "file": "0x54928",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08113DF8",
+     "file": "0x113DF8",
+     "len": 16,
+     "region": "code"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08054988",
+     "file": "0x54988",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08113E08",
+     "file": "0x113E08",
+     "len": 18,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "pressDownToSave",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113DF8",
+     "len": 8
+    },
+    {
+     "feature": "pressDownToSave",
+     "region": "code",
+     "start": "0x8113DF8",
+     "end": "0x8113E08",
+     "len": 16
+    },
+    {
+     "feature": "pressDownToSave",
+     "region": "code",
+     "start": "0x8113E08",
+     "end": "0x8113E1A",
+     "len": 18
+    }
+   ],
+   "directStores": []
+  },
+  "enableSoftcore": {
+   "options": {
+    "enableSoftcore": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113E38",
+     "file": "0x113E38",
+     "len": 26,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x080108BE",
+     "file": "0x108BE",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113E54",
+     "file": "0x113E54",
+     "len": 108,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x0800EC34",
+     "file": "0xEC34",
+     "len": 14,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113EC0",
+     "file": "0x113EC0",
+     "len": 34,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x080685D0",
+     "file": "0x685D0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113EE4",
+     "file": "0x113EE4",
+     "len": 84,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08007642",
+     "file": "0x7642",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113F38",
+     "file": "0x113F38",
+     "len": 44,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x0804B842",
+     "file": "0x4B842",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113F64",
+     "file": "0x113F64",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08044532",
+     "file": "0x44532",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08113F98",
+     "file": "0x113F98",
+     "len": 118,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114010",
+     "file": "0x114010",
+     "len": 96,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x0804B29E",
+     "file": "0x4B29E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114070",
+     "file": "0x114070",
+     "len": 54,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E08",
+     "len": 24
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113E08",
+     "end": "0x8113E1C",
+     "len": 20
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113E1C",
+     "end": "0x8113E36",
+     "len": 26
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113E38",
+     "end": "0x8113E52",
+     "len": 26
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113E54",
+     "end": "0x8113EC0",
+     "len": 108
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113EC0",
+     "end": "0x8113EE2",
+     "len": 34
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113EE4",
+     "end": "0x8113F38",
+     "len": 84
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113F38",
+     "end": "0x8113F64",
+     "len": 44
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113F64",
+     "end": "0x8113F98",
+     "len": 52
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113F98",
+     "end": "0x8113FE4",
+     "len": 76
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8113FE4",
+     "end": "0x811400E",
+     "len": 42
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114010",
+     "end": "0x8114030",
+     "len": 32
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114030",
+     "end": "0x8114070",
+     "len": 64
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114070",
+     "end": "0x81140A6",
+     "len": 54
+    }
+   ],
+   "directStores": []
+  },
+  "enableHODQuicksave": {
+   "options": {
+    "enableHODQuicksave": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "harmonyOfDissonanceQuicksave",
+     "gba": "0x0804BE6C",
+     "file": "0x4BE6C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "harmonyOfDissonanceQuicksave",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 106,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "harmonyOfDissonanceQuicksave",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E5A",
+     "len": 106
+    }
+   ],
+   "directStores": []
+  },
+  "enableDoppelganger": {
+   "options": {
+    "enableDoppelganger": true
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 440,
+     "region": "data"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x085078C0",
+     "file": "0x5078C0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 102,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x080494EC",
+     "file": "0x494EC",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113E58",
+     "file": "0x113E58",
+     "len": 164,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08000256",
+     "file": "0x256",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113EFC",
+     "file": "0x113EFC",
+     "len": 96,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0805D01C",
+     "file": "0x5D01C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113F5C",
+     "file": "0x113F5C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08049A88",
+     "file": "0x49A88",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113F6C",
+     "file": "0x113F6C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113F7C",
+     "file": "0x113F7C",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0804773E",
+     "file": "0x4773E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113FAC",
+     "file": "0x113FAC",
+     "len": 46,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08048F6E",
+     "file": "0x48F6E",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08048F86",
+     "file": "0x48F86",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08113FDC",
+     "file": "0x113FDC",
+     "len": 86,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x080008E0",
+     "file": "0x8E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08114034",
+     "file": "0x114034",
+     "len": 44,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC1C0",
+     "len": 384
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "data",
+     "start": "0x87AC1C0",
+     "end": "0x87AC1F8",
+     "len": 56
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E04",
+     "len": 20
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113E04",
+     "end": "0x8113E56",
+     "len": 82
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113E58",
+     "end": "0x8113EA8",
+     "len": 80
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113EA8",
+     "end": "0x8113EFC",
+     "len": 84
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113EFC",
+     "end": "0x8113F18",
+     "len": 28
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113F18",
+     "end": "0x8113F2C",
+     "len": 20
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113F2C",
+     "end": "0x8113F5C",
+     "len": 48
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113F5C",
+     "end": "0x8113F6A",
+     "len": 14
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113F6C",
+     "end": "0x8113F7A",
+     "len": 14
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113F7C",
+     "end": "0x8113FAC",
+     "len": 48
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113FAC",
+     "end": "0x8113FC4",
+     "len": 24
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113FC4",
+     "end": "0x8113FDA",
+     "len": 22
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8113FDC",
+     "end": "0x8114010",
+     "len": 52
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8114010",
+     "end": "0x8114032",
+     "len": 34
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8114034",
+     "end": "0x8114060",
+     "len": 44
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "ranges": [
+      {
+       "gba": "0x080E5D6C",
+       "len": 2
+      },
+      {
+       "gba": "0x08266798",
+       "len": 2
+      }
+     ]
+    }
+   ]
+  },
+  "minaHeal=1 (one time heal)": {
+   "options": {
+    "minaHeal": 1
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x0806615C",
+     "file": "0x6615C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 36,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "oneMinaHeal",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    }
+   ],
+   "directStores": []
+  },
+  "minaHeal=2 (disabled)": {
+   "options": {
+    "minaHeal": 2
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableMinaHeal",
+     "gba": "0x0800852E",
+     "file": "0x852E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableMinaHeal",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x0806615C",
+     "file": "0x6615C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08113E04",
+     "file": "0x113E04",
+     "len": 36,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "disableMinaHeal",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E04",
+     "len": 20
+    },
+    {
+     "feature": "oneMinaHeal",
+     "region": "code",
+     "start": "0x8113E04",
+     "end": "0x8113E28",
+     "len": 36
+    }
+   ],
+   "directStores": []
+  },
+  "hammerShop=1 (max 1 item)": {
+   "options": {
+    "hammerShop": 1
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x080668F4",
+     "file": "0x668F4",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806690A",
+     "file": "0x6690A",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806715C",
+     "file": "0x6715C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067218",
+     "file": "0x67218",
+     "len": 1,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067506",
+     "file": "0x67506",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067586",
+     "file": "0x67586",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08113E0C",
+     "file": "0x113E0C",
+     "len": 24,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E0C",
+     "len": 28
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x8113E0C",
+     "end": "0x8113E24",
+     "len": 24
+    }
+   ],
+   "directStores": []
+  },
+  "hammerShop=2 (disabled)": {
+   "options": {
+    "hammerShop": 2
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableHammerShop",
+     "gba": "0x08008532",
+     "file": "0x8532",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableHammerShop",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x080668F4",
+     "file": "0x668F4",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806690A",
+     "file": "0x6690A",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806715C",
+     "file": "0x6715C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067218",
+     "file": "0x67218",
+     "len": 1,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067506",
+     "file": "0x67506",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08113E04",
+     "file": "0x113E04",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067586",
+     "file": "0x67586",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08113E20",
+     "file": "0x113E20",
+     "len": 24,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "disableHammerShop",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E04",
+     "len": 20
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x8113E04",
+     "end": "0x8113E20",
+     "len": 28
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x8113E20",
+     "end": "0x8113E38",
+     "len": 24
+    }
+   ],
+   "directStores": []
+  },
+  "equipmentBans weapon Knife, auto-equip OFF": {
+   "options": {
+    "equipmentBans": {
+     "weapons": [
+      "Knife"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    }
+   ],
+   "allocations": [],
+   "directStores": []
+  },
+  "enableAutoEquipItems + weapon ban Knife": {
+   "options": {
+    "enableAutoEquipItems": true,
+    "equipmentBans": {
+     "weapons": [
+      "Knife"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x080443B8",
+     "file": "0x443B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x0804446C",
+     "file": "0x4446C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E06",
+     "file": "0x113E06",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF6",
+     "file": "0x113DF6",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E14",
+     "file": "0x113E14",
+     "len": 50,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC043",
+     "len": 3
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E46",
+     "len": 50
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "equipItemsOnPickup",
+     "ranges": [
+      {
+       "gba": "0x080F2D22",
+       "len": 8
+      }
+     ]
+    }
+   ]
+  },
+  "enableAutoEquipItems + armor ban Casual Clothes": {
+   "options": {
+    "enableAutoEquipItems": true,
+    "equipmentBans": {
+     "armor": [
+      "Casual Clothes"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x080443B8",
+     "file": "0x443B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x0804446C",
+     "file": "0x4446C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E06",
+     "file": "0x113E06",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF6",
+     "file": "0x113DF6",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E14",
+     "file": "0x113E14",
+     "len": 50,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC043",
+     "len": 3
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E46",
+     "len": 50
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "equipItemsOnPickup",
+     "ranges": [
+      {
+       "gba": "0x080F30E6",
+       "len": 4
+      },
+      {
+       "gba": "0x080F30EB",
+       "len": 3
+      },
+      {
+       "gba": "0x080F30EF",
+       "len": 4
+      }
+     ]
+    }
+   ]
+  },
+  "soulBans red Bat": {
+   "options": {
+    "soulBans": {
+     "red": [
+      "Bat"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC043",
+     "file": "0x7AC043",
+     "len": 2,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC041",
+     "file": "0x7AC041",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC045",
+     "file": "0x7AC045",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC042",
+     "file": "0x7AC042",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC046",
+     "file": "0x7AC046",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x080104E0",
+     "file": "0x104E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E24",
+     "file": "0x113E24",
+     "len": 30,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08049004",
+     "file": "0x49004",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E44",
+     "file": "0x113E44",
+     "len": 140,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "soulBans",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC047",
+     "len": 7
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E24",
+     "len": 52
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E24",
+     "end": "0x8113E42",
+     "len": 30
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E44",
+     "end": "0x8113ED0",
+     "len": 140
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "soulBans",
+     "ranges": [
+      {
+       "gba": "0x080F344A",
+       "len": 6
+      }
+     ]
+    }
+   ]
+  },
+  "soulBans blue Flying Armor": {
+   "options": {
+    "soulBans": {
+     "blue": [
+      "Flying Armor"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC043",
+     "file": "0x7AC043",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC041",
+     "file": "0x7AC041",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC044",
+     "file": "0x7AC044",
+     "len": 2,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC042",
+     "file": "0x7AC042",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC046",
+     "file": "0x7AC046",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x080104E0",
+     "file": "0x104E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E24",
+     "file": "0x113E24",
+     "len": 30,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08049004",
+     "file": "0x49004",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E44",
+     "file": "0x113E44",
+     "len": 140,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "soulBans",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC047",
+     "len": 7
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E24",
+     "len": 52
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E24",
+     "end": "0x8113E42",
+     "len": 30
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E44",
+     "end": "0x8113ED0",
+     "len": 140
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "soulBans",
+     "ranges": [
+      {
+       "gba": "0x080F37CA",
+       "len": 11
+      }
+     ]
+    }
+   ]
+  },
+  "soulBans yellow Undine": {
+   "options": {
+    "soulBans": {
+     "yellow": [
+      "Undine"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC043",
+     "file": "0x7AC043",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC041",
+     "file": "0x7AC041",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC044",
+     "file": "0x7AC044",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC042",
+     "file": "0x7AC042",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC045",
+     "file": "0x7AC045",
+     "len": 2,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x080104E0",
+     "file": "0x104E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E24",
+     "file": "0x113E24",
+     "len": 30,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08049004",
+     "file": "0x49004",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E44",
+     "file": "0x113E44",
+     "len": 140,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "soulBans",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC047",
+     "len": 7
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E24",
+     "len": 52
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E24",
+     "end": "0x8113E42",
+     "len": 30
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E44",
+     "end": "0x8113ED0",
+     "len": 140
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "soulBans",
+     "ranges": [
+      {
+       "gba": "0x080F3956",
+       "len": 4
+      },
+      {
+       "gba": "0x080F395B",
+       "len": 3
+      }
+     ]
+    }
+   ]
+  },
+  "preset CopperSoul": {
+   "options": {
+    "preset": "CopperSoul"
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "noSaveRequirementSuspend",
+     "gba": "0x0804BD90",
+     "file": "0x4BD90",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x080443B8",
+     "file": "0x443B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x0804446C",
+     "file": "0x4446C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E06",
+     "file": "0x113E06",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC043",
+     "file": "0x7AC043",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC041",
+     "file": "0x7AC041",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC046",
+     "file": "0x7AC046",
+     "len": 7,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC042",
+     "file": "0x7AC042",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC04D",
+     "file": "0x7AC04D",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E14",
+     "file": "0x113E14",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x080104E0",
+     "file": "0x104E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E48",
+     "file": "0x113E48",
+     "len": 30,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08049004",
+     "file": "0x49004",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E68",
+     "file": "0x113E68",
+     "len": 140,
+     "region": "code"
+    },
+    {
+     "feature": "disableEquipping",
+     "gba": "0x0804B020",
+     "file": "0x4B020",
+     "len": 8,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113EF4",
+     "file": "0x113EF4",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x080D7078",
+     "file": "0xD7078",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113F18",
+     "file": "0x113F18",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x0806E256",
+     "file": "0x6E256",
+     "len": 10,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113F28",
+     "file": "0x113F28",
+     "len": 34,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113F4C",
+     "file": "0x113F4C",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0805498C",
+     "file": "0x5498C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113F7C",
+     "file": "0x113F7C",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113FA4",
+     "file": "0x113FA4",
+     "len": 12,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0800021C",
+     "file": "0x21C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113FB0",
+     "file": "0x113FB0",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x0804432A",
+     "file": "0x4432A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x08113FEC",
+     "file": "0x113FEC",
+     "len": 68,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x080F8EFE",
+     "file": "0xF8EFE",
+     "len": 13,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC050",
+     "file": "0x7AC050",
+     "len": 16,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08041348",
+     "file": "0x41348",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08114030",
+     "file": "0x114030",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183EE",
+     "file": "0x1183EE",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183D8",
+     "file": "0x1183D8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC060",
+     "file": "0x7AC060",
+     "len": 39,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC060",
+     "file": "0x7AC060",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC087",
+     "file": "0x7AC087",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC061",
+     "file": "0x7AC061",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC08A",
+     "file": "0x7AC08A",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC062",
+     "file": "0x7AC062",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC08D",
+     "file": "0x7AC08D",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC063",
+     "file": "0x7AC063",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC092",
+     "file": "0x7AC092",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC064",
+     "file": "0x7AC064",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC095",
+     "file": "0x7AC095",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC065",
+     "file": "0x7AC065",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC09A",
+     "file": "0x7AC09A",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC066",
+     "file": "0x7AC066",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC09F",
+     "file": "0x7AC09F",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC067",
+     "file": "0x7AC067",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0A4",
+     "file": "0x7AC0A4",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC068",
+     "file": "0x7AC068",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0A7",
+     "file": "0x7AC0A7",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC069",
+     "file": "0x7AC069",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0AA",
+     "file": "0x7AC0AA",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC06C",
+     "file": "0x7AC06C",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0AD",
+     "file": "0x7AC0AD",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC078",
+     "file": "0x7AC078",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0B0",
+     "file": "0x7AC0B0",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC079",
+     "file": "0x7AC079",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08010C96",
+     "file": "0x10C96",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x0811406C",
+     "file": "0x11406C",
+     "len": 64,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x0811409E",
+     "file": "0x11409E",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081140AC",
+     "file": "0x1140AC",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0B4",
+     "file": "0x7AC0B4",
+     "len": 51,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08008540",
+     "file": "0x8540",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081140E0",
+     "file": "0x1140E0",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F30E",
+     "file": "0xF30E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x08114128",
+     "file": "0x114128",
+     "len": 46,
+     "region": "code"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E1",
+     "file": "0x5211E1",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E2",
+     "file": "0x5211E2",
+     "len": 6,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F3B2",
+     "file": "0xF3B2",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x08114158",
+     "file": "0x114158",
+     "len": 62,
+     "region": "code"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x0806615C",
+     "file": "0x6615C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08114198",
+     "file": "0x114198",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x080668F4",
+     "file": "0x668F4",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806690A",
+     "file": "0x6690A",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806715C",
+     "file": "0x6715C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067218",
+     "file": "0x67218",
+     "len": 1,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067506",
+     "file": "0x67506",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x081141BC",
+     "file": "0x1141BC",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067586",
+     "file": "0x67586",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x081141D8",
+     "file": "0x1141D8",
+     "len": 24,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "soulBans",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC050",
+     "len": 16
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E48",
+     "len": 52
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E48",
+     "end": "0x8113E66",
+     "len": 30
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E68",
+     "end": "0x8113EF4",
+     "len": 140
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113EF4",
+     "end": "0x8113F18",
+     "len": 36
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113F18",
+     "end": "0x8113F26",
+     "len": 14
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113F28",
+     "end": "0x8113F4A",
+     "len": 34
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113F4C",
+     "end": "0x8113F7C",
+     "len": 48
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113F7C",
+     "end": "0x8113FA2",
+     "len": 38
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113FA4",
+     "end": "0x8113FB0",
+     "len": 12
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113FB0",
+     "end": "0x8113FEC",
+     "len": 60
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "region": "code",
+     "start": "0x8113FEC",
+     "end": "0x8114030",
+     "len": 68
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC050",
+     "end": "0x87AC060",
+     "len": 16
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8114030",
+     "end": "0x811406C",
+     "len": 60
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC060",
+     "end": "0x87AC0B3",
+     "len": 83
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x811406C",
+     "end": "0x81140AC",
+     "len": 64
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x81140AC",
+     "end": "0x81140E0",
+     "len": 52
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC0B4",
+     "end": "0x87AC0E7",
+     "len": 51
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x81140E0",
+     "end": "0x8114126",
+     "len": 70
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x8114128",
+     "end": "0x8114156",
+     "len": 46
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x8114158",
+     "end": "0x8114196",
+     "len": 62
+    },
+    {
+     "feature": "oneMinaHeal",
+     "region": "code",
+     "start": "0x8114198",
+     "end": "0x81141BC",
+     "len": 36
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x81141BC",
+     "end": "0x81141D8",
+     "len": 28
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x81141D8",
+     "end": "0x81141F0",
+     "len": 24
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "soulBans",
+     "ranges": [
+      {
+       "gba": "0x080F35D8",
+       "len": 8
+      },
+      {
+       "gba": "0x080F3704",
+       "len": 14
+      },
+      {
+       "gba": "0x080F381C",
+       "len": 14
+      },
+      {
+       "gba": "0x080F38A8",
+       "len": 8
+      },
+      {
+       "gba": "0x080F38B6",
+       "len": 12
+      },
+      {
+       "gba": "0x080F38C4",
+       "len": 8
+      },
+      {
+       "gba": "0x080F38CE",
+       "len": 12
+      },
+      {
+       "gba": "0x080F38DC",
+       "len": 8
+      },
+      {
+       "gba": "0x080F39AA",
+       "len": 7
+      },
+      {
+       "gba": "0x080F39D4",
+       "len": 8
+      }
+     ]
+    }
+   ]
+  },
+  "preset IronSoul": {
+   "options": {
+    "preset": "IronSoul"
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "noSaveRequirementSuspend",
+     "gba": "0x0804BD90",
+     "file": "0x4BD90",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x080443B8",
+     "file": "0x443B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x0804446C",
+     "file": "0x4446C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E06",
+     "file": "0x113E06",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 9,
+     "region": "data"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113DF6",
+     "file": "0x113DF6",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08113E14",
+     "file": "0x113E14",
+     "len": 50,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC04C",
+     "file": "0x7AC04C",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC04C",
+     "file": "0x7AC04C",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC04F",
+     "file": "0x7AC04F",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC04D",
+     "file": "0x7AC04D",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC054",
+     "file": "0x7AC054",
+     "len": 7,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC04E",
+     "file": "0x7AC04E",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AC05B",
+     "file": "0x7AC05B",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E48",
+     "file": "0x113E48",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x080104E0",
+     "file": "0x104E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E7C",
+     "file": "0x113E7C",
+     "len": 30,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08049004",
+     "file": "0x49004",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08113E9C",
+     "file": "0x113E9C",
+     "len": 140,
+     "region": "code"
+    },
+    {
+     "feature": "disableEquipping",
+     "gba": "0x0804B020",
+     "file": "0x4B020",
+     "len": 8,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113F28",
+     "file": "0x113F28",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x080D7078",
+     "file": "0xD7078",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113F4C",
+     "file": "0x113F4C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x0806E256",
+     "file": "0x6E256",
+     "len": 10,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08113F5C",
+     "file": "0x113F5C",
+     "len": 34,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113F80",
+     "file": "0x113F80",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0805498C",
+     "file": "0x5498C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113FB0",
+     "file": "0x113FB0",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113FD8",
+     "file": "0x113FD8",
+     "len": 12,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0800021C",
+     "file": "0x21C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08113FE4",
+     "file": "0x113FE4",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x0804432A",
+     "file": "0x4432A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x08114020",
+     "file": "0x114020",
+     "len": 68,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x080F8EFE",
+     "file": "0xF8EFE",
+     "len": 13,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC060",
+     "file": "0x7AC060",
+     "len": 16,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08041348",
+     "file": "0x41348",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08114064",
+     "file": "0x114064",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183EE",
+     "file": "0x1183EE",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183D8",
+     "file": "0x1183D8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC070",
+     "file": "0x7AC070",
+     "len": 39,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC070",
+     "file": "0x7AC070",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC097",
+     "file": "0x7AC097",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC071",
+     "file": "0x7AC071",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC09A",
+     "file": "0x7AC09A",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC072",
+     "file": "0x7AC072",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC09D",
+     "file": "0x7AC09D",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC073",
+     "file": "0x7AC073",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0A2",
+     "file": "0x7AC0A2",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC074",
+     "file": "0x7AC074",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0A5",
+     "file": "0x7AC0A5",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC075",
+     "file": "0x7AC075",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0AA",
+     "file": "0x7AC0AA",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC076",
+     "file": "0x7AC076",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0AF",
+     "file": "0x7AC0AF",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC077",
+     "file": "0x7AC077",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0B4",
+     "file": "0x7AC0B4",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC078",
+     "file": "0x7AC078",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0B7",
+     "file": "0x7AC0B7",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC079",
+     "file": "0x7AC079",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0BA",
+     "file": "0x7AC0BA",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC07C",
+     "file": "0x7AC07C",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0BD",
+     "file": "0x7AC0BD",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC088",
+     "file": "0x7AC088",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0C0",
+     "file": "0x7AC0C0",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC089",
+     "file": "0x7AC089",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08010C96",
+     "file": "0x10C96",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081140A0",
+     "file": "0x1140A0",
+     "len": 64,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081140D2",
+     "file": "0x1140D2",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081140E0",
+     "file": "0x1140E0",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AC0C4",
+     "file": "0x7AC0C4",
+     "len": 51,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08008540",
+     "file": "0x8540",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08114114",
+     "file": "0x114114",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F30E",
+     "file": "0xF30E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0811415C",
+     "file": "0x11415C",
+     "len": 46,
+     "region": "code"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E1",
+     "file": "0x5211E1",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E2",
+     "file": "0x5211E2",
+     "len": 6,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F3B2",
+     "file": "0xF3B2",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0811418C",
+     "file": "0x11418C",
+     "len": 62,
+     "region": "code"
+    },
+    {
+     "feature": "disableMinaHeal",
+     "gba": "0x0800852E",
+     "file": "0x852E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableMinaHeal",
+     "gba": "0x081141CC",
+     "file": "0x1141CC",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x0806615C",
+     "file": "0x6615C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x081141E0",
+     "file": "0x1141E0",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "disableHammerShop",
+     "gba": "0x08008532",
+     "file": "0x8532",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableHammerShop",
+     "gba": "0x08114204",
+     "file": "0x114204",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x080668F4",
+     "file": "0x668F4",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806690A",
+     "file": "0x6690A",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806715C",
+     "file": "0x6715C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067218",
+     "file": "0x67218",
+     "len": 1,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067506",
+     "file": "0x67506",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08114218",
+     "file": "0x114218",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067586",
+     "file": "0x67586",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08114234",
+     "file": "0x114234",
+     "len": 24,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC049",
+     "len": 9
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E46",
+     "len": 50
+    },
+    {
+     "feature": "soulBans",
+     "region": "data",
+     "start": "0x87AC04C",
+     "end": "0x87AC05E",
+     "len": 18
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E48",
+     "end": "0x8113E7C",
+     "len": 52
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E7C",
+     "end": "0x8113E9A",
+     "len": 30
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8113E9C",
+     "end": "0x8113F28",
+     "len": 140
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113F28",
+     "end": "0x8113F4C",
+     "len": 36
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113F4C",
+     "end": "0x8113F5A",
+     "len": 14
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8113F5C",
+     "end": "0x8113F7E",
+     "len": 34
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113F80",
+     "end": "0x8113FB0",
+     "len": 48
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113FB0",
+     "end": "0x8113FD6",
+     "len": 38
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113FD8",
+     "end": "0x8113FE4",
+     "len": 12
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8113FE4",
+     "end": "0x8114020",
+     "len": 60
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "region": "code",
+     "start": "0x8114020",
+     "end": "0x8114064",
+     "len": 68
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC060",
+     "end": "0x87AC070",
+     "len": 16
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8114064",
+     "end": "0x81140A0",
+     "len": 60
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC070",
+     "end": "0x87AC0C3",
+     "len": 83
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x81140A0",
+     "end": "0x81140E0",
+     "len": 64
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x81140E0",
+     "end": "0x8114114",
+     "len": 52
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AC0C4",
+     "end": "0x87AC0F7",
+     "len": 51
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8114114",
+     "end": "0x811415A",
+     "len": 70
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x811415C",
+     "end": "0x811418A",
+     "len": 46
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x811418C",
+     "end": "0x81141CA",
+     "len": 62
+    },
+    {
+     "feature": "disableMinaHeal",
+     "region": "code",
+     "start": "0x81141CC",
+     "end": "0x81141E0",
+     "len": 20
+    },
+    {
+     "feature": "oneMinaHeal",
+     "region": "code",
+     "start": "0x81141E0",
+     "end": "0x8114204",
+     "len": 36
+    },
+    {
+     "feature": "disableHammerShop",
+     "region": "code",
+     "start": "0x8114204",
+     "end": "0x8114218",
+     "len": 20
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x8114218",
+     "end": "0x8114234",
+     "len": 28
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x8114234",
+     "end": "0x811424C",
+     "len": 24
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "equipItemsOnPickup",
+     "ranges": [
+      {
+       "gba": "0x080F2E0A",
+       "len": 10
+      },
+      {
+       "gba": "0x080F2E64",
+       "len": 10
+      },
+      {
+       "gba": "0x080F2E70",
+       "len": 16
+      },
+      {
+       "gba": "0x080F2E82",
+       "len": 14
+      },
+      {
+       "gba": "0x080F2F04",
+       "len": 12
+      },
+      {
+       "gba": "0x080F2F2E",
+       "len": 10
+      },
+      {
+       "gba": "0x080F3018",
+       "len": 11
+      }
+     ]
+    },
+    {
+     "feature": "soulBans",
+     "ranges": [
+      {
+       "gba": "0x080F35C0",
+       "len": 12
+      },
+      {
+       "gba": "0x080F35CE",
+       "len": 8
+      },
+      {
+       "gba": "0x080F35D8",
+       "len": 8
+      },
+      {
+       "gba": "0x080F3704",
+       "len": 14
+      },
+      {
+       "gba": "0x080F381C",
+       "len": 14
+      },
+      {
+       "gba": "0x080F38A8",
+       "len": 8
+      },
+      {
+       "gba": "0x080F38B6",
+       "len": 12
+      },
+      {
+       "gba": "0x080F38C4",
+       "len": 8
+      },
+      {
+       "gba": "0x080F38CE",
+       "len": 12
+      },
+      {
+       "gba": "0x080F38DC",
+       "len": 8
+      },
+      {
+       "gba": "0x080F39AA",
+       "len": 7
+      },
+      {
+       "gba": "0x080F39D4",
+       "len": 8
+      }
+     ]
+    }
+   ]
+  },
+  "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)": {
+   "options": {
+    "enableSuspendsWithoutSaving": true,
+    "enableAutoEquipItems": true,
+    "enableBossKillGearReset": true,
+    "enableSaveHealOncePerArea": true,
+    "enableAutoConsumeDuplicates": true,
+    "enableIngameTracker": true,
+    "enableWeaponBox": true,
+    "enableRevealBestiary": true,
+    "enableAllBosses": true,
+    "enableDisableEquipping": true,
+    "enableDownToSave": true,
+    "enableSoftcore": true,
+    "enableHODQuicksave": true,
+    "enableDoppelganger": true,
+    "muteBGM": true,
+    "character": "SHANOA",
+    "startingStats": {
+     "hp": 999,
+     "mp": 99,
+     "strength": 20,
+     "constitution": 20,
+     "intelligence": 20,
+     "luck": 20
+    },
+    "minaHeal": 2,
+    "hammerShop": 2,
+    "equipmentBans": {
+     "weapons": [
+      "Claimh Solais",
+      "Final Sword",
+      "Valmanway"
+     ],
+     "armor": [
+      "Chaos Ring"
+     ]
+    },
+    "soulBans": {
+     "red": [
+      "Dryad",
+      "Kyoma Demon"
+     ],
+     "blue": [
+      "Persephone",
+      "Alura Une"
+     ],
+     "yellow": [
+      "Succubus",
+      "Giant Worm"
+     ]
+    }
+   },
+   "writes": [
+    {
+     "feature": "(constructor)",
+     "gba": "0x087AC000",
+     "file": "0x7AC000",
+     "len": 61,
+     "region": "data"
+    },
+    {
+     "feature": "(constructor)",
+     "gba": "0x08507888",
+     "file": "0x507888",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD40",
+     "file": "0x27CD40",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD48",
+     "file": "0x27CD48",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD50",
+     "file": "0x27CD50",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD58",
+     "file": "0x27CD58",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD60",
+     "file": "0x27CD60",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD68",
+     "file": "0x27CD68",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD70",
+     "file": "0x27CD70",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD78",
+     "file": "0x27CD78",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD80",
+     "file": "0x27CD80",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD88",
+     "file": "0x27CD88",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD90",
+     "file": "0x27CD90",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CD98",
+     "file": "0x27CD98",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDA0",
+     "file": "0x27CDA0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDA8",
+     "file": "0x27CDA8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDB0",
+     "file": "0x27CDB0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDB8",
+     "file": "0x27CDB8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDC0",
+     "file": "0x27CDC0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDC8",
+     "file": "0x27CDC8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDD0",
+     "file": "0x27CDD0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDD8",
+     "file": "0x27CDD8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDE0",
+     "file": "0x27CDE0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDE8",
+     "file": "0x27CDE8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDF0",
+     "file": "0x27CDF0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CDF8",
+     "file": "0x27CDF8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE00",
+     "file": "0x27CE00",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE08",
+     "file": "0x27CE08",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE10",
+     "file": "0x27CE10",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE18",
+     "file": "0x27CE18",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE20",
+     "file": "0x27CE20",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE28",
+     "file": "0x27CE28",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE30",
+     "file": "0x27CE30",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE38",
+     "file": "0x27CE38",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE40",
+     "file": "0x27CE40",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE48",
+     "file": "0x27CE48",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE50",
+     "file": "0x27CE50",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "muteBGM",
+     "gba": "0x0827CE58",
+     "file": "0x27CE58",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081604A8",
+     "file": "0x1604A8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081624AC",
+     "file": "0x1624AC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081644B0",
+     "file": "0x1644B0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081664B4",
+     "file": "0x1664B4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081684B8",
+     "file": "0x1684B8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0816A4BC",
+     "file": "0x16A4BC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0816C4C0",
+     "file": "0x16C4C0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0816E4C4",
+     "file": "0x16E4C4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081704C8",
+     "file": "0x1704C8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081724CC",
+     "file": "0x1724CC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081744D0",
+     "file": "0x1744D0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081764D4",
+     "file": "0x1764D4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081784D8",
+     "file": "0x1784D8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0817A4DC",
+     "file": "0x17A4DC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0817C4E0",
+     "file": "0x17C4E0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0817E4E4",
+     "file": "0x17E4E4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081804E8",
+     "file": "0x1804E8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081824EC",
+     "file": "0x1824EC",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081844F0",
+     "file": "0x1844F0",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081864F4",
+     "file": "0x1864F4",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081884F8",
+     "file": "0x1884F8",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0818E504",
+     "file": "0x18E504",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08190508",
+     "file": "0x190508",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819250C",
+     "file": "0x19250C",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08194510",
+     "file": "0x194510",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08196514",
+     "file": "0x196514",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08198518",
+     "file": "0x198518",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819A51C",
+     "file": "0x19A51C",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819C520",
+     "file": "0x19C520",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0819E524",
+     "file": "0x19E524",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A0528",
+     "file": "0x1A0528",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A252C",
+     "file": "0x1A252C",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A4530",
+     "file": "0x1A4530",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081A6534",
+     "file": "0x1A6534",
+     "len": 8192,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AA53C",
+     "file": "0x1AA53C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AAD40",
+     "file": "0x1AAD40",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AB544",
+     "file": "0x1AB544",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081ABD48",
+     "file": "0x1ABD48",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AC54C",
+     "file": "0x1AC54C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081ACD50",
+     "file": "0x1ACD50",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AD554",
+     "file": "0x1AD554",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081ADD58",
+     "file": "0x1ADD58",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AE55C",
+     "file": "0x1AE55C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AED60",
+     "file": "0x1AED60",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AF564",
+     "file": "0x1AF564",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081AFD68",
+     "file": "0x1AFD68",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B056C",
+     "file": "0x1B056C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B0D70",
+     "file": "0x1B0D70",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B1574",
+     "file": "0x1B1574",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B1D78",
+     "file": "0x1B1D78",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B257C",
+     "file": "0x1B257C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B2D80",
+     "file": "0x1B2D80",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B3584",
+     "file": "0x1B3584",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B3D88",
+     "file": "0x1B3D88",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B458C",
+     "file": "0x1B458C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B4D90",
+     "file": "0x1B4D90",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B5594",
+     "file": "0x1B5594",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B5D98",
+     "file": "0x1B5D98",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B659C",
+     "file": "0x1B659C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B6DA0",
+     "file": "0x1B6DA0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B75A4",
+     "file": "0x1B75A4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B7DA8",
+     "file": "0x1B7DA8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B85AC",
+     "file": "0x1B85AC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B8DB0",
+     "file": "0x1B8DB0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B95B4",
+     "file": "0x1B95B4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081B9DB8",
+     "file": "0x1B9DB8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BA5BC",
+     "file": "0x1BA5BC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BADC0",
+     "file": "0x1BADC0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BB5C4",
+     "file": "0x1BB5C4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BBDC8",
+     "file": "0x1BBDC8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BC5CC",
+     "file": "0x1BC5CC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BCDD0",
+     "file": "0x1BCDD0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BD5D4",
+     "file": "0x1BD5D4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BDDD8",
+     "file": "0x1BDDD8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BE5DC",
+     "file": "0x1BE5DC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BEDE0",
+     "file": "0x1BEDE0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BF5E4",
+     "file": "0x1BF5E4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081BFDE8",
+     "file": "0x1BFDE8",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081C05EC",
+     "file": "0x1C05EC",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081C0DF0",
+     "file": "0x1C0DF0",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081D00E4",
+     "file": "0x1D00E4",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x081DB13C",
+     "file": "0x1DB13C",
+     "len": 2048,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08264E80",
+     "file": "0x264E80",
+     "len": 2428,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085C1858",
+     "file": "0x5C1858",
+     "len": 4376,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085C3530",
+     "file": "0x5C3530",
+     "len": 976,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085C41E4",
+     "file": "0x5C41E4",
+     "len": 988,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0864F7EC",
+     "file": "0x64F7EC",
+     "len": 2176,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x082097D8",
+     "file": "0x2097D8",
+     "len": 32,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9B8",
+     "file": "0x27D9B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9C0",
+     "file": "0x27D9C0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9C8",
+     "file": "0x27D9C8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9D0",
+     "file": "0x27D9D0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9D8",
+     "file": "0x27D9D8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9E0",
+     "file": "0x27D9E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9E8",
+     "file": "0x27D9E8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F0",
+     "file": "0x27D9F0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F8",
+     "file": "0x27D9F8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA00",
+     "file": "0x27DA00",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA08",
+     "file": "0x27DA08",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA10",
+     "file": "0x27DA10",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA18",
+     "file": "0x27DA18",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA20",
+     "file": "0x27DA20",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA28",
+     "file": "0x27DA28",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA30",
+     "file": "0x27DA30",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA38",
+     "file": "0x27DA38",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA40",
+     "file": "0x27DA40",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA48",
+     "file": "0x27DA48",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA50",
+     "file": "0x27DA50",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA58",
+     "file": "0x27DA58",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA60",
+     "file": "0x27DA60",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA68",
+     "file": "0x27DA68",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA70",
+     "file": "0x27DA70",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA78",
+     "file": "0x27DA78",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA80",
+     "file": "0x27DA80",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA90",
+     "file": "0x27DA90",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA98",
+     "file": "0x27DA98",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DAA0",
+     "file": "0x27DAA0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DAA8",
+     "file": "0x27DAA8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F8",
+     "file": "0x27D9F8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D9F0",
+     "file": "0x27D9F0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA18",
+     "file": "0x27DA18",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA90",
+     "file": "0x27DA90",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA68",
+     "file": "0x27DA68",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827DA28",
+     "file": "0x27DA28",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D420",
+     "file": "0x27D420",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0827D428",
+     "file": "0x27D428",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AC040",
+     "file": "0x7AC040",
+     "len": 230,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AC128",
+     "file": "0x7AC128",
+     "len": 25,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AC144",
+     "file": "0x7AC144",
+     "len": 5472,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085072C8",
+     "file": "0x5072C8",
+     "len": 220,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08507128",
+     "file": "0x507128",
+     "len": 236,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113DF0",
+     "file": "0x113DF0",
+     "len": 74,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801997C",
+     "file": "0x1997C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113E3C",
+     "file": "0x113E3C",
+     "len": 10,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801BEB8",
+     "file": "0x1BEB8",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801BEE2",
+     "file": "0x1BEE2",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113E48",
+     "file": "0x113E48",
+     "len": 80,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AD6A4",
+     "file": "0x7AD6A4",
+     "len": 32,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113E98",
+     "file": "0x113E98",
+     "len": 98,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113EFC",
+     "file": "0x113EFC",
+     "len": 32,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08021834",
+     "file": "0x21834",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F1C",
+     "file": "0x113F1C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08021BE2",
+     "file": "0x21BE2",
+     "len": 26,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08021C0E",
+     "file": "0x21C0E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F2C",
+     "file": "0x113F2C",
+     "len": 40,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0806BABA",
+     "file": "0x6BABA",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F54",
+     "file": "0x113F54",
+     "len": 62,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08019580",
+     "file": "0x19580",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113F94",
+     "file": "0x113F94",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0802DE82",
+     "file": "0x2DE82",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FA4",
+     "file": "0x113FA4",
+     "len": 18,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0802DF4C",
+     "file": "0x2DF4C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FB8",
+     "file": "0x113FB8",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FC8",
+     "file": "0x113FC8",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801C57C",
+     "file": "0x1C57C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08113FE0",
+     "file": "0x113FE0",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0801955A",
+     "file": "0x1955A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08114028",
+     "file": "0x114028",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x080197F0",
+     "file": "0x197F0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08114050",
+     "file": "0x114050",
+     "len": 50,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08043BEC",
+     "file": "0x43BEC",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08114084",
+     "file": "0x114084",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08032304",
+     "file": "0x32304",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x087AD6C4",
+     "file": "0x7AD6C4",
+     "len": 184,
+     "region": "data"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x080F502A",
+     "file": "0xF502A",
+     "len": 34,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x085072B8",
+     "file": "0x5072B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x08507430",
+     "file": "0x507430",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "playAsShanoa",
+     "gba": "0x0850744C",
+     "file": "0x50744C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x087AD77C",
+     "file": "0x7AD77C",
+     "len": 12,
+     "region": "data"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x08033DB8",
+     "file": "0x33DB8",
+     "len": 18,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x08033DD0",
+     "file": "0x33DD0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "setStartingStat",
+     "gba": "0x087AD77C",
+     "file": "0x7AD77C",
+     "len": 12,
+     "region": "data"
+    },
+    {
+     "feature": "noSaveRequirementSuspend",
+     "gba": "0x0804BD90",
+     "file": "0x4BD90",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x087AD788",
+     "file": "0x7AD788",
+     "len": 440,
+     "region": "data"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x085078C0",
+     "file": "0x5078C0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x081140A0",
+     "file": "0x1140A0",
+     "len": 102,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x080494EC",
+     "file": "0x494EC",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08114108",
+     "file": "0x114108",
+     "len": 164,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08000256",
+     "file": "0x256",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x081141AC",
+     "file": "0x1141AC",
+     "len": 96,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0805D01C",
+     "file": "0x5D01C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0811420C",
+     "file": "0x11420C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08049A88",
+     "file": "0x49A88",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0811421C",
+     "file": "0x11421C",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0811422C",
+     "file": "0x11422C",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0804773E",
+     "file": "0x4773E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0811425C",
+     "file": "0x11425C",
+     "len": 46,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08048F6E",
+     "file": "0x48F6E",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x08048F86",
+     "file": "0x48F86",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x0811428C",
+     "file": "0x11428C",
+     "len": 86,
+     "region": "code"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x080008E0",
+     "file": "0x8E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "gba": "0x081142E4",
+     "file": "0x1142E4",
+     "len": 44,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x080443B8",
+     "file": "0x443B8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08114310",
+     "file": "0x114310",
+     "len": 22,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x0804446C",
+     "file": "0x4446C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08114326",
+     "file": "0x114326",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x087AD940",
+     "file": "0x7AD940",
+     "len": 6,
+     "region": "data"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08114316",
+     "file": "0x114316",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "gba": "0x08114334",
+     "file": "0x114334",
+     "len": 50,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD948",
+     "file": "0x7AD948",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD948",
+     "file": "0x7AD948",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD94B",
+     "file": "0x7AD94B",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD949",
+     "file": "0x7AD949",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD94E",
+     "file": "0x7AD94E",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD94A",
+     "file": "0x7AD94A",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x087AD951",
+     "file": "0x7AD951",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08114368",
+     "file": "0x114368",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x080104E0",
+     "file": "0x104E0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x0811439C",
+     "file": "0x11439C",
+     "len": 42,
+     "region": "code"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x08049004",
+     "file": "0x49004",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "soulBans",
+     "gba": "0x081143C8",
+     "file": "0x1143C8",
+     "len": 140,
+     "region": "code"
+    },
+    {
+     "feature": "disableEquipping",
+     "gba": "0x0804B020",
+     "file": "0x4B020",
+     "len": 8,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08114454",
+     "file": "0x114454",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x080D7078",
+     "file": "0xD7078",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08114478",
+     "file": "0x114478",
+     "len": 14,
+     "region": "code"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x0806E256",
+     "file": "0x6E256",
+     "len": 10,
+     "region": "fixed"
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "gba": "0x08114488",
+     "file": "0x114488",
+     "len": 34,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x081144AC",
+     "file": "0x1144AC",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0805498C",
+     "file": "0x5498C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x081144DC",
+     "file": "0x1144DC",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08114504",
+     "file": "0x114504",
+     "len": 12,
+     "region": "code"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x0800021C",
+     "file": "0x21C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "gba": "0x08114510",
+     "file": "0x114510",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x0804432A",
+     "file": "0x4432A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "gba": "0x0811454C",
+     "file": "0x11454C",
+     "len": 68,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x080F8EFE",
+     "file": "0xF8EFE",
+     "len": 13,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD954",
+     "file": "0x7AD954",
+     "len": 16,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08041348",
+     "file": "0x41348",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08114590",
+     "file": "0x114590",
+     "len": 60,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183EE",
+     "file": "0x1183EE",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081183D8",
+     "file": "0x1183D8",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD964",
+     "file": "0x7AD964",
+     "len": 39,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD964",
+     "file": "0x7AD964",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD98B",
+     "file": "0x7AD98B",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD965",
+     "file": "0x7AD965",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD98E",
+     "file": "0x7AD98E",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD966",
+     "file": "0x7AD966",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD991",
+     "file": "0x7AD991",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD967",
+     "file": "0x7AD967",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD996",
+     "file": "0x7AD996",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD968",
+     "file": "0x7AD968",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD999",
+     "file": "0x7AD999",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD969",
+     "file": "0x7AD969",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD99E",
+     "file": "0x7AD99E",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD96A",
+     "file": "0x7AD96A",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9A3",
+     "file": "0x7AD9A3",
+     "len": 5,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD96B",
+     "file": "0x7AD96B",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9A8",
+     "file": "0x7AD9A8",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD96C",
+     "file": "0x7AD96C",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9AB",
+     "file": "0x7AD9AB",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD96D",
+     "file": "0x7AD96D",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9AE",
+     "file": "0x7AD9AE",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD970",
+     "file": "0x7AD970",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9B1",
+     "file": "0x7AD9B1",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD97C",
+     "file": "0x7AD97C",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9B4",
+     "file": "0x7AD9B4",
+     "len": 3,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD97D",
+     "file": "0x7AD97D",
+     "len": 1,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08010C96",
+     "file": "0x10C96",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081145CC",
+     "file": "0x1145CC",
+     "len": 64,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x081145FE",
+     "file": "0x1145FE",
+     "len": 4,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x0811460C",
+     "file": "0x11460C",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x087AD9B8",
+     "file": "0x7AD9B8",
+     "len": 51,
+     "region": "data"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08008540",
+     "file": "0x8540",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "ingameTracker",
+     "gba": "0x08114640",
+     "file": "0x114640",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x080F2C9A",
+     "file": "0xF2C9A",
+     "len": 12,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x080F3F02",
+     "file": "0xF3F02",
+     "len": 45,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x081C6A44",
+     "file": "0x1C6A44",
+     "len": 64,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x081C6C44",
+     "file": "0x1C6C44",
+     "len": 64,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x08114688",
+     "file": "0x114688",
+     "len": 48,
+     "region": "code"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x0804B48C",
+     "file": "0x4B48C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "gba": "0x081146B8",
+     "file": "0x1146B8",
+     "len": 38,
+     "region": "code"
+    },
+    {
+     "feature": "completeBestiary",
+     "gba": "0x0804D41C",
+     "file": "0x4D41C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "completeBestiary",
+     "gba": "0x0804D754",
+     "file": "0x4D754",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F30E",
+     "file": "0xF30E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x081146E0",
+     "file": "0x1146E0",
+     "len": 46,
+     "region": "code"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E1",
+     "file": "0x5211E1",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x085211E2",
+     "file": "0x5211E2",
+     "len": 6,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x0800F3B2",
+     "file": "0xF3B2",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "gba": "0x08114710",
+     "file": "0x114710",
+     "len": 62,
+     "region": "code"
+    },
+    {
+     "feature": "disableMinaHeal",
+     "gba": "0x0800852E",
+     "file": "0x852E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableMinaHeal",
+     "gba": "0x08114750",
+     "file": "0x114750",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x0806615C",
+     "file": "0x6615C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "oneMinaHeal",
+     "gba": "0x08114764",
+     "file": "0x114764",
+     "len": 36,
+     "region": "code"
+    },
+    {
+     "feature": "disableHammerShop",
+     "gba": "0x08008532",
+     "file": "0x8532",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "disableHammerShop",
+     "gba": "0x08114788",
+     "file": "0x114788",
+     "len": 20,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08051286",
+     "file": "0x51286",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x080668F4",
+     "file": "0x668F4",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806690A",
+     "file": "0x6690A",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0806715C",
+     "file": "0x6715C",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067218",
+     "file": "0x67218",
+     "len": 1,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067506",
+     "file": "0x67506",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x0811479C",
+     "file": "0x11479C",
+     "len": 28,
+     "region": "code"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x08067586",
+     "file": "0x67586",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "gba": "0x081147B8",
+     "file": "0x1147B8",
+     "len": 24,
+     "region": "code"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x0805490E",
+     "file": "0x5490E",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x0805491A",
+     "file": "0x5491A",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x081147D0",
+     "file": "0x1147D0",
+     "len": 8,
+     "region": "code"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08054932",
+     "file": "0x54932",
+     "len": 2,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08054928",
+     "file": "0x54928",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x081147D8",
+     "file": "0x1147D8",
+     "len": 16,
+     "region": "code"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x08054988",
+     "file": "0x54988",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "pressDownToSave",
+     "gba": "0x081147E8",
+     "file": "0x1147E8",
+     "len": 18,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x081147FC",
+     "file": "0x1147FC",
+     "len": 70,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114844",
+     "file": "0x114844",
+     "len": 26,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x080108BE",
+     "file": "0x108BE",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114860",
+     "file": "0x114860",
+     "len": 108,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x0800EC34",
+     "file": "0xEC34",
+     "len": 14,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x081148CC",
+     "file": "0x1148CC",
+     "len": 34,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x080685D0",
+     "file": "0x685D0",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x081148F0",
+     "file": "0x1148F0",
+     "len": 84,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08007642",
+     "file": "0x7642",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114944",
+     "file": "0x114944",
+     "len": 44,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x0804B842",
+     "file": "0x4B842",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114970",
+     "file": "0x114970",
+     "len": 52,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08044532",
+     "file": "0x44532",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x081149A4",
+     "file": "0x1149A4",
+     "len": 118,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114A1C",
+     "file": "0x114A1C",
+     "len": 96,
+     "region": "code"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x0804B29E",
+     "file": "0x4B29E",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "softcoreMode",
+     "gba": "0x08114A7C",
+     "file": "0x114A7C",
+     "len": 54,
+     "region": "code"
+    },
+    {
+     "feature": "harmonyOfDissonanceQuicksave",
+     "gba": "0x0804BE6C",
+     "file": "0x4BE6C",
+     "len": 4,
+     "region": "fixed"
+    },
+    {
+     "feature": "harmonyOfDissonanceQuicksave",
+     "gba": "0x08114AB4",
+     "file": "0x114AB4",
+     "len": 106,
+     "region": "code"
+    }
+   ],
+   "allocations": [
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AC040",
+     "end": "0x87AC126",
+     "len": 230
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AC128",
+     "end": "0x87AC141",
+     "len": 25
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AC144",
+     "end": "0x87AD6A4",
+     "len": 5472
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113DF0",
+     "end": "0x8113E14",
+     "len": 36
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E14",
+     "end": "0x8113E3A",
+     "len": 38
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E3C",
+     "end": "0x8113E46",
+     "len": 10
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E48",
+     "end": "0x8113E64",
+     "len": 28
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E64",
+     "end": "0x8113E74",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E74",
+     "end": "0x8113E98",
+     "len": 36
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AD6A4",
+     "end": "0x87AD6C4",
+     "len": 32
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113E98",
+     "end": "0x8113EDC",
+     "len": 68
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113EDC",
+     "end": "0x8113EEC",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113EEC",
+     "end": "0x8113EFA",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113EFC",
+     "end": "0x8113F1C",
+     "len": 32
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F1C",
+     "end": "0x8113F2A",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F2C",
+     "end": "0x8113F34",
+     "len": 8
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F34",
+     "end": "0x8113F44",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F44",
+     "end": "0x8113F54",
+     "len": 16
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F54",
+     "end": "0x8113F74",
+     "len": 32
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F74",
+     "end": "0x8113F92",
+     "len": 30
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113F94",
+     "end": "0x8113FA2",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FA4",
+     "end": "0x8113FB6",
+     "len": 18
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FB8",
+     "end": "0x8113FC6",
+     "len": 14
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FC8",
+     "end": "0x8113FDE",
+     "len": 22
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8113FE0",
+     "end": "0x8114026",
+     "len": 70
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8114028",
+     "end": "0x811404E",
+     "len": 38
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8114050",
+     "end": "0x8114082",
+     "len": 50
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "code",
+     "start": "0x8114084",
+     "end": "0x81140A0",
+     "len": 28
+    },
+    {
+     "feature": "playAsShanoa",
+     "region": "data",
+     "start": "0x87AD6C4",
+     "end": "0x87AD77C",
+     "len": 184
+    },
+    {
+     "feature": "setStartingStat",
+     "region": "data",
+     "start": "0x87AD77C",
+     "end": "0x87AD788",
+     "len": 12
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "data",
+     "start": "0x87AD788",
+     "end": "0x87AD908",
+     "len": 384
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "data",
+     "start": "0x87AD908",
+     "end": "0x87AD940",
+     "len": 56
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81140A0",
+     "end": "0x81140B4",
+     "len": 20
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81140B4",
+     "end": "0x8114106",
+     "len": 82
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8114108",
+     "end": "0x8114158",
+     "len": 80
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8114158",
+     "end": "0x81141AC",
+     "len": 84
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81141AC",
+     "end": "0x81141C8",
+     "len": 28
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81141C8",
+     "end": "0x81141DC",
+     "len": 20
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81141DC",
+     "end": "0x811420C",
+     "len": 48
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x811420C",
+     "end": "0x811421A",
+     "len": 14
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x811421C",
+     "end": "0x811422A",
+     "len": 14
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x811422C",
+     "end": "0x811425C",
+     "len": 48
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x811425C",
+     "end": "0x8114274",
+     "len": 24
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x8114274",
+     "end": "0x811428A",
+     "len": 22
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x811428C",
+     "end": "0x81142C0",
+     "len": 52
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81142C0",
+     "end": "0x81142E2",
+     "len": 34
+    },
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "region": "code",
+     "start": "0x81142E4",
+     "end": "0x8114310",
+     "len": 44
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8114310",
+     "end": "0x8114334",
+     "len": 36
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "data",
+     "start": "0x87AD940",
+     "end": "0x87AD946",
+     "len": 6
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "region": "code",
+     "start": "0x8114334",
+     "end": "0x8114366",
+     "len": 50
+    },
+    {
+     "feature": "soulBans",
+     "region": "data",
+     "start": "0x87AD948",
+     "end": "0x87AD954",
+     "len": 12
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x8114368",
+     "end": "0x811439C",
+     "len": 52
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x811439C",
+     "end": "0x81143C6",
+     "len": 42
+    },
+    {
+     "feature": "soulBans",
+     "region": "code",
+     "start": "0x81143C8",
+     "end": "0x8114454",
+     "len": 140
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8114454",
+     "end": "0x8114478",
+     "len": 36
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8114478",
+     "end": "0x8114486",
+     "len": 14
+    },
+    {
+     "feature": "resetEquipmentOnBossKill",
+     "region": "code",
+     "start": "0x8114488",
+     "end": "0x81144AA",
+     "len": 34
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x81144AC",
+     "end": "0x81144DC",
+     "len": 48
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x81144DC",
+     "end": "0x8114502",
+     "len": 38
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8114504",
+     "end": "0x8114510",
+     "len": 12
+    },
+    {
+     "feature": "saveHealOncePerArea",
+     "region": "code",
+     "start": "0x8114510",
+     "end": "0x811454C",
+     "len": 60
+    },
+    {
+     "feature": "autoConsumeDuplicatePickups",
+     "region": "code",
+     "start": "0x811454C",
+     "end": "0x8114590",
+     "len": 68
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AD954",
+     "end": "0x87AD964",
+     "len": 16
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8114590",
+     "end": "0x81145CC",
+     "len": 60
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AD964",
+     "end": "0x87AD9B7",
+     "len": 83
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x81145CC",
+     "end": "0x811460C",
+     "len": 64
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x811460C",
+     "end": "0x8114640",
+     "len": 52
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "data",
+     "start": "0x87AD9B8",
+     "end": "0x87AD9EB",
+     "len": 51
+    },
+    {
+     "feature": "ingameTracker",
+     "region": "code",
+     "start": "0x8114640",
+     "end": "0x8114686",
+     "len": 70
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "region": "code",
+     "start": "0x8114688",
+     "end": "0x81146B8",
+     "len": 48
+    },
+    {
+     "feature": "skullKeyToRandomWeapon",
+     "region": "code",
+     "start": "0x81146B8",
+     "end": "0x81146DE",
+     "len": 38
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x81146E0",
+     "end": "0x811470E",
+     "len": 46
+    },
+    {
+     "feature": "requireKillingAllPreGrahamBosses",
+     "region": "code",
+     "start": "0x8114710",
+     "end": "0x811474E",
+     "len": 62
+    },
+    {
+     "feature": "disableMinaHeal",
+     "region": "code",
+     "start": "0x8114750",
+     "end": "0x8114764",
+     "len": 20
+    },
+    {
+     "feature": "oneMinaHeal",
+     "region": "code",
+     "start": "0x8114764",
+     "end": "0x8114788",
+     "len": 36
+    },
+    {
+     "feature": "disableHammerShop",
+     "region": "code",
+     "start": "0x8114788",
+     "end": "0x811479C",
+     "len": 20
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x811479C",
+     "end": "0x81147B8",
+     "len": 28
+    },
+    {
+     "feature": "hammerShopMax1Item",
+     "region": "code",
+     "start": "0x81147B8",
+     "end": "0x81147D0",
+     "len": 24
+    },
+    {
+     "feature": "pressDownToSave",
+     "region": "code",
+     "start": "0x81147D0",
+     "end": "0x81147D8",
+     "len": 8
+    },
+    {
+     "feature": "pressDownToSave",
+     "region": "code",
+     "start": "0x81147D8",
+     "end": "0x81147E8",
+     "len": 16
+    },
+    {
+     "feature": "pressDownToSave",
+     "region": "code",
+     "start": "0x81147E8",
+     "end": "0x81147FA",
+     "len": 18
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x81147FC",
+     "end": "0x8114814",
+     "len": 24
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114814",
+     "end": "0x8114828",
+     "len": 20
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114828",
+     "end": "0x8114842",
+     "len": 26
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114844",
+     "end": "0x811485E",
+     "len": 26
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114860",
+     "end": "0x81148CC",
+     "len": 108
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x81148CC",
+     "end": "0x81148EE",
+     "len": 34
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x81148F0",
+     "end": "0x8114944",
+     "len": 84
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114944",
+     "end": "0x8114970",
+     "len": 44
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114970",
+     "end": "0x81149A4",
+     "len": 52
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x81149A4",
+     "end": "0x81149F0",
+     "len": 76
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x81149F0",
+     "end": "0x8114A1A",
+     "len": 42
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114A1C",
+     "end": "0x8114A3C",
+     "len": 32
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114A3C",
+     "end": "0x8114A7C",
+     "len": 64
+    },
+    {
+     "feature": "softcoreMode",
+     "region": "code",
+     "start": "0x8114A7C",
+     "end": "0x8114AB2",
+     "len": 54
+    },
+    {
+     "feature": "harmonyOfDissonanceQuicksave",
+     "region": "code",
+     "start": "0x8114AB4",
+     "end": "0x8114B1E",
+     "len": 106
+    }
+   ],
+   "directStores": [
+    {
+     "feature": "dawnOfSorrowDoppelganger",
+     "ranges": [
+      {
+       "gba": "0x080E5D6C",
+       "len": 2
+      },
+      {
+       "gba": "0x08266798",
+       "len": 2
+      }
+     ]
+    },
+    {
+     "feature": "equipItemsOnPickup",
+     "ranges": [
+      {
+       "gba": "0x080F2E70",
+       "len": 16
+      },
+      {
+       "gba": "0x080F2E82",
+       "len": 14
+      },
+      {
+       "gba": "0x080F302A",
+       "len": 4
+      },
+      {
+       "gba": "0x080F302F",
+       "len": 7
+      },
+      {
+       "gba": "0x080F33A2",
+       "len": 8
+      }
+     ]
+    },
+    {
+     "feature": "soulBans",
+     "ranges": [
+      {
+       "gba": "0x080F35D8",
+       "len": 8
+      },
+      {
+       "gba": "0x080F3704",
+       "len": 14
+      },
+      {
+       "gba": "0x080F38A8",
+       "len": 8
+      },
+      {
+       "gba": "0x080F38B6",
+       "len": 12
+      },
+      {
+       "gba": "0x080F39AA",
+       "len": 7
+      },
+      {
+       "gba": "0x080F39D4",
+       "len": 8
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

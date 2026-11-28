@@ -1,0 +1,6 @@
+{
+  "module": "chaosDesperation",
+  "main": "desperation.asm",
+  "hook": "desp_frame",
+  "description": "Desperation snake: once the Chaos core is below the threshold, the game's own BoneDragonCreate adds bone snakes (all-or-nothing resource check); v2 test option: a static heap block for Double Chaos through the 0x080A57F4 heap call"
+}

@@ -1,0 +1,14 @@
+{
+ "stub": true,
+ "note": "Public-build placeholder: the roomEffects templates are derived from third-party work (xanthus) and are not included until permission is recorded in vendor/PERMISSIONS.json (docs/DIAMONDSOUL.md).",
+ "format": "diamond-templates/1",
+ "module": "roomEffects",
+ "layoutVersion": 1,
+ "sourceSha256": "28621ae9c863cb2b680768df2442abed613225cc7ac83ffdd9687039a17d55b1",
+ "contentSha256": "2cb2412c6cf7744213d0dd948bada7ba937ddce4f95b9d022d4bee248abe016d",
+ "assembler": "armips v0.11.0",
+ "frameHook": null,
+ "symbols": {},
+ "templates": {},
+ "expect": {}
+}

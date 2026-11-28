@@ -1,0 +1,20 @@
+node_modules/
+tools/node_modules/
+.tools/
+dist/
+dist-public/
+*.gba
+*.sav
+*.ss[0-9]
+tools/re/out-*/
+.dev-rom-path
+# Every path with third-party or ROM-derived material is listed in vendor/PERMISSIONS.json "privatePaths".
+# tools/re/qol-blobs.js writes the raw dumps of the QoL bundle's data into tools/re/out-qol-blobs/ (ignored above);
+# older versions wrote them next to docs/re/qol-blobs/manifest.json, so keep those ignored too.
+docs/re/qol-blobs/**/*.bin
+# Never uploaded, not even to the private repository (vendor/PERMISSIONS.json "neverPublish"): the downloaded
+# originals in research/ and the Shanoa blobs as extracted (mostly the game ROM's own bytes).
+research/
+vendor/qol/shanoa-s2.json
+# Local tool settings (they hold this machine's paths).
+.claude/

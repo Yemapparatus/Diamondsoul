@@ -1,0 +1,263 @@
+{
+  "note": "DiamondSoul fixed allocation map (docs/DIAMONDSOUL-DESIGN.md section 5, docs/DIAMONDSOUL.md 'Allocation map'). Single source for tools/build-diamond.mjs (assembler slots, generated ds_layout.inc) and src/engines/diamond (writer limits, pre-checks). Every address is a GBA bus address; sizes are bytes. Changing a code slot changes code addresses: bump layoutVersion and rebuild the templates (node tools/build-diamond.mjs). The header and credit slots hold no code (the header carries the credit pointer). Trampolines: vanillaCrc32 = CRC32 of the 8 clean-ROM bytes the trampoline replaces (a checksum, not ROM bytes), checked before a trampoline is written when the input is not the clean USA ROM.",
+  "layoutVersion": 1,
+  "rom": { "start": "0x087B0000", "endExclusive": "0x087D0000" },
+  "ram": { "start": "0x0203F000", "endExclusive": "0x0203F800" },
+  "hookCount": 16,
+  "modules": {
+    "header": {
+      "owner": "engine",
+      "description": "header: signature DSOUL, layout version, enabled-mod bits, settings hash, flags, credit pointer",
+      "rom": [["0x087B0000", "0x100"]]
+    },
+    "credits": {
+      "owner": "engine",
+      "description": "in-ROM credit text of the enabled mods (pointed to from the header; licence-relevant credits first, never cut: the engine refuses a text that does not fit). Moved from 0x087B9000 (0x100 bytes, too small) into the reserve; 0x087B9000-0x087B90FF stays unused",
+      "rom": [["0x087BC000", "0x400"]]
+    },
+    "core": {
+      "owner": "framework",
+      "description": "runtime core: frame dispatcher, 16-entry hook table, housekeeping, boss context, input-lock stamp target, call veneers, ds_spawn",
+      "rom": [["0x087B0100", "0xF00"]],
+      "ram": [["0x0203F000", "0x40", "core state"], ["0x0203F040", "0x40", "boss context"], ["0x0203F2A0", "0x30", "spawn records (uids 0x3C-0x3F)"], ["0x0203F7F0", "0x10", "canary"]],
+      "sites": ["frameHook", "inputStamp"]
+    },
+    "gym": {
+      "owner": "mod",
+      "testOnly": true,
+      "description": "DEBUG boss gym: chord, teleport, loadouts, mailbox (test builds only)",
+      "rom": [["0x087B8000", "0x1000"]],
+      "ram": [["0x0203F080", "0x80", "debug state; mailbox at +0x70"]],
+      "hook": 0
+    },
+    "roomEffects": {
+      "owner": "mod",
+      "vendor": "xanthus",
+      "description": "windy / bouncy boss arenas (port of Xanthus's AoS Reprise room modifiers)",
+      "rom": [["0x087B1000", "0x1000"]],
+      "ram": [["0x0203F100", "0x40", "room effects"], ["0x0203F140", "0xC0", "reserve (low gravity, later)"]],
+      "hook": 1
+    },
+    "roomEffectsLabel": {
+      "owner": "mod",
+      "description": "the arena effects' text label (our own code, not Xanthus-derived; it only reads the roomEffects RAM): \"Windy\" / \"Bouncy\" in the game's item-name box when the room effect starts in a boss fight, once per entry into the boss room. Written with the roomEffects module while its shared setting 'label' is on (registry companionModules). Its three strings are reached through the French string-table entries 0x785-0x787 (site rmLabelStrs), which the USA build never selects",
+      "rom": [["0x087CF000", "0x200"]],
+      "ram": [["0x0203F7E0", "0x10", "room-effect label"]],
+      "hook": 14,
+      "sites": ["rmLabelStrs"]
+    },
+    "swarms": {
+      "owner": "mod",
+      "description": "swarm director",
+      "rom": [["0x087B3000", "0x1000"]],
+      "ram": [["0x0203F240", "0x20", "swarm director"]],
+      "hook": 2,
+      "sites": ["zombieGroundSpawner", "zombieGroundChild"],
+      "trampolines": ["zombieGround"]
+    },
+    "doubleHeadhunter": {
+      "owner": "mod",
+      "description": "Double Headhunter: copy spawner + last-one-standing orb/soul gate",
+      "rom": [["0x087B6000", "0x800"]],
+      "ram": [["0x0203F260", "0x10", "double Headhunter"]],
+      "hook": 3,
+      "sites": ["createBossOrb", "spawnSoulForBoss"],
+      "trampolines": ["orb", "soul"]
+    },
+    "doubleBalore": {
+      "owner": "mod",
+      "description": "RETIRED 2026-10-20 (never on; its template stays for old links): Double Balore (second round, experimental): when the first Balore has faded out in his death, a second one (uid 0x3C, var A 0) takes his place; the first is deleted at his reward point, so only the second rewards. No vanilla site and no orb/soul gate (docs/re/diamond/double-balore.md 6)",
+      "rom": [["0x087B6800", "0x800"]],
+      "ram": [["0x0203F270", "0x10", "double Balore (second round)"]],
+      "hook": 9
+    },
+    "doubleBaloreTogether": {
+      "owner": "mod",
+      "description": "Double Balore (stacked, experimental; registry title since 2026-10-20): a second Balore (uid 0x3C, var A 0; the spawn record of the retired doubleBalore) lies exactly on top of the first from his entry on, the bodies in step (caught up at the spawn, the same bob: one face, one shared eye hurtbox); his fists choose their strikes from his own per-seed stream (the fist's RNG call goes through the ember trampoline too), so the two pairs punch on their own timing; his slams make no dust; both turn to phase 2 together, each only once both pairs of fists are home. Palette guards at Balore's five LoadPalette calls (shared entries per role, never -1) and four palette fades (an entry another Balore shows steadily keeps its colours); phase 2 of both at the game's rate: his four phase-2 GetRoomEntitySlot calls take particle slots when the room runs short, the flame's two Particle_Create calls thin the purely visual embers (the same trampoline also takes the fist slam's dust call and the fist's wind-up choice), the eye beam's hum stop waits for the last beam; the game loop's Sprite_Update call fits the shadow OAM to the per-scanline sprite budget while both are up (exact duplicates drawn once; a fist or arm only while both fists and arms of that side are the same entities, hitboxes included); six trampolines; the first one to die is deleted at his reward point; hidden fists retired (docs/re/diamond/double-balore.md 11-16)",
+      "rom": [["0x087BD000", "0x2000"]],
+      "ram": [["0x0203F380", "0x40", "double Balore (both at once)"], ["0x0203F3C0", "0x20", "double Balore (both at once): OBJ line budget"], ["0x0203F3E0", "0x20", "double Balore (stacked): the copy's fist stream, the joint turn, fist merges"]],
+      "hook": 10,
+      "sites": ["dbtPalBody", "dbtPalHand", "dbtPalBeam", "dbtPalFlame", "dbtPalSweep", "dbtFadeHandIn", "dbtFadeHandOut", "dbtFadeEntry", "dbtFadeDeath", "dbtSlotFlareA", "dbtSlotFlareB", "dbtSlotBeam", "dbtSlotFlame", "dbtEmberBurn", "dbtEmberDie", "dbtHumStop", "dbtObj", "dbtDust", "dbtHandRand"],
+      "trampolines": ["balorePal", "baloreFade", "baloreSlot", "baloreEmber", "baloreHum", "baloreObj"]
+    },
+    "juliusTwin": {
+      "owner": "mod",
+      "description": "Second Julius at 500 HP",
+      "rom": [["0x087B7000", "0x1000"]],
+      "ram": [["0x0203F280", "0x20", "Julius twin"], ["0x0203F2D0", "0x10", "Julius twin: page multiplexer"]],
+      "hook": 4
+    },
+    "chaosDvd": {
+      "owner": "mod",
+      "description": "Spiral DVD Chaos (core drifts and bounces)",
+      "rom": [["0x087B2000", "0x800"]],
+      "ram": [["0x0203F200", "0x20", "DVD state (2 cores)"]],
+      "hook": 5
+    },
+    "chaosDesperation": {
+      "owner": "mod",
+      "description": "desperation snake",
+      "rom": [["0x087B2800", "0x800"]],
+      "ram": [["0x0203F220", "0x20", "desperation state"], ["0x0203F400", "0x2D4", "v2 static heap block (Double Chaos only)"]],
+      "hook": 8,
+      "sites": ["snakeHeapCall"],
+      "trampolines": ["snakeHeap"]
+    },
+    "weaponPerKill": {
+      "owner": "mod",
+      "description": "weapon at every boss kill, and (since 2026-10-24) body armor at every boss kill (mod armorPerKill): one frame hook, two consumers with their own option blocks (wk_opts, ak_opts) sharing the kill detection; the QoL gear-reset literal has one owner, the copy fills +0 (weapon) and +8 (armor)",
+      "rom": [["0x087B5000", "0x1000"]],
+      "ram": [["0x0203F340", "0x28", "weapon per kill (and the state both consumers share)"], ["0x0203F740", "0x28", "armor per kill (the second consumer's fields)"]],
+      "hook": 6,
+      "owned": ["qolCodePool", "weaponTable", "weaponNames", "weaponIcons"]
+    },
+    "enemySpeed": {
+      "owner": "mod",
+      "description": "per-enemy-type speed roll (regular enemies only since 2026-10-20; Creaking Skull, Manticore, Great Armor and Big Golem, which are regular enemies and bosses at once, with one roll per type for their common enemies and their boss fight since the fourth change of 2026-10-20; every other boss never) + Graham +Speed + Kaizo Graham's final-form speed (UpdateEntities call wrapper); the per-copy name call of the third play test (0x0806BAA6, trampoline 0x08107558, French string entries 0x781-0x784) is retired and freed; the two glyph sites are retired (the arrow-glyph tag; no build writes them since 2026-10-20) and stay reserved",
+      "rom": [["0x087B4000", "0x1000"], ["0x087B9100", "0x2F00"]],
+      "ram": [["0x0203F300", "0x3C", "enemy speed"]],
+      "hook": 7,
+      "sites": ["speedCall", "speedGlyphs", "speedGlyphWidths"],
+      "trampolines": ["speed"],
+      "owned": ["enNamePtrs"]
+    },
+    "deathSickles": {
+      "owner": "mod",
+      "description": "hard-mode Death: two immediates in Death's first form",
+      "sites": ["deathMaskNormal", "deathMaskHard"]
+    },
+    "legionCorpses": {
+      "owner": "mod",
+      "description": "Legion: tough corpses and early lasers: the corpse's spawn HP (16 bytes of its create function) and the two gates of Legion's second and third laser arms (4 bytes each)",
+      "sites": ["legionCorpseHp", "legionArm2Gate", "legionArm3Gate"]
+    },
+    "curseDamage": {
+      "owner": "mod",
+      "description": "Curse damage: the share of a Curse-weak enemy's current HP that one of Soma's Curse hits adds (vanilla 25 %): a BL at the bonus in CalcDamageToEnemy to a trampoline, HP * percent / 100 in the slot, the percentage in its option block. No RAM, no frame hook",
+      "rom": [["0x087BC400", "0x100"]],
+      "sites": ["curseBonus"],
+      "trampolines": ["curse"]
+    },
+    "scimitarCurse": {
+      "owner": "mod",
+      "description": "Curse of Scimitar: frame hook 11 keeps Soma cursed (the game's curse status, as an Ectoplasm hit gives it) while he holds the Scimitar and ends the curse when he no longer does. No vanilla site, no trampoline",
+      "rom": [["0x087BC500", "0x100"]],
+      "ram": [["0x0203F2E0", "0x10", "Curse of Scimitar"]],
+      "hook": 11
+    },
+    "jbx": {
+      "owner": "mod",
+      "description": "JB-X (after fusecv's JB-X patch for Fuse; our own code): an 8-byte stub at the end of LoadRoomEntities (site jbxRoomLoad, no trampoline) puts a spawner into every allowed room on each room load; its 30th update notes Soma's position, its 150th makes Julius there (no intro; only while no event runs and a room palette slot is his or free), the create's fight bit, current boss and 0x0200A074 bit 1 undone; his own on-damaged callback (DamageEnemy's steps without its HP <= 0 end: no QoL gear reset, no defeat scene), the common enemy death effect at a lethal hit. A kill is kept in vanilla saved RAM (savedRam.jbxKills, the one exception to 'DiamondSoul RAM is never saved'). His own stats (only when Fuse rolled the enemy stats; three more sites, written only then): a private enemy record in the option block instead of enemy record 0x6E for his HP, attack and defence (after his create), his weaknesses and resistances (jbxCalcRecord), his Grand Cross line (jbxGrandCross) and his own name popup (jbxNameStr), and no bestiary bit from a JB-X kill, so the Garden Julius's roll stays unseen. No frame hook: hook index 12 is the module's bit of the core's hook-off mask (the gym's B), like enemySpeed's 7; the core's global kill switch also stops it",
+      "rom": [["0x087BC600", "0x800"]],
+      "ram": [["0x0203F770", "0x20", "JB-X"]],
+      "hook": 12,
+      "sites": ["jbxRoomLoad", "jbxCalcRecord", "jbxGrandCross", "jbxNameStr"]
+    },
+    "headhunterForms": {
+      "owner": "mod",
+      "description": "Headhunter: all forms at once (experimental): no frame hook. A BL at the end of her intro (site hhfIntro) makes two copies (uids 0x3D and 0x3E, var A 1) that start the change into forms 2 and 3 at once; a BL in her damage handler (site hhfBar) ends every Headhunter's fight after one bar while the fight has a copy (EXP only for the last one up); Double Headhunter's gate sites on Create_BossOrb and SpawnSoulForBoss (the two mods are never on together) hold one orb and one soul back until the last death; her paged graphics: a unit multiplexer (each 2 KiB unit of the swap sub-slot holds the page its sprites need; two pages that want one unit take turns frame by frame; a sprite drawn from a unit that holds another page skips that frame) and a BL at FUN_0803EEFC's whole-page load (site hhfPage) that holds the game's own loads of her slot back while it runs",
+      "rom": [["0x087BF000", "0x1000"]],
+      "ram": [["0x0203F2F0", "0x10", "Headhunter: all forms at once"], ["0x0203F6E0", "0x20", "Headhunter: all forms at once: the unit multiplexer"]],
+      "sites": ["hhfIntro", "hhfBar", "hhfPage", "createBossOrb", "spawnSoulForBoss"],
+      "trampolines": ["hhfIntro", "hhfBar", "hhfPage", "orb", "soul"]
+    },
+    "deathPhase2": {
+      "owner": "mod",
+      "description": "Death's second form (test builds, experimental): mods deathPhase2Double (a second second-form Death, uid 0x3E, var A 0, spawned beside the first when he transforms; its first-form body deleted before it runs; one orb and one soul after both: the reward sphere of every Death but the last is retired before its reward point; both bodies and their afterimages draw through a page multiplexer, since they share his paged graphics) and deathPhase2Speed (an extra update of each second-form Death and its scythe and overlay on k of 8 frames, from the frame hook) and deathPhase2Sickles (his first form's homing sickles keep coming in his second form: the break bit of his +0x14 cleared there, the sickles drawn from a 2 KiB copy of their tiles in an OBJ slot of their own, the type-0 graphics entry at +0x1000 written by the engine from the ROM's page 1). No vanilla site",
+      "rom": [["0x087C6000", "0x2000"]],
+      "ram": [["0x0203F700", "0x40", "Death's second form (double, speed, sickles)"]],
+      "hook": 13
+    },
+    "kaizoGraham": {
+      "owner": "mod",
+      "description": "Kaizo Graham: fusecv's relink objects linked at fixed addresses by the relink adapter (src/engines/diamond/relinkAdapter: their code, long-call veneers, vanilla-entry thunks; about 0x440 bytes for graham_kaizo20250930.tar, the rest is room for other versions), plus a redirect stub at each of the five Graham functions it hooks or replaces. No RAM, no frame hook",
+      "rom": [["0x087C8000", "0x4000"]],
+      "sites": ["kaizoG1Fsm", "kaizoG2Wave", "kaizoG1Orb", "kaizoG2Spawn", "kaizoG2Orb"]
+    },
+    "markers": {
+      "owner": "framework",
+      "description": "naming-screen markers recomputed over the final ROM (Fuse ChecksumDisplay table)",
+      "owned": ["markers"]
+    }
+  },
+  "sites": {
+    "frameHook": { "start": "0x08043104", "len": 4, "vanilla": "word 0x0804306D (HPDisplayUpdate|1, literal of the HP-display entity)" },
+    "inputStamp": { "start": "0x080009A0", "len": 8, "vanilla": "push {r4,r5,lr}; movs r4,r0; movs r5,r1; ldr r0,[pc,#48]" },
+    "deathMaskNormal": { "start": "0x080BE92E", "len": 2, "vanilla": "movs r0,#0x7F" },
+    "deathMaskHard": { "start": "0x080BE93C", "len": 2, "vanilla": "movs r0,#0x3F" },
+    "legionCorpseHp": { "start": "0x0809F3BE", "len": 16, "vanilla": "movs r0,r5; adds r0,#0x3C; ldrb r1,[r0]; movs r0,r4; adds r0,#0x3C; strb r1,[r0]; movs r0,#200; strh r0,[r4,#0x34] (Legion's corpse create, 0x0809F304)" },
+    "legionArm2Gate": { "start": "0x0809CE0C", "len": 4, "vanilla": "cmp r0,#15; bne 0x0809CEAE (Legion's second laser arm: only when all four shell pieces are broken)" },
+    "legionArm3Gate": { "start": "0x0809CEC0", "len": 4, "vanilla": "cmp r0,#15; bne 0x0809CF62 (Legion's third laser arm: only when all four shell pieces are broken)" },
+    "zombieGroundSpawner": { "start": "0x0807AC20", "len": 4, "vanilla": "bl 0x0806AF98 (GroundEntity) in Zombie_Create 0x0807ABEC: the spawner (var B != 0) grounds itself; written only with a Zombie swarm (the bounded grounding sw_ground)", "trampoline": "zombieGround" },
+    "zombieGroundChild": { "start": "0x0807ACB2", "len": 4, "vanilla": "bl 0x0806AF98 (GroundEntity) in Zombie_Create 0x0807ABEC: a Zombie (a spawner's child too) grounds itself; written only with a Zombie swarm (the bounded grounding sw_ground)", "trampoline": "zombieGround" },
+    "curseBonus": { "start": "0x0806B93A", "len": 8, "vanilla": "ldrh r0,[r7,#0x34]; lsls r0,r0,#16; asrs r0,r0,#18; adds r4,r4,r0 (CalcDamageToEnemy 0x0806B7D8: a Curse hit on a Curse-weak enemy adds a quarter of its current HP)", "trampoline": "curse" },
+    "speedCall": { "start": "0x08000B96", "len": 4, "vanilla": "bl 0x080DA7A4 (CallFuncInR1)", "trampoline": "speed" },
+    "speedGlyphs": { "start": "0x08509CF4", "len": 20, "vanilla": "blank font glyphs 147-148 (retired 2026-10-20: the arrow-glyph speed tag; never written, kept reserved)" },
+    "speedGlyphWidths": { "start": "0x080E308D", "len": 5, "vanilla": "glyph widths 147-148 (retired 2026-10-20 with the glyphs; never written, kept reserved)" },
+    "createBossOrb": { "start": "0x080D6EFA", "len": 4, "vanilla": "mov r7,r10; mov r6,r9", "trampoline": "orb" },
+    "spawnSoulForBoss": { "start": "0x080D730A", "len": 4, "vanilla": "sub sp,#4; movs r7,r3", "trampoline": "soul" },
+    "snakeHeapCall": { "start": "0x080A57F4", "len": 4, "vanilla": "bl 0x0806C2CC", "trampoline": "snakeHeap" },
+    "kaizoG1Fsm": { "start": "0x080D42A8", "len": 8, "vanilla": "push {r4-r7,lr}; movs r4,r0; ldrb r0,[r4,#0xA]; cmp r0,#0xD0 (entry of Graham's first form update; Kaizo Graham hook stub, r3)" },
+    "kaizoG2Wave": { "start": "0x080D4860", "len": 8, "vanilla": "push {r4,r5,lr}; movs r4,r0; ldrb r5,[r4,#0xB]; cmp r5,#0 (entry of Graham's phase-2 fireball state; Kaizo Graham replacement stub, r3)" },
+    "kaizoG1Orb": { "start": "0x080D50E0", "len": 8, "vanilla": "push {r4-r7,lr}; sub sp,#8; movs r6,r0; ldrb r0,[r6,#0x14] (entry of Graham's first-form orb update; Kaizo Graham hook stub, r3)" },
+    "kaizoG2Spawn": { "start": "0x080D52A8", "len": 8, "vanilla": "push {r4-r7,lr}; mov r7,r10; mov r6,r9; mov r5,r8 (entry of Graham's phase-2 spread spawner; Kaizo Graham replacement stub, r3)" },
+    "kaizoG2Orb": { "start": "0x080D5454", "len": 8, "vanilla": "push {r4-r7,lr}; mov r7,r9; mov r6,r8; push {r6,r7} (entry of Graham's spinning fireball update; Kaizo Graham hook stub, r3)" },
+    "dbtPalBody": { "start": "0x080B4600", "len": 4, "vanilla": "bl 0x08068264 (LoadPalette of Balore's fight body, FUN_080B45C0)", "trampoline": "balorePal" },
+    "dbtPalHand": { "start": "0x080B4D22", "len": 4, "vanilla": "bl 0x08068264 (LoadPalette of Balore's hand, its state 0)", "trampoline": "balorePal" },
+    "dbtPalBeam": { "start": "0x080B511A", "len": 4, "vanilla": "bl 0x08068264 (LoadPalette of Balore's phase-2 flare, FUN_080B5094)", "trampoline": "balorePal" },
+    "dbtPalFlame": { "start": "0x080B524C", "len": 4, "vanilla": "bl 0x08068264 (LoadPalette of Balore's floor flame, FUN_080B5224)", "trampoline": "balorePal" },
+    "dbtPalSweep": { "start": "0x080B5482", "len": 4, "vanilla": "bl 0x08068264 (LoadPalette of Balore's eye beam, FUN_080B53F8)", "trampoline": "balorePal" },
+    "dbtFadeHandIn": { "start": "0x080B4764", "len": 4, "vanilla": "bl 0x0803C7B4 (Balore's hand fade-in, FUN_080B46FC)", "trampoline": "baloreFade" },
+    "dbtFadeHandOut": { "start": "0x080B4EC8", "len": 4, "vanilla": "bl 0x0803C7B4 (Balore's hand retract fade, hand state 8)", "trampoline": "baloreFade" },
+    "dbtFadeEntry": { "start": "0x080B575A", "len": 4, "vanilla": "bl 0x0803C7B4 (Balore's body descent fade, FUN_080B569C)", "trampoline": "baloreFade" },
+    "dbtFadeDeath": { "start": "0x080B5BB0", "len": 4, "vanilla": "bl 0x0803C7B4 (Balore's body death fade, FUN_080B594C)", "trampoline": "baloreFade" },
+    "dbtSlotFlareA": { "start": "0x080B587C", "len": 4, "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of Balore's first phase-2 flare, FUN_080B5860)", "trampoline": "baloreSlot" },
+    "dbtSlotFlareB": { "start": "0x080B589E", "len": 4, "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of Balore's second phase-2 flare, FUN_080B5860)", "trampoline": "baloreSlot" },
+    "dbtSlotBeam": { "start": "0x080B58FE", "len": 4, "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of Balore's eye beam, FUN_080B5860)", "trampoline": "baloreSlot" },
+    "dbtSlotFlame": { "start": "0x080B552C", "len": 4, "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of a floor flame, Balore's eye beam FUN_080B53F8)", "trampoline": "baloreSlot" },
+    "dbtEmberBurn": { "start": "0x080B5344", "len": 4, "vanilla": "bl 0x08045CEC (Particle_Create: the ember at the end of a floor flame's burn, FUN_080B5224)", "trampoline": "baloreEmber" },
+    "dbtEmberDie": { "start": "0x080B53A6", "len": 4, "vanilla": "bl 0x08045CEC (Particle_Create: the embers of a dying floor flame, FUN_080B5224)", "trampoline": "baloreEmber" },
+    "dbtHumStop": { "start": "0x080B55EA", "len": 4, "vanilla": "bl 0x08013E18 (stop of the eye beam's looping hum 0x66, FUN_080B53F8 state 3)", "trampoline": "baloreHum" },
+    "dbtObj": { "start": "0x08000250", "len": 4, "vanilla": "bl 0x0803DF70 (Sprite_Update: the frame's sprite list to the shadow OAM, game loop FUN_080001F4)", "trampoline": "baloreObj" },
+    "dbtDust": { "start": "0x080B49BC", "len": 4, "vanilla": "bl 0x08045DC8 (one of the 16 dust particles of a fist's slam, BaloreHandRelatedUpdate FUN_080B4850 substate 3)", "trampoline": "baloreEmber" },
+    "dbtHandRand": { "start": "0x080B47DA", "len": 4, "vanilla": "bl 0x08000AB0 (the game's RNG step at the end of a fist's wind-up: strike at once or after a second wind-up, FUN_080B4780 hand state 5)", "trampoline": "baloreEmber" },
+    "jbxRoomLoad": { "start": "0x0800F71C", "len": 8, "vanilla": "ldr r0,[pc,#0x28]; ldr r2,[r0]; adds r0,r2,#0; adds r0,#0x8E (the end of LoadRoomEntities 0x0800F678, after the room's entities are created; JB-X's 8-byte stub, r0)" },
+    "jbxCalcRecord": { "start": "0x0806B7F4", "len": 8, "vanilla": "adds r0,#0x36; ldrb r0,[r0]; lsls r1,r0,#3; adds r1,r1,r0 (CalcDamageToEnemy 0x0806B7D8, r7 = the enemy: the index of its enemy record, whose weaknesses and resistances the function reads; JB-X's 8-byte stub, r0, written only with his own stats)" },
+    "jbxGrandCross": { "start": "0x080D00B4", "len": 8, "vanilla": "movs r0,r5; adds r0,#0x36; ldrb r1,[r0]; lsls r0,r1,#3 (Julius's update FUN_080D0044: the enemy record whose HP / 3 is his Grand Cross line; JB-X's 8-byte stub, r3, written only with his own stats)" },
+    "jbxNameStr": { "start": "0x08508574", "len": 4, "vanilla": "word 0x081056A0: string-table 0x08506B38 entry 0x68F (the French name of enemy 0x6E; GetStringByIndex reads the French section only for language 2, which the USA build never sets): JB-X's own name popup, written only with his own stats" },
+    "hhfIntro": { "start": "0x08081FD8", "len": 4, "vanilla": "movs r0,#1; strb r0,[r7,#0x18] (Headhunter's AI FUN_08081EBC, substate 0, once her intro function reports done: form 1)", "trampoline": "hhfIntro" },
+    "hhfPage": { "start": "0x0803EFE2", "len": 4, "vanilla": "bl 0x0803AA20 (FUN_0803EEFC, a sprite of animation mode 2 whose new frame needs another page than its paged VRAM slot's sub-slot 1 holds: FUN_0803AA20(vslot, 1, page, 1), the whole page for the VBlank)", "trampoline": "hhfPage" },
+    "hhfBar": { "start": "0x08083AE2", "len": 4, "vanilla": "movs r0,#0x18; ldrsb r0,[r4,r0] (Headhunter's damage handler FUN_08083AC4 once her HP is <= 0: which form ran out)", "trampoline": "hhfBar" },
+    "rmLabelStrs": { "start": "0x0850894C", "len": 12, "vanilla": "words 0x08107578, 0x0810758C, 0x081075A4: string-table 0x08506B38 entries 0x785-0x787 (the last three French strings; GetStringByIndex reads the French section only for language 2, which the USA build never sets)" }
+  },
+  "trampolines": {
+    "orb": { "start": "0x081075A0", "len": 8, "scratch": "r4", "vanillaCrc32": "0xA36461FE" },
+    "soul": { "start": "0x081075A8", "len": 8, "scratch": "r4", "vanillaCrc32": "0x94893969" },
+    "snakeHeap": { "start": "0x081075B0", "len": 8, "scratch": "r3", "vanillaCrc32": "0x118F5EDE" },
+    "speed": { "start": "0x081075B8", "len": 8, "scratch": "r2", "vanillaCrc32": "0xEDE6A8FD" },
+    "balorePal": { "start": "0x08107580", "len": 8, "scratch": "r3", "vanillaCrc32": "0xE6860D40" },
+    "baloreFade": { "start": "0x08107588", "len": 16, "scratch": "r12", "vanillaCrc32": "0xE0247973" },
+    "baloreSlot": { "start": "0x08107598", "len": 8, "scratch": "r3", "vanillaCrc32": "0x705C4E3E" },
+    "baloreEmber": { "start": "0x08107568", "len": 16, "scratch": "r12", "vanillaCrc32": "0xAE8110B4" },
+    "baloreHum": { "start": "0x08107578", "len": 8, "scratch": "r3", "vanillaCrc32": "0x2BF0605F" },
+    "baloreObj": { "start": "0x08107560", "len": 8, "scratch": "r3", "vanillaCrc32": "0x7EDB246D" },
+    "curse": { "start": "0x08107550", "len": 8, "scratch": "r0", "vanillaCrc32": "0xEA835029" },
+    "zombieGround": { "start": "0x08107548", "len": 8, "scratch": "r3", "vanillaCrc32": "0xEDE6A8FD" },
+    "hhfBar": { "start": "0x08107540", "len": 8, "scratch": "r3", "vanillaCrc32": "0x118F5EDE" },
+    "hhfIntro": { "start": "0x08107538", "len": 8, "scratch": "r3", "vanillaCrc32": "0xAC2FBFBB" },
+    "hhfPage": { "start": "0x08107530", "len": 8, "scratch": "r3", "vanillaCrc32": "0x1D05C1CE" }
+  },
+  "owned": {
+    "markers": { "start": "0x08701400", "len": 48, "owner": "Fuse ChecksumDisplay", "why": "recomputed over the final ROM" },
+    "enNamePtrs": { "start": "0x085074AC", "len": 452, "owner": "Fuse enemystat (or vanilla)", "why": "speed tags: pointers to tagged copies of the current names" },
+    "qolCodePool": { "start": "0x08113DF0", "len": 3600, "owner": "CopperSoul QoL code pool", "why": "weapon mirror: the gear-reset literal (one aligned word, located by pattern)" },
+    "weaponTable": { "start": "0x08505D3C", "len": 1652, "owner": "vanilla weapon records (Fuse weaponstat: ATK +0x0A, attribute bits +0x10; Fuse shopprice: price +4)", "why": "weapon per kill: the pool weapons and the starter get the clean ROM's ATK byte and element / heavy bits back (nothing else of a record is written)" },
+    "weaponNames": { "start": "0x08506D24", "len": 236, "owner": "English string pointers #123..#181 (Fuse weaponstat re-points them to its rebuilt names at 0x0870E000)", "why": "weapon per kill: the pool weapons' name pointers back to the vanilla strings" },
+    "weaponIcons": { "start": "0x081C7E08", "len": 7808, "owner": "item icon sheet 1 tiles of the 59 weapons (Fuse weaponstat recolours them in place)", "why": "weapon per kill: the pool weapons' two 64-byte icon halves back to the clean ROM's" }
+  },
+  "savedRam": {
+    "note": "Vanilla RAM that a module keeps across saves (documented claims; the engine never writes RAM). The game saves, loads, copies and erases it with the file and clears it on a new game and New Game+ (FUN_08013404); checked by tools/re/diamond/ds-alloc-check.mjs (with the clean ROM: every claimed map cell is empty) and tests/diamond-jbx.test.ts",
+    "jbxKills": { "owner": "jbx", "base": "0x020001F7", "stride": 8, "count": 39, "extra": ["0x02000315", "0x02000316", "0x0200031D", "0x0200031E"], "why": "JB-X's 344 kill bits (byte k >> 3, bit k & 7): the explored-map visited bits of map cells no room covers (x 56..63 of rows 0..38: byte 3 of the A-word of x 32..63 at 0x020001F4 + 8 * row; x 40..55 of rows 36..37). Only the map screen reads them, and only for cells with a room; the QoL Doppelganger's 0x0200032D..0x02000333 (row 39) is left out" }
+  },
+  "spawnUids": { "0x3C": "doubleBalore (round 2) / doubleBaloreTogether (the copy; the two are never on together)","0x3D": "juliusTwin (the form-3 Headhunter of headhunterForms, another room)", "0x3E": "double copy (Double Headhunter, or the form-2 Headhunter of headhunterForms; the two are never on together; the second-form Death of deathPhase2Double, another room)", "0x3F": "swarm spawner" }
+}

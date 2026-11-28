@@ -1,0 +1,5 @@
+{
+  "module": "kaizoGraham",
+  "main": "kaizo_graham.asm",
+  "description": "Kaizo Graham: only the vanilla instructions at the five Graham function entries the relink adapter redirects (the code itself is fusecv's, linked at patch time by src/engines/diamond/relinkAdapter into this module's slot). No hook, no RAM"
+}

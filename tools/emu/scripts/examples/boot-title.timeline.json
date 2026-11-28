@@ -1,0 +1,14 @@
+{
+  "frames": 1600,
+  "hangFrames": 180,
+  "timeline": { "0": "none", "1500": "A", "1504": "none" },
+  "screenshots": { "120": "tl-licence.png", "1450": "tl-title.png", "1600": "tl-file-select.png" },
+  "watches": [
+    { "name": "frameCounter", "addr": "0x02000000", "size": 32 },
+    { "name": "gameState", "addr": "0x02000010", "size": 8 }
+  ],
+  "expect": [
+    { "addr": "0x02000010", "size": 8, "op": "==", "value": 2 },
+    { "addr": "0x020004D0", "size": 32, "op": "!=", "value": 2 }
+  ]
+}

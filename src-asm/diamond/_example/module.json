@@ -1,0 +1,6 @@
+{
+  "module": "example",
+  "main": "example.asm",
+  "hook": "ex_frame",
+  "description": "Example module (not part of the product; built only by tests/diamond-templates.test.ts with a temporary layout entry)"
+}

@@ -1,0 +1,6 @@
+{
+ "stub": true,
+ "note": "Public-build placeholder: Fuse's relink site lists are not included in this build (see docs/PUBLIC-RELEASE.md). Relinking then fails with a clear error.",
+ "blSites": "",
+ "pointerSites": ""
+}

@@ -1,0 +1,6 @@
+{
+  "module": "juliusTwin",
+  "main": "julius_twin.asm",
+  "hook": "jt_frame",
+  "description": "Second Julius: once Julius is at or below the threshold, a second Julius (var A 0: no intro) joins on the far side of the screen with its own HP; on-damaged wrappers keep the twin out of the kill path (no gear reset, EXP, drops or defeat script) and hold the real Julius at 1 HP while the twin stands. The twin gets Julius's Grand Cross 'cast' bit at its spawn (it never casts) and does not come while his own Grand Cross runs or is due (2026-10-22). Fallback mode: one HP refill at the threshold instead."
+}

@@ -1,0 +1,48 @@
+DiamondSoul Randomizer: credits and third-party notices
+=======================================================
+
+This site randomizes Castlevania: Aria of Sorrow (USA) in your browser. It is made possible via the work of the
+people below.
+
+fusecv - Aria of Sorrow Randomizer 2 beta (https://aosrando.surge.sh/beta/)
+  * This site uses that beta (20260913). Its randomizer bundle, unmodified: assets/aosrando-opt-bundle-<hash>.js.
+    It does the randomizing.
+  * The relinker's lists of code sites, taken from that bundle.
+  * The Kaizo Graham patch, unmodified: assets/graham_kaizo20250930-<hash>.tar (relink objects, sources and build
+    script as published). The Kaizo Graham option links it into the ROM.
+
+dacoyaqi - CopperSoul QoL patcher (https://coppersoulqol.surge.sh/)
+  * The QoL patch is re-created from the patcher's code templates, tables and graphics (inside the QoL worker).
+  * For Play as Shanoa, only the bytes the patcher changes are shipped; the game's own graphics bytes are read from
+    your ROM.
+
+JonataGuitar - Symphony of the Colors v1.0
+  * The palette mod, unmodified: assets/symphony-of-the-colors-v1.0-<hash>.bps. Every color it changes is their work.
+  * Masked Dedede's version (below) is based on it: the v1.0 colors in that version are JonataGuitar's work too.
+
+Masked Dedede - Symphony of the Colors (Masked Dedede’s version), based on v1.0 by JonataGuitar
+  * The default palette: its colors as an IPS patch (assets/symphony-of-the-colors-alt-<hash>.ips) and the pixels it
+    changes in 50 sprite sheets (assets/symphony-of-the-colors-alt.sheets-<hash>.json); the rest of each sheet is
+    read from your ROM. The colors it changes beyond v1.0 (about 2,600) and the extra sprite sheet it edits are
+    their work; the rest is JonataGuitar's v1.0.
+
+Xanthus - Castlevania: Aria of Sorrow Reprise
+  * The windy and bouncy boss arenas are our port of its room modifiers (the logic and constants are from it); other
+    DiamondSoul options borrow ideas from it.
+
+Also credited
+  * abyssonym: the original Aria of Sorrow randomizer that Fuse's randomizer builds on.
+  * fusecv: the JB-X idea and the original JB-X patch for Fuse (aos_jb-x.ips), which the DiamondSoul option JB-X
+    follows with our own code (the patch is not shipped).
+  * LagoLunatic: DSVEdit documented data formats and labels used in the DiamondSoul research (nothing of it is
+    shipped).
+
+DiamondSoul Randomizer is a fan project. It is made possible via the work of fusecv, dacoyaqi, JonataGuitar,
+Masked Dedede and Xanthus, and it is not made, endorsed or supported by them or by the other people credited here.
+Please don't contact the original authors about problems with this site.
+
+Disclaimer: Made with coding assistance provided by Claude Opus 5.5. All randomizer logic and gameplay is human-made
+and human-tested. Contact Yemapparatus on Discord with any issues.
+
+Castlevania: Aria of Sorrow belongs to Konami. This site contains no game ROM: it patches your own legally dumped
+copy, and your ROM never leaves your device.

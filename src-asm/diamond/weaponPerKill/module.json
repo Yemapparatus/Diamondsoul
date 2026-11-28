@@ -1,0 +1,6 @@
+{
+  "module": "weaponPerKill",
+  "main": "weapon_kill.asm",
+  "hook": "wk_frame",
+  "description": "New weapon at every boss kill: the frame hook diffs BossFlags, waits for a safe frame and equips the weapon the engine rolled for that kill (EquipInitialItems); keeps the RAM 'starting gear' copy the re-pointed QoL gear reset reads (mirror)"
+}

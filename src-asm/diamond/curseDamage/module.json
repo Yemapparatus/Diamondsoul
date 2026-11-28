@@ -1,0 +1,5 @@
+{
+  "module": "curseDamage",
+  "main": "curse.asm",
+  "description": "Curse damage: one of Soma's Curse hits on a Curse-weak enemy adds percent (1-50, vanilla 25) of the enemy's current HP instead of a quarter: a BL at the bonus in CalcDamageToEnemy to a trampoline and HP * percent / 100 in the slot"
+}

@@ -1,0 +1,2 @@
+# No line-ending conversion on any checkout: the files stay LF, and the pinned third-party files stay byte-identical.
+* -text

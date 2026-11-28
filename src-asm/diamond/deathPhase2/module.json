@@ -1,0 +1,6 @@
+{
+  "module": "deathPhase2",
+  "main": "death_phase2.asm",
+  "hook": "dp_frame",
+  "description": "Death's second form (test builds, experimental): deathPhase2Double spawns a second second-form Death beside the first when he transforms and retires the reward sphere of every Death but the last before its reward point (one orb, one soul, BossFlags at the last death, either order); deathPhase2Speed gives each second-form Death, his scythe ends and his overlay an extra update on k of 8 frames (+25 % = 2 of 8). No vanilla site"
+}

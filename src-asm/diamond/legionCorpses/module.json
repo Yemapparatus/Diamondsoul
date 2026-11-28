@@ -1,0 +1,5 @@
+{
+  "module": "legionCorpses",
+  "main": "legion_corpses.asm",
+  "description": "Legion: tough corpses and early lasers. Three vanilla sites, no code, no RAM, no hook: the corpse's spawn HP (option-dependent immediates) and the two gates that hold Legion's second and third laser arms until the whole shell is gone"
+}

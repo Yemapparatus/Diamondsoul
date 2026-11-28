@@ -1,0 +1,6 @@
+{
+  "module": "core",
+  "main": "core.asm",
+  "description": "DiamondSoul runtime core: frame dispatcher, hook table, housekeeping, boss context, input-lock stamp, veneers, ds_spawn",
+  "exports": ["ds_hook_table", "ds_core_opts", "ds_boss_table", "ds_call_r0", "ds_call_r1", "ds_call_r2", "ds_call_r3", "ds_dispatch", "ds_prng", "ds_scan_room", "ds_input_stamp", "ds_spawn"]
+}

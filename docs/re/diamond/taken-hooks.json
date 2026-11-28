@@ -1,0 +1,4499 @@
+{
+ "meta": {
+  "subject": "Vanilla ROM sites written by Fuse (all options) and the CopperSoul QoL (all options); DiamondSoul must not hook them",
+  "generatedBy": "node tools/re/diamond/hook-registry.mjs",
+  "sources": [
+   "docs/re/fuse-rom-usage.json (real-ROM runtime trace, 137 configurations, every option value and preset)",
+   "docs/re/qol-writes.json (30 QoL variants incl. EVERYTHING)",
+   "docs/re/fuse-patches.md 4.3/5/8.2",
+   "research/aos_patches-main (Xanthus, third party)"
+  ],
+  "rules": [
+   "A site is TAKEN if any Fuse option or any QoL option writes it: DiamondSoul is applied after both, so writing there would silently clobber them (or be clobbered).",
+   "Keep 8 bytes of distance from a taken Thumb site (stubs are 8-10 bytes and literal pools follow them) and never hook a Fuse return point or a range Fuse replaced (fuseReserved).",
+   "Function pointers in tables are hooks too (GraphicsAllocFixes rewrites 71 of them; Fuse MinotaurFakeOut rewrites enemy #21 create pointer).",
+   "Data tables (enemy table, room entity lists, door records) are rewritten per seed by Fuse: patch them after Fuse, on top of the randomized values, never with constants captured from the vanilla ROM.",
+   "Relink (Obj/Tar) patches move every vanilla address; DiamondSoul (like the QoL) is not compatible with a relinked ROM."
+  ],
+  "codeRegion": [
+   "0x080000C0",
+   "0x080E0334"
+  ]
+ },
+ "fuse": {
+  "codeSites": [
+   {
+    "start": "0x08000220",
+    "endExclusive": "0x08000228",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Teleport to start (L+Select)",
+    "option": "telestart",
+    "writtenWhen": "telestart=true",
+    "kind": "hook+code",
+    "presetsUsing": 5,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080041A4",
+    "endExclusive": "0x080041A8",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Anti-manip random u32",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "word",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080064E8",
+    "endExclusive": "0x080064F0",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Name-entry checksum display (hook + 12-pair table + code)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code+table",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F238",
+    "endExclusive": "0x0800F23C",
+    "len": 4,
+    "class": "code-hook",
+    "feature": "Item-despawn fix: built-in object m20 \"engine_pickup_reserve\" + hooks (Update 90-93; reservation extended to some special objects in Update 100)",
+    "option": "enemy",
+    "writtenWhen": "enemy=RandomNoLimit | enemy=RandomP20M5 | enemy=RandomP30M10 | enemy=RandomPM10 | enemy=RandomPM20 | enemy=RandomPMaxM5",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F2C4",
+    "endExclusive": "0x0800F2C8",
+    "len": 4,
+    "class": "code-hook",
+    "feature": "Item-despawn fix: built-in object m20 \"engine_pickup_reserve\" + hooks (Update 90-93; reservation extended to some special objects in Update 100)",
+    "option": "enemy",
+    "writtenWhen": "enemy=RandomNoLimit | enemy=RandomP20M5 | enemy=RandomP30M10 | enemy=RandomPM10 | enemy=RandomPM20 | enemy=RandomPMaxM5",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F346",
+    "endExclusive": "0x0800F348",
+    "len": 2,
+    "class": "code-hook",
+    "feature": "Obfuscate pickups: 256-byte key table + decode hook; every pickup entity XOR-encoded",
+    "option": "obfPickups",
+    "writtenWhen": "obfPickups=true",
+    "kind": "hook+code+table",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F36C",
+    "endExclusive": "0x0800F374",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Item-despawn fix: built-in object m20 \"engine_pickup_reserve\" + hooks (Update 90-93; reservation extended to some special objects in Update 100)",
+    "option": "enemy",
+    "writtenWhen": "enemy=RandomNoLimit | enemy=RandomP20M5 | enemy=RandomP30M10 | enemy=RandomPM10 | enemy=RandomPM20 | enemy=RandomPMaxM5",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F394",
+    "endExclusive": "0x0800F398",
+    "len": 4,
+    "class": "code-hook",
+    "feature": "Obfuscate pickups: 256-byte key table + decode hook; every pickup entity XOR-encoded",
+    "option": "obfPickups",
+    "writtenWhen": "obfPickups=true",
+    "kind": "hook+code+table",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F48C",
+    "endExclusive": "0x0800F48E",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Chaos ring spawn fix (NOP)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0800F6E0",
+    "endExclusive": "0x0800F6E8",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Item-despawn fix: built-in object m20 \"engine_pickup_reserve\" + hooks (Update 90-93; reservation extended to some special objects in Update 100)",
+    "option": "enemy",
+    "writtenWhen": "enemy=RandomNoLimit | enemy=RandomP20M5 | enemy=RandomP30M10 | enemy=RandomPM10 | enemy=RandomPM20 | enemy=RandomPMaxM5",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08010438",
+    "endExclusive": "0x08010440",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Block wrong warp",
+    "option": "noww",
+    "writtenWhen": "noww=true",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0801044C",
+    "endExclusive": "0x08010454",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Block wrong warp",
+    "option": "noww",
+    "writtenWhen": "noww=true",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08010E3F",
+    "endExclusive": "0x08010E40",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Map assist (Devanj's 'noob' patch)",
+    "option": "mapassist",
+    "writtenWhen": "mapassist=true",
+    "kind": "byte",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08014576",
+    "endExclusive": "0x08014577",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Starting weapon / armor (id bytes + u32 each)",
+    "option": "startweap|startarm",
+    "writtenWhen": "startweap=RandAny | startweap=RandHighTop | startweap=RandLowMid | startweap=RandMid | startweap=RandTop",
+    "kind": "byte+word",
+    "presetsUsing": 13,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0801457E",
+    "endExclusive": "0x0801457F",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Starting weapon / armor (id bytes + u32 each)",
+    "option": "startweap|startarm",
+    "writtenWhen": "startarm=RandAny | startarm=RandHigh | startarm=RandLow | startarm=RandMid | startarm=RandTop",
+    "kind": "byte+word",
+    "presetsUsing": 13,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080145E4",
+    "endExclusive": "0x080145EC",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "New-game init hook: start shop / gold / accessory / backdash / starting yellow soul",
+    "option": "startshop|startacc|backdash|startyellow",
+    "writtenWhen": "backdash=true | startacc=ChaosRing | startacc=GoldRing | startacc=RareRing | startacc=RuneRing | startacc=SoulEater | startshop=Unlocked | startshop=Unlocked30k | startshop=Unlocked3k | startyellow=Headhunter",
+    "kind": "hook+code",
+    "presetsUsing": 25,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08014610",
+    "endExclusive": "0x08014618",
+    "len": 8,
+    "class": "code-edit",
+    "feature": "Starting weapon / armor (id bytes + u32 each)",
+    "option": "startweap|startarm",
+    "writtenWhen": "startarm=RandAny | startarm=RandHigh | startarm=RandLow | startarm=RandMid | startarm=RandTop | startweap=RandAny | startweap=RandHighTop | startweap=RandLowMid | startweap=RandMid | startweap=RandTop",
+    "kind": "byte+word",
+    "presetsUsing": 13,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08017DB9",
+    "endExclusive": "0x08017DBA",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Kicker without Malphas (bcc -> b)",
+    "option": "kicker",
+    "writtenWhen": "kicker=true",
+    "kind": "byte",
+    "presetsUsing": 6,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08021248",
+    "endExclusive": "0x08021254",
+    "len": 12,
+    "class": "code-hook",
+    "feature": "Big toss (Balore knockback)",
+    "option": "bigtoss",
+    "writtenWhen": "bigtoss=Enabled | bigtoss=RandomMpBased",
+    "kind": "hook+code",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08021266",
+    "endExclusive": "0x08021268",
+    "len": 2,
+    "class": "code-hook",
+    "feature": "Big toss (Balore knockback)",
+    "option": "bigtoss",
+    "writtenWhen": "bigtoss=Enabled | bigtoss=RandomMpBased",
+    "kind": "hook+code",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08021278",
+    "endExclusive": "0x08021280",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Temporary platform register filter: built-in object m21 \"engine_platform_register\", redirect 0x08021278 R2",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "redirect+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08021800",
+    "endExclusive": "0x08021808",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Big toss (Balore knockback)",
+    "option": "bigtoss",
+    "writtenWhen": "bigtoss=Enabled | bigtoss=RandomMpBased",
+    "kind": "hook+code",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080270C0",
+    "endExclusive": "0x080270C4",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08028974",
+    "endExclusive": "0x08028978",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08028E58",
+    "endExclusive": "0x08028E5C",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08029518",
+    "endExclusive": "0x0802951C",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0802986C",
+    "endExclusive": "0x08029870",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0802A09C",
+    "endExclusive": "0x0802A0A0",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0802A9A0",
+    "endExclusive": "0x0802A9A4",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0802B2BC",
+    "endExclusive": "0x0802B2C0",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0802C0B4",
+    "endExclusive": "0x0802C0B8",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0802CD24",
+    "endExclusive": "0x0802CD28",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033CC6",
+    "endExclusive": "0x08033CD1",
+    "len": 11,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=BossLevels4 | levelexp=BossLevels6 | levelexp=Casual | levelexp=Hard",
+    "kind": "hook+code+byte",
+    "presetsUsing": 10,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033CD4",
+    "endExclusive": "0x08033CD5",
+    "len": 1,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=Casual | levelexp=Hard",
+    "kind": "hook+code+byte",
+    "presetsUsing": 8,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033CDF",
+    "endExclusive": "0x08033CE0",
+    "len": 1,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=Lvl1",
+    "kind": "hook+code+byte",
+    "presetsUsing": 2,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033D78",
+    "endExclusive": "0x08033D7A",
+    "len": 2,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=BossLevels4 | levelexp=BossLevels6",
+    "kind": "hook+code+byte",
+    "presetsUsing": 2,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033D82",
+    "endExclusive": "0x08033D83",
+    "len": 1,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=Casual | levelexp=Hard",
+    "kind": "hook+code+byte",
+    "presetsUsing": 8,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033D86",
+    "endExclusive": "0x08033D87",
+    "len": 1,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=Casual | levelexp=Hard",
+    "kind": "hook+code+byte",
+    "presetsUsing": 8,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033E22",
+    "endExclusive": "0x08033E23",
+    "len": 1,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=Casual | levelexp=Hard",
+    "kind": "hook+code+byte",
+    "presetsUsing": 8,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08033E24",
+    "endExclusive": "0x08033E25",
+    "len": 1,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=Casual | levelexp=Hard",
+    "kind": "hook+code+byte",
+    "presetsUsing": 8,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08039424",
+    "endExclusive": "0x08039428",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08042F2C",
+    "endExclusive": "0x08042F34",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Soul compass / major-check countdown (tables + code + hook)",
+    "option": "majctr",
+    "writtenWhen": "majctr=true",
+    "kind": "hook+code+table",
+    "presetsUsing": 12,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08044174",
+    "endExclusive": "0x0804417C",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hide pickups (hidden equipment icon + hook)",
+    "option": "hidePickups",
+    "writtenWhen": "hidePickups=true",
+    "kind": "hook+code+gfx",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08044174",
+    "endExclusive": "0x0804417C",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hide pickups: hook ldr r0,=0x0870A801; bx r0; .word",
+    "option": "hidePickups",
+    "kind": "hook",
+    "presetsUsing": 0,
+    "status": "VERIFIED (pointer-sane synthetic run)"
+   },
+   {
+    "start": "0x08044550",
+    "endExclusive": "0x08044558",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=BossLevels4 | levelexp=BossLevels6",
+    "kind": "hook+code+byte",
+    "presetsUsing": 2,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080448DA",
+    "endExclusive": "0x080448E4",
+    "len": 10,
+    "class": "code-hook",
+    "feature": "Item-despawn fix: built-in object m20 \"engine_pickup_reserve\" + hooks (Update 90-93; reservation extended to some special objects in Update 100)",
+    "option": "enemy",
+    "writtenWhen": "enemy=RandomNoLimit | enemy=RandomP20M5 | enemy=RandomP30M10 | enemy=RandomPM10 | enemy=RandomPM20 | enemy=RandomPMaxM5",
+    "kind": "hook+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080474D8",
+    "endExclusive": "0x080474E0",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Enemy-name-shown reset on pause: built-in object m23 \"name_popup_reset\" + hook (Update 89)",
+    "option": "enemystat",
+    "writtenWhen": "enemystat=Random | enemystat=RandomElementOnly",
+    "kind": "hook+code",
+    "presetsUsing": 14,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08048888",
+    "endExclusive": "0x08048890",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0804B82C",
+    "endExclusive": "0x0804B834",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "ConsumableStatRando (Update 101): consumable records (0x08505B3C, 25 x 16 B, amount u16 at +10) rescaled, icon tiles recoloured in place (via 0x084F1060), new name strings in the RomAllocator space + string-table pointers #91+i of 0x08506B38, built-in object m17 \"consumable_status\" + its status list in the allocator, hook 0x0804B82C (8 B, menu use-item call) to a stub that calls consumable_use_with_status",
+    "option": "consumstat",
+    "writtenWhen": "consumstat=Random",
+    "kind": "hook+code+table+gfx+text",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0804D040",
+    "endExclusive": "0x0804D042",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Hide drop info on the enemy data (bestiary) screen (BeastiaryScreen$, 2 branches)",
+    "option": "hidePickups",
+    "writtenWhen": "hidePickups=true",
+    "kind": "code",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0804D0A6",
+    "endExclusive": "0x0804D0A8",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Hide drop info on the enemy data (bestiary) screen (BeastiaryScreen$, 2 branches)",
+    "option": "hidePickups",
+    "writtenWhen": "hidePickups=true",
+    "kind": "code",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0804DC24",
+    "endExclusive": "0x0804DC2C",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Door failsafe: 240-frame counter unlocks movement (Update 64)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0804DC74",
+    "endExclusive": "0x0804DC7C",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Door failsafe: 240-frame counter unlocks movement (Update 64)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0804E200",
+    "endExclusive": "0x0804E208",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Require all souls mode",
+    "option": "reqallsouls",
+    "writtenWhen": "reqallsouls=true",
+    "kind": "hook+code",
+    "presetsUsing": 1,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080500A0",
+    "endExclusive": "0x080500A4",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Map assist (Devanj's 'noob' patch)",
+    "option": "mapassist",
+    "writtenWhen": "mapassist=true",
+    "kind": "byte",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080573CA",
+    "endExclusive": "0x080573CC",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Moving platform fixes (2 NOPs)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0805778E",
+    "endExclusive": "0x08057790",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Moving platform fixes (2 NOPs)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0805B56C",
+    "endExclusive": "0x0805B56E",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Cutscene skip (movs r0,#3 at 0x0805B56C)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0805D006",
+    "endExclusive": "0x0805D007",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Starting soul randomize (2 bytes)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "byte",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0805D014",
+    "endExclusive": "0x0805D015",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Starting soul randomize (2 bytes)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "byte",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08066BB0",
+    "endExclusive": "0x08066BB8",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08066C84",
+    "endExclusive": "0x08066C8C",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08066D60",
+    "endExclusive": "0x08066D68",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08066D88",
+    "endExclusive": "0x08066D90",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08066DE8",
+    "endExclusive": "0x08066DF0",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08066E00",
+    "endExclusive": "0x08066E08",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08067120",
+    "endExclusive": "0x08067128",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080671A8",
+    "endExclusive": "0x080671B0",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "shopSouls=2PerGroup | shopSouls=Half | shopSouls=OnlySouls",
+    "kind": "hook+code+table",
+    "presetsUsing": 23,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080673D6",
+    "endExclusive": "0x080673F0",
+    "len": 26,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code+table",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08067480",
+    "endExclusive": "0x08067484",
+    "len": 4,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code+table",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080674EC",
+    "endExclusive": "0x080674F0",
+    "len": 4,
+    "class": "code-hook",
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code+table",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080684EC",
+    "endExclusive": "0x080684F4",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "EnemyGuarenteeSoul: hook 0x080684EC (8 B) + 110 x 8 B (room, instance) table and code from 0x08702C00",
+    "option": "soulGuaren",
+    "writtenWhen": "soulGuaren=true",
+    "kind": "hook+code+table",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080684F0",
+    "endExclusive": "0x080684F2",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Soul drop always: NOP at 0x080684F0",
+    "option": "souldroprate",
+    "writtenWhen": "souldroprate=Always",
+    "kind": "byte",
+    "presetsUsing": 1,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0806859C",
+    "endExclusive": "0x0806859E",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Enemy item drop rate boost (one Thumb op at 0x0806859C)",
+    "option": "itemdroprate",
+    "writtenWhen": "itemdroprate=Boosted",
+    "kind": "byte",
+    "presetsUsing": 1,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080685C4",
+    "endExclusive": "0x080685CC",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Drop each drop slot once only",
+    "option": "dropOnce",
+    "writtenWhen": "dropOnce=true",
+    "kind": "hook+code",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080685D4",
+    "endExclusive": "0x080685D6",
+    "len": 2,
+    "class": "code-hook",
+    "feature": "Drop each drop slot once only",
+    "option": "dropOnce",
+    "writtenWhen": "dropOnce=true",
+    "kind": "hook+code",
+    "presetsUsing": 3,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x0806AF98",
+    "endExclusive": "0x0806AFA0",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Flame pathing / snap-to-ground: built-in object m22 \"entity_snap_ground\", redirect 0x0806AF98 R1",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "redirect+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08099024",
+    "endExclusive": "0x08099026",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "Mimic lag fix (b 0x08099044)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A45A4",
+    "endExclusive": "0x080A45A8",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Spiral chaos (4 constants)",
+    "option": "chaos",
+    "writtenWhen": "chaos=Spiral",
+    "kind": "byte+word",
+    "presetsUsing": 5,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A45B4",
+    "endExclusive": "0x080A45B8",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Spiral chaos (4 constants)",
+    "option": "chaos",
+    "writtenWhen": "chaos=Spiral",
+    "kind": "byte+word",
+    "presetsUsing": 5,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A460C",
+    "endExclusive": "0x080A460D",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Spiral chaos (4 constants)",
+    "option": "chaos",
+    "writtenWhen": "chaos=Spiral",
+    "kind": "byte+word",
+    "presetsUsing": 5,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A4662",
+    "endExclusive": "0x080A4663",
+    "len": 1,
+    "class": "code-edit",
+    "feature": "Spiral chaos (4 constants)",
+    "option": "chaos",
+    "writtenWhen": "chaos=Spiral",
+    "kind": "byte+word",
+    "presetsUsing": 5,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A4C18",
+    "endExclusive": "0x080A4C1E",
+    "len": 6,
+    "class": "code-edit",
+    "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+    "option": "enemystat",
+    "writtenWhen": "enemystat=Random | enemystat=RandomElementOnly",
+    "kind": "table+code+text",
+    "presetsUsing": 14,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A4F2E",
+    "endExclusive": "0x080A4F38",
+    "len": 10,
+    "class": "code-hook",
+    "feature": "Chaos eye respawn (classic / fast-weak)",
+    "option": "eyes",
+    "writtenWhen": "eyes=RespawnClassic | eyes=RespawnFastWeak",
+    "kind": "hook+code",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080A4F82",
+    "endExclusive": "0x080A4F8C",
+    "len": 10,
+    "class": "code-hook",
+    "feature": "Chaos eye respawn (classic / fast-weak)",
+    "option": "eyes",
+    "writtenWhen": "eyes=RespawnClassic | eyes=RespawnFastWeak",
+    "kind": "hook+code",
+    "presetsUsing": 0,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080B0248",
+    "endExclusive": "0x080B0250",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Minotaur phantom axe hitbox fix (Update 71)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080B0716",
+    "endExclusive": "0x080B0718",
+    "len": 2,
+    "class": "code-hook",
+    "feature": "Minotaur phantom axe hitbox fix (Update 71)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080B20B0",
+    "endExclusive": "0x080B20B8",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Disc Armor freeze fix (Update 102, every seed): hook 0x080B20B0 (8 B) to a 28-byte helper in the RomAllocator space that returns to 0x080B20B8 or 0x080B20F8",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080B3D3C",
+    "endExclusive": "0x080B3D44",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Bone pillar fix (Update 65/66)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080C39B0",
+    "endExclusive": "0x080C39B2",
+    "len": 2,
+    "class": "code-edit",
+    "feature": "SkeletonFix (branch)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080C7B54",
+    "endExclusive": "0x080C7B5C",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Nemesis particle fix: built-in object m19 \"enemy_nemesis_fix\", code replace + redirect 0x080C7B54 R1 (Update 98)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "redirect+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080CB9C4",
+    "endExclusive": "0x080CB9CC",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "BuerBaelFix (vanilla crash fixes, 4 hooks)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080CC316",
+    "endExclusive": "0x080CC320",
+    "len": 10,
+    "class": "code-hook",
+    "feature": "BuerBaelFix (vanilla crash fixes, 4 hooks)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080CC696",
+    "endExclusive": "0x080CC6A0",
+    "len": 10,
+    "class": "code-hook",
+    "feature": "BuerBaelFix (vanilla crash fixes, 4 hooks)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080CD2A0",
+    "endExclusive": "0x080CD2A8",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "BuerBaelFix (vanilla crash fixes, 4 hooks)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "hook+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080D4CEA",
+    "endExclusive": "0x080D4D06",
+    "len": 28,
+    "class": "code-edit",
+    "feature": "Grahm check + Dracula soul requirement (code at 0x080D4CEA.., soul ids at 0x080D4CF0/F6/FC, BossObjectives code 0x08708000)",
+    "option": "grahm",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "code+byte",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080D4D1C",
+    "endExclusive": "0x080D4D20",
+    "len": 4,
+    "class": "code-edit",
+    "feature": "Grahm check + Dracula soul requirement (code at 0x080D4CEA.., soul ids at 0x080D4CF0/F6/FC, BossObjectives code 0x08708000)",
+    "option": "grahm",
+    "writtenWhen": "grahm=AllBosses | grahm=SoulBossObjectives",
+    "kind": "code+byte",
+    "presetsUsing": 11,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080D7080",
+    "endExclusive": "0x080D7088",
+    "len": 8,
+    "class": "code-hook",
+    "feature": "Level exp curve / Lvl1 / BossLevels hooks (BossLevels hook at 0x080D7080 = the QoL conflict)",
+    "option": "levelexp",
+    "writtenWhen": "levelexp=BossLevels4 | levelexp=BossLevels6",
+    "kind": "hook+code+byte",
+    "presetsUsing": 2,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E15A8",
+    "endExclusive": "0x080E15AC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E15B8",
+    "endExclusive": "0x080E15BC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E15C8",
+    "endExclusive": "0x080E15CC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E15D8",
+    "endExclusive": "0x080E15DC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E15E8",
+    "endExclusive": "0x080E15EC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E15F8",
+    "endExclusive": "0x080E15FC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1608",
+    "endExclusive": "0x080E160C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1618",
+    "endExclusive": "0x080E161C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1628",
+    "endExclusive": "0x080E162C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1638",
+    "endExclusive": "0x080E163C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1648",
+    "endExclusive": "0x080E164C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1658",
+    "endExclusive": "0x080E165C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1668",
+    "endExclusive": "0x080E166C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1678",
+    "endExclusive": "0x080E167C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1688",
+    "endExclusive": "0x080E168C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1698",
+    "endExclusive": "0x080E169C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E16A8",
+    "endExclusive": "0x080E16AC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E16B8",
+    "endExclusive": "0x080E16BC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E16C8",
+    "endExclusive": "0x080E16CC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E16D8",
+    "endExclusive": "0x080E16DC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E16E8",
+    "endExclusive": "0x080E16EC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E16F8",
+    "endExclusive": "0x080E16FC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1708",
+    "endExclusive": "0x080E170C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1718",
+    "endExclusive": "0x080E171C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1728",
+    "endExclusive": "0x080E172C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1738",
+    "endExclusive": "0x080E173C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1748",
+    "endExclusive": "0x080E174C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1758",
+    "endExclusive": "0x080E175C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1768",
+    "endExclusive": "0x080E176C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1778",
+    "endExclusive": "0x080E177C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1788",
+    "endExclusive": "0x080E178C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1798",
+    "endExclusive": "0x080E179C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E17A8",
+    "endExclusive": "0x080E17AC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E17B8",
+    "endExclusive": "0x080E17BC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E17C8",
+    "endExclusive": "0x080E17CC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E17D8",
+    "endExclusive": "0x080E17DC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E17E8",
+    "endExclusive": "0x080E17EC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E17F8",
+    "endExclusive": "0x080E17FC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1808",
+    "endExclusive": "0x080E180C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1818",
+    "endExclusive": "0x080E181C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1828",
+    "endExclusive": "0x080E182C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1838",
+    "endExclusive": "0x080E183C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1848",
+    "endExclusive": "0x080E184C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1858",
+    "endExclusive": "0x080E185C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1868",
+    "endExclusive": "0x080E186C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1878",
+    "endExclusive": "0x080E187C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1888",
+    "endExclusive": "0x080E188C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1898",
+    "endExclusive": "0x080E189C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E18A8",
+    "endExclusive": "0x080E18AC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E18B8",
+    "endExclusive": "0x080E18BC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E18C8",
+    "endExclusive": "0x080E18CC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E18D8",
+    "endExclusive": "0x080E18DC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E18E8",
+    "endExclusive": "0x080E18EC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E18F8",
+    "endExclusive": "0x080E18FC",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E1908",
+    "endExclusive": "0x080E190C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x080E9938",
+    "endExclusive": "0x080E993C",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Minotaur fake-out: built-in object m18 \"enemy_mintaur_fake_out\"; enemy #21 init pointer replaced (Update 95)",
+    "option": "enemy",
+    "writtenWhen": "enemy=RandomNoLimit | enemy=RandomP20M5 | enemy=RandomP30M10 | enemy=RandomPM10 | enemy=RandomPM20 | enemy=RandomPMaxM5",
+    "kind": "pointer+code",
+    "presetsUsing": 9,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x084F124C",
+    "endExclusive": "0x084F1264",
+    "len": 24,
+    "class": "function-pointer",
+    "feature": "Graphics slot fixes: red-soul attack destructor wrappers + slot list fixes (Update 72/75)",
+    "option": "always",
+    "writtenWhen": "default settings (always or default value)",
+    "kind": "pointer+code",
+    "presetsUsing": 30,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08522AD0",
+    "endExclusive": "0x08522AD4",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Double chaos: relocated chaos-room entity lists + 2 pointers",
+    "option": "chaos",
+    "writtenWhen": "chaos=Double",
+    "kind": "pointer+data",
+    "presetsUsing": 2,
+    "status": "VERIFIED (runtime trace)"
+   },
+   {
+    "start": "0x08522BF0",
+    "endExclusive": "0x08522BF4",
+    "len": 4,
+    "class": "function-pointer",
+    "feature": "Double chaos: relocated chaos-room entity lists + 2 pointers",
+    "option": "chaos",
+    "writtenWhen": "chaos=Double",
+    "kind": "pointer+data",
+    "presetsUsing": 2,
+    "status": "VERIFIED (runtime trace)"
+   }
+  ],
+  "codeRegionData": [],
+  "reserved": [
+   {
+    "start": "0x080C7B54",
+    "endExclusive": "0x080C7B9C",
+    "why": "NemesisFix (m19) code replace 080C7B54-080C7B9C: vanilla body replaced, always",
+    "source": "fuse-patches.md 4.3/5"
+   },
+   {
+    "start": "0x08021278",
+    "endExclusive": "0x080212C8",
+    "why": "TempHitboxFix (m21) code replace 08021278-080212C8, always",
+    "source": "fuse-patches.md 5"
+   },
+   {
+    "start": "0x0806AF98",
+    "endExclusive": "0x0806B04B",
+    "why": "FlameSpawnFix (m22) code replace 0806AF98-0806B04B, always (GroundEntity is now Fuse code)",
+    "source": "fuse-patches.md 5"
+   },
+   {
+    "start": "0x080145EC",
+    "endExclusive": "0x080145EE",
+    "why": "CharInitHook return point (Fuse code jumps back here)",
+    "source": "fuse-patches.md App. A"
+   },
+   {
+    "start": "0x08000228",
+    "endExclusive": "0x0800022A",
+    "why": "StartTeleport return point",
+    "source": "fuse-patches.md App. A"
+   },
+   {
+    "start": "0x080685CC",
+    "endExclusive": "0x080685CE",
+    "why": "DropOnceOnly return point",
+    "source": "fuse-patches.md 8.1"
+   },
+   {
+    "start": "0x08021256",
+    "endExclusive": "0x08021258",
+    "why": "BaloreKnockback return point (bigtoss)",
+    "source": "fuse-logic.md 17"
+   },
+   {
+    "start": "0x08021808",
+    "endExclusive": "0x0802180A",
+    "why": "BaloreKnockback return point (bigtoss)",
+    "source": "fuse-logic.md 17"
+   },
+   {
+    "start": "0x080684F4",
+    "endExclusive": "0x080684F6",
+    "why": "EnemyGuarenteeSoul return point",
+    "source": "fuse-patches.md 4.4"
+   },
+   {
+    "start": "0x0806852C",
+    "endExclusive": "0x0806852E",
+    "why": "EnemyGuarenteeSoul return point",
+    "source": "fuse-patches.md 4.4"
+   },
+   {
+    "start": "0x080B20B8",
+    "endExclusive": "0x080B20BA",
+    "why": "DiscArmorFreezeFix return point (slot found), always (Fuse 20260913)",
+    "source": "fuse-patches.md 11"
+   },
+   {
+    "start": "0x080B20F8",
+    "endExclusive": "0x080B20FA",
+    "why": "DiscArmorFreezeFix return point (no free room-entity slot), always (Fuse 20260913)",
+    "source": "fuse-patches.md 11"
+   },
+   {
+    "start": "0x0804B834",
+    "endExclusive": "0x0804B836",
+    "why": "ConsumableStatRando return point (consumstat=Random, Fuse 20260913)",
+    "source": "fuse-patches.md 11"
+   }
+  ],
+  "dataTables": [
+   {
+    "feature": "Custom font glyphs for weakness/resistance markers",
+    "option": "enemystat",
+    "kind": "data",
+    "ranges": 18,
+    "bytes": 81,
+    "span": [
+     "0x080E3061",
+     "0x08509CF2"
+    ]
+   },
+   {
+    "feature": "PaletteRando: every room palette block (16 colours x n) HSL-rotated in place",
+    "option": "palette",
+    "kind": "gfx",
+    "ranges": 16,
+    "bytes": 15296,
+    "span": [
+     "0x080E5380",
+     "0x0811D81C"
+    ]
+   },
+   {
+    "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+    "option": "enemystat",
+    "kind": "table+code+text",
+    "ranges": 340,
+    "bytes": 1338,
+    "span": [
+     "0x080E9650",
+     "0x08507670"
+    ]
+   },
+   {
+    "feature": "Enemy soul shuffle: enemy table soul id/rarity fields (+0x17..+0x18 of each 0x24-byte entry)",
+    "option": "souldrop",
+    "kind": "table",
+    "ranges": 110,
+    "bytes": 220,
+    "span": [
+     "0x080E965B",
+     "0x080EA5B1"
+    ]
+   },
+   {
+    "feature": "Enemy item drops: enemy table item fields (+8..+0xB of each entry)",
+    "option": "always",
+    "kind": "table",
+    "ranges": 69,
+    "bytes": 192,
+    "span": [
+     "0x080E9670",
+     "0x080EA514"
+    ]
+   },
+   {
+    "feature": "Grahm check + Dracula soul requirement (code at 0x080D4CEA.., soul ids at 0x080D4CF0/F6/FC, BossObjectives code 0x08708000)",
+    "option": "grahm",
+    "kind": "code+byte",
+    "ranges": 64,
+    "bytes": 178,
+    "span": [
+     "0x080E967A",
+     "0x080F3FBB"
+    ]
+   },
+   {
+    "feature": "Room patches (anti-softlock map edits, Update 8)",
+    "option": "always",
+    "kind": "byte",
+    "ranges": 5,
+    "bytes": 7,
+    "span": [
+     "0x081386B8",
+     "0x08150891"
+    ]
+   },
+   {
+    "feature": "ConsumableStatRando (Update 101): consumable records (0x08505B3C, 25 x 16 B, amount u16 at +10) rescaled, icon tiles recoloured in place (via 0x084F1060), new name strings in the RomAllocator space + string-table pointers #91+i of 0x08506B38, built-in object m17 \"consumable_status\" + its status list in the allocator, hook 0x0804B82C (8 B, menu use-item call) to a stub that calls consumable_use_with_status",
+    "option": "consumstat",
+    "kind": "hook+code+table+gfx+text",
+    "ranges": 30,
+    "bytes": 1870,
+    "span": [
+     "0x081C5E04",
+     "0x08506D08"
+    ]
+   },
+   {
+    "feature": "WeaponStatRando: weapon records (0x08505D3C, 59 x 28 B), icon tiles recoloured in place (via 0x084F1060), new description strings from 0x0870E000 + string-table pointers #123+i",
+    "option": "weaponstat",
+    "kind": "table+gfx+text",
+    "ranges": 112,
+    "bytes": 7688,
+    "span": [
+     "0x081C7E08",
+     "0x08506E10"
+    ]
+   },
+   {
+    "feature": "Hide pickups (hidden equipment icon + hook)",
+    "option": "hidePickups",
+    "kind": "hook+code+gfx",
+    "ranges": 2,
+    "bytes": 128,
+    "span": [
+     "0x081CB70C",
+     "0x081CB94C"
+    ]
+   },
+   {
+    "feature": "MusicPitchRando: MP2K note-key bytes of songs 1-28, 31-33, 35 rewritten in place",
+    "option": "music",
+    "kind": "table",
+    "ranges": 29754,
+    "bytes": 29781,
+    "span": [
+     "0x083EFD37",
+     "0x084E5D05"
+    ]
+   },
+   {
+    "feature": "HidePickups: two 64-byte icon tiles written through the icon-graphics pointer table 0x084F1060 (gs, icon index 181); location data-dependent (pointer-sane run wrote 0x0813A248/0x0813A448)",
+    "option": "hidePickups",
+    "kind": "gfx",
+    "ranges": 1,
+    "bytes": 0,
+    "span": [
+     "0x084F1060",
+     "0x084F1060"
+    ]
+   },
+   {
+    "feature": "Shop price rando (item price fields)",
+    "option": "shopprice",
+    "kind": "table",
+    "ranges": 129,
+    "bytes": 516,
+    "span": [
+     "0x08505B40",
+     "0x08506714"
+    ]
+   },
+   {
+    "feature": "Blocking mail price := 57300 (entity 0x417 record +4)",
+    "option": "always",
+    "kind": "word",
+    "ranges": 2,
+    "bytes": 8,
+    "span": [
+     "0x08506580",
+     "0x08506584"
+    ]
+   },
+   {
+    "feature": "Dracula-soul book texts: string pointer table entries 374..376 of 0x08506B38; texts overwritten in place (data-dependent)",
+    "option": "always",
+    "kind": "text",
+    "ranges": 1,
+    "bytes": 12,
+    "span": [
+     "0x08507110",
+     "0x0850711C"
+    ]
+   },
+   {
+    "feature": "PickupsEncode: XOR-encodes item id/kind of every pickup entity of every room (data-dependent)",
+    "option": "obfPickups",
+    "kind": "table",
+    "ranges": 1,
+    "bytes": 0,
+    "span": [
+     "0x0850EF9C",
+     "0x0850EF9C"
+    ]
+   },
+   {
+    "feature": "DoorRandomizer: door records of paired left/right edge doors swap u32 +0 (destination) and u16 +6..+13",
+    "option": "area",
+    "kind": "table",
+    "ranges": 1028,
+    "bytes": 6168,
+    "span": [
+     "0x0850F00C",
+     "0x08521AEE"
+    ]
+   },
+   {
+    "feature": "AreaRandomizer: area door pairing (door records rewritten)",
+    "option": "area",
+    "kind": "table",
+    "ranges": 68,
+    "bytes": 408,
+    "span": [
+     "0x0850F1C4",
+     "0x0852187E"
+    ]
+   },
+   {
+    "feature": "Item placement write-back: item-location entities (type +5 := 4, +6 item kind, +8 pickup flag 160..191, +10 item id)",
+    "option": "always",
+    "kind": "table",
+    "ranges": 472,
+    "bytes": 717,
+    "span": [
+     "0x085109DE",
+     "0x08523DC4"
+    ]
+   },
+   {
+    "feature": "EnemyRandomizer: enemy entity id (+6) and params (+8/+10) rewritten in the room entity lists reached by BFS from 0x0850EF9C / 0x0852320C",
+    "option": "enemy",
+    "kind": "table",
+    "ranges": 1586,
+    "bytes": 3965,
+    "span": [
+     "0x08510A92",
+     "0x08523F44"
+    ]
+   },
+   {
+    "feature": "BossShuffle: dead-end boss room shuffle (door/room records)",
+    "option": "boss",
+    "kind": "table",
+    "ranges": 55,
+    "bytes": 302,
+    "span": [
+     "0x08512ECC",
+     "0x0851F3D0"
+    ]
+   },
+   {
+    "feature": "Hammer shop rando + shop souls (hooks in shop code, new shop list, soul-shop tables/code at 0x08700000)",
+    "option": "always (+shopSouls/soulPrice)",
+    "kind": "hook+code+table",
+    "ranges": 1,
+    "bytes": 116,
+    "span": [
+     "0x08526C04",
+     "0x08526C78"
+    ]
+   }
+  ]
+ },
+ "qol": {
+  "codeSites": [
+   {
+    "start": "0x0800021C",
+    "endExclusive": "0x08000220",
+    "len": 4,
+    "class": "code",
+    "feature": "saveHealOncePerArea",
+    "variants": [
+     "enableSaveHealOncePerArea",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08000256",
+    "endExclusive": "0x0800025A",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080008E0",
+    "endExclusive": "0x080008E4",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08007642",
+    "endExclusive": "0x08007646",
+    "len": 4,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0800852E",
+    "endExclusive": "0x08008532",
+    "len": 4,
+    "class": "code",
+    "feature": "disableMinaHeal",
+    "variants": [
+     "minaHeal=2 (disabled)",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08008532",
+    "endExclusive": "0x08008536",
+    "len": 4,
+    "class": "code",
+    "feature": "disableHammerShop",
+    "variants": [
+     "hammerShop=2 (disabled)",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08008540",
+    "endExclusive": "0x08008544",
+    "len": 4,
+    "class": "code",
+    "feature": "ingameTracker",
+    "variants": [
+     "enableIngameTracker",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0800EC34",
+    "endExclusive": "0x0800EC42",
+    "len": 14,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0800F30E",
+    "endExclusive": "0x0800F312",
+    "len": 4,
+    "class": "code",
+    "feature": "requireKillingAllPreGrahamBosses",
+    "variants": [
+     "enableAllBosses",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0800F3B2",
+    "endExclusive": "0x0800F3B6",
+    "len": 4,
+    "class": "code",
+    "feature": "requireKillingAllPreGrahamBosses",
+    "variants": [
+     "enableAllBosses",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080104E0",
+    "endExclusive": "0x080104E4",
+    "len": 4,
+    "class": "code",
+    "feature": "soulBans",
+    "variants": [
+     "soulBans red Bat",
+     "soulBans blue Flying Armor",
+     "soulBans yellow Undine",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080108BE",
+    "endExclusive": "0x080108C2",
+    "len": 4,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08010C96",
+    "endExclusive": "0x08010C9A",
+    "len": 4,
+    "class": "code",
+    "feature": "ingameTracker",
+    "variants": [
+     "enableIngameTracker",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0801955A",
+    "endExclusive": "0x0801955E",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08019580",
+    "endExclusive": "0x08019584",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080197F0",
+    "endExclusive": "0x080197F4",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0801997C",
+    "endExclusive": "0x08019980",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0801BEB8",
+    "endExclusive": "0x0801BEBA",
+    "len": 2,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0801BEE2",
+    "endExclusive": "0x0801BEE6",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0801C57C",
+    "endExclusive": "0x0801C580",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08021834",
+    "endExclusive": "0x08021838",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08021BE2",
+    "endExclusive": "0x08021BFC",
+    "len": 26,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08021C0E",
+    "endExclusive": "0x08021C12",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0802DE82",
+    "endExclusive": "0x0802DE86",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0802DF4C",
+    "endExclusive": "0x0802DF50",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08032304",
+    "endExclusive": "0x08032306",
+    "len": 2,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08033DB8",
+    "endExclusive": "0x08033DCA",
+    "len": 18,
+    "class": "code",
+    "feature": "setStartingStat",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "startingStats.hp=999",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08033DD0",
+    "endExclusive": "0x08033DD4",
+    "len": 4,
+    "class": "code",
+    "feature": "setStartingStat",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "startingStats.hp=999",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08041348",
+    "endExclusive": "0x0804134C",
+    "len": 4,
+    "class": "code",
+    "feature": "ingameTracker",
+    "variants": [
+     "enableIngameTracker",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08043BEC",
+    "endExclusive": "0x08043BF0",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804432A",
+    "endExclusive": "0x0804432E",
+    "len": 4,
+    "class": "code",
+    "feature": "autoConsumeDuplicatePickups",
+    "variants": [
+     "enableAutoConsumeDuplicates",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080443B8",
+    "endExclusive": "0x080443BC",
+    "len": 4,
+    "class": "code",
+    "feature": "equipItemsOnPickup",
+    "variants": [
+     "enableAutoEquipItems",
+     "enableAutoEquipItems + weapon ban Knife",
+     "enableAutoEquipItems + armor ban Casual Clothes",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804446C",
+    "endExclusive": "0x08044470",
+    "len": 4,
+    "class": "code",
+    "feature": "equipItemsOnPickup",
+    "variants": [
+     "enableAutoEquipItems",
+     "enableAutoEquipItems + weapon ban Knife",
+     "enableAutoEquipItems + armor ban Casual Clothes",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08044532",
+    "endExclusive": "0x08044536",
+    "len": 4,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804773E",
+    "endExclusive": "0x08047742",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08048F6E",
+    "endExclusive": "0x08048F70",
+    "len": 2,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08048F86",
+    "endExclusive": "0x08048F8A",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08049004",
+    "endExclusive": "0x08049008",
+    "len": 4,
+    "class": "code",
+    "feature": "soulBans",
+    "variants": [
+     "soulBans red Bat",
+     "soulBans blue Flying Armor",
+     "soulBans yellow Undine",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080494EC",
+    "endExclusive": "0x080494F0",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08049A88",
+    "endExclusive": "0x08049A8C",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804B020",
+    "endExclusive": "0x0804B028",
+    "len": 8,
+    "class": "code",
+    "feature": "disableEquipping",
+    "variants": [
+     "enableDisableEquipping",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804B29E",
+    "endExclusive": "0x0804B2A2",
+    "len": 4,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804B48C",
+    "endExclusive": "0x0804B490",
+    "len": 4,
+    "class": "code",
+    "feature": "skullKeyToRandomWeapon",
+    "variants": [
+     "enableWeaponBox",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804B842",
+    "endExclusive": "0x0804B846",
+    "len": 4,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804BD90",
+    "endExclusive": "0x0804BD92",
+    "len": 2,
+    "class": "code",
+    "feature": "noSaveRequirementSuspend",
+    "variants": [
+     "enableSuspendsWithoutSaving",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804BE6C",
+    "endExclusive": "0x0804BE70",
+    "len": 4,
+    "class": "code",
+    "feature": "harmonyOfDissonanceQuicksave",
+    "variants": [
+     "enableHODQuicksave",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804D41C",
+    "endExclusive": "0x0804D41E",
+    "len": 2,
+    "class": "code",
+    "feature": "completeBestiary",
+    "variants": [
+     "enableRevealBestiary",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0804D754",
+    "endExclusive": "0x0804D756",
+    "len": 2,
+    "class": "code",
+    "feature": "completeBestiary",
+    "variants": [
+     "enableRevealBestiary",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08051286",
+    "endExclusive": "0x08051288",
+    "len": 2,
+    "class": "code",
+    "feature": "saveHealOncePerArea",
+    "variants": [
+     "enableSaveHealOncePerArea",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08051286",
+    "endExclusive": "0x08051288",
+    "len": 2,
+    "class": "code",
+    "feature": "oneMinaHeal",
+    "variants": [
+     "minaHeal=1 (one time heal)",
+     "minaHeal=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08051286",
+    "endExclusive": "0x08051288",
+    "len": 2,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0805490E",
+    "endExclusive": "0x08054910",
+    "len": 2,
+    "class": "code",
+    "feature": "pressDownToSave",
+    "variants": [
+     "enableDownToSave",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0805491A",
+    "endExclusive": "0x0805491E",
+    "len": 4,
+    "class": "code",
+    "feature": "pressDownToSave",
+    "variants": [
+     "enableDownToSave",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08054928",
+    "endExclusive": "0x0805492C",
+    "len": 4,
+    "class": "code",
+    "feature": "pressDownToSave",
+    "variants": [
+     "enableDownToSave",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08054932",
+    "endExclusive": "0x08054934",
+    "len": 2,
+    "class": "code",
+    "feature": "pressDownToSave",
+    "variants": [
+     "enableDownToSave",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08054988",
+    "endExclusive": "0x0805498C",
+    "len": 4,
+    "class": "code",
+    "feature": "pressDownToSave",
+    "variants": [
+     "enableDownToSave",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0805498C",
+    "endExclusive": "0x08054990",
+    "len": 4,
+    "class": "code",
+    "feature": "saveHealOncePerArea",
+    "variants": [
+     "enableSaveHealOncePerArea",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0805D01C",
+    "endExclusive": "0x0805D020",
+    "len": 4,
+    "class": "code",
+    "feature": "dawnOfSorrowDoppelganger",
+    "variants": [
+     "enableDoppelganger",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0806615C",
+    "endExclusive": "0x08066160",
+    "len": 4,
+    "class": "code",
+    "feature": "oneMinaHeal",
+    "variants": [
+     "minaHeal=1 (one time heal)",
+     "minaHeal=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080668F4",
+    "endExclusive": "0x080668F6",
+    "len": 2,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0806690A",
+    "endExclusive": "0x0806690C",
+    "len": 2,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0806715C",
+    "endExclusive": "0x0806715E",
+    "len": 2,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08067218",
+    "endExclusive": "0x08067219",
+    "len": 1,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08067506",
+    "endExclusive": "0x0806750A",
+    "len": 4,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x08067586",
+    "endExclusive": "0x0806758A",
+    "len": 4,
+    "class": "code",
+    "feature": "hammerShopMax1Item",
+    "variants": [
+     "hammerShop=1 (max 1 item)",
+     "hammerShop=2 (disabled)",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080685D0",
+    "endExclusive": "0x080685D4",
+    "len": 4,
+    "class": "code",
+    "feature": "softcoreMode",
+    "variants": [
+     "enableSoftcore",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0806BABA",
+    "endExclusive": "0x0806BABE",
+    "len": 4,
+    "class": "code",
+    "feature": "playAsShanoa",
+    "variants": [
+     "character=SHANOA (UI select: also sets stats 280/50/10/0/11/9)",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x0806E256",
+    "endExclusive": "0x0806E260",
+    "len": 10,
+    "class": "code",
+    "feature": "resetEquipmentOnBossKill",
+    "variants": [
+     "enableBossKillGearReset",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   },
+   {
+    "start": "0x080D7078",
+    "endExclusive": "0x080D707C",
+    "len": 4,
+    "class": "code",
+    "feature": "resetEquipmentOnBossKill",
+    "variants": [
+     "enableBossKillGearReset",
+     "preset CopperSoul",
+     "preset IronSoul",
+     "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+    ]
+   }
+  ],
+  "dataSites": [
+   {
+    "feature": "skullKeyToRandomWeapon",
+    "ranges": 4,
+    "bytes": 185,
+    "span": [
+     "0x080F2C9A",
+     "0x081C6C84"
+    ]
+   },
+   {
+    "feature": "playAsShanoa",
+    "ranges": 126,
+    "bytes": 388438,
+    "span": [
+     "0x080F502A",
+     "0x0865006C"
+    ]
+   },
+   {
+    "feature": "ingameTracker",
+    "ranges": 3,
+    "bytes": 19,
+    "span": [
+     "0x080F8EFE",
+     "0x081183F0"
+    ]
+   },
+   {
+    "feature": "muteBGM",
+    "ranges": 36,
+    "bytes": 144,
+    "span": [
+     "0x0827CD40",
+     "0x0827CE5C"
+    ]
+   },
+   {
+    "feature": "(constructor)",
+    "ranges": 1,
+    "bytes": 4,
+    "span": [
+     "0x08507888",
+     "0x0850788C"
+    ]
+   },
+   {
+    "feature": "dawnOfSorrowDoppelganger",
+    "ranges": 1,
+    "bytes": 4,
+    "span": [
+     "0x085078C0",
+     "0x085078C4"
+    ]
+   },
+   {
+    "feature": "requireKillingAllPreGrahamBosses",
+    "ranges": 1,
+    "bytes": 7,
+    "span": [
+     "0x085211E1",
+     "0x085211E8"
+    ]
+   }
+  ],
+  "ramState": [
+   "0x020000B0 (u32, repurposed boss-rush timer: save-heal/Mina/Hammer bits)",
+   "0x0200032D/0x0200032E (Doppelganger soul set B)",
+   "0x02001096 (HP-display entity +0x5A palette byte, written every frame by save-heal-once)"
+  ]
+ },
+ "external": [
+  {
+   "start": "0x08043104",
+   "endExclusive": "0x08043108",
+   "who": "Xanthus XanHooks (aos_r_xan_hook_update.asm; every Reprise-style \"mode\" patch)",
+   "what": "HP-display update pointer -> 0x087D0001 dispatcher (calls 0x0804306D then 12 hook slots at 0x087D0040)",
+   "source": "research/aos_patches-main/asm source/gameplay patches/aos_r_xan_hook_update.asm"
+  },
+  {
+   "start": "0x080A5284",
+   "endExclusive": "0x080A5288",
+   "who": "Xanthus hyper mode",
+   "what": "Chaos orb slot range 0x49..0xCF -> 0x1B..0x48",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x080D5690",
+   "endExclusive": "0x080D569A",
+   "who": "Xanthus hyper mode",
+   "what": "Graham fireball particle tweaks",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x080BCDAC",
+   "endExclusive": "0x080BCDB4",
+   "who": "Xanthus hyper mode",
+   "what": "Death scythe flame particle throttle",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x080B6842",
+   "endExclusive": "0x080B6846",
+   "who": "Xanthus hyper mode",
+   "what": "Balore little bats not spawned",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x080B5344",
+   "endExclusive": "0x080B5348",
+   "who": "Xanthus hyper mode",
+   "what": "Balore laser flame particles not spawned",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x0807AAA6",
+   "endExclusive": "0x0807AAAA",
+   "who": "Xanthus hyper mode",
+   "what": "Zombie spawner double-decrement fix",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x08070C4E",
+   "endExclusive": "0x08070C52",
+   "who": "Xanthus hyper mode",
+   "what": "Merman spawner fix",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x080937DE",
+   "endExclusive": "0x080937E2",
+   "who": "Xanthus hyper mode",
+   "what": "Medusa head spawner fix",
+   "source": "aos_r_hyper_mode_*.asm"
+  },
+  {
+   "start": "0x08019522",
+   "endExclusive": "0x08019524",
+   "who": "Xanthus attack shuffle",
+   "what": "red soul MP requirement := constant",
+   "source": "aos_r_attack_shuffle_mode.asm"
+  },
+  {
+   "start": "0x0850788C",
+   "endExclusive": "0x08507890",
+   "who": "Reprise / CopperSoul QoL",
+   "what": "start/copy/delete screen text pointer (QoL writes 0x08507888 len 4 in every run)",
+   "source": "AoS ROM and RAM Notes.txt"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "perFrameHook",
+   "start": "0x08043104",
+   "endExclusive": "0x08043108",
+   "use": "per-frame dispatcher (Xanthus method): HP-display entity update pointer -> DS dispatcher that calls 0x0804306D first",
+   "mods": "windy, bouncy, swarm director, desperation snake watcher, Julius 500 HP, weapon-at-boss-kill, enemy speed",
+   "verdict": "free in our pipeline (third-party patch uses it)",
+   "conflicts": [
+    {
+     "who": "external",
+     "feature": "Xanthus XanHooks (aos_r_xan_hook_update.asm; every Reprise-style \"mode\" patch): HP-display update pointer -> 0x087D0001 dispatcher (calls 0x0804306D then 12 hook slots at 0x087D0040)",
+     "option": "",
+     "overlap": true,
+     "range": [
+      "0x08043104",
+      "0x08043108"
+     ],
+     "options": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deathHardModeMask",
+   "start": "0x080BE92E",
+   "endExclusive": "0x080BE930",
+   "use": "Death state-1 spawn period mask: movs r0,#127 (normal) vs #63 (hard) at 0x080BE93C -> force hard/harder",
+   "mods": "Hard mode Death (extra mini scythes)",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "boneDragonCall1",
+   "start": "0x080A4976",
+   "endExclusive": "0x080A497A",
+   "use": "BL BoneDragonCreate in Chaos2_Update_phase0 (first bone-snake spawn)",
+   "mods": "Desperation Snake",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "boneDragonCall2",
+   "start": "0x080A49C8",
+   "endExclusive": "0x080A49CC",
+   "use": "BL BoneDragonCreate in Chaos2_Update_phase0 (second call)",
+   "mods": "Desperation Snake",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "createBossOrb",
+   "start": "0x080D6EF8",
+   "endExclusive": "0x080D6F00",
+   "use": "entry of Create_BossOrb (boss-kill heal orb; called by every pre-Graham boss death)",
+   "mods": "Different starting weapon at every boss kill",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "initPlayerNewGameSaveRoom",
+   "start": "0x080145C2",
+   "endExclusive": "0x080145CC",
+   "use": "Init_Player new-game: save sector/room := 0 (adds r0,#0x9E; strb; ldr; adds #0x9F; strb) -> boss test start",
+   "mods": "DEBUG boss test start",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "initPlayerNewGamePositions",
+   "start": "0x080145CC",
+   "endExclusive": "0x080145E4",
+   "use": "Init_Player new-game camera/player start positions (0x080145CC..0x080145E3), before Fuse CharInitHook",
+   "mods": "DEBUG boss test start",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "New-game init hook: start shop / gold / accessory / backdash / starting yellow soul",
+     "option": "startshop|startacc|backdash|startyellow",
+     "when": "backdash=true | startacc=ChaosRing | startacc=GoldRing | startacc=RareRing | startacc=RuneRing | startacc=SoulEater | startshop=Unlocked | startshop=Unlocked30k | startshop=Unlocked3k | startyellow=Headhunter",
+     "overlap": false,
+     "range": [
+      "0x080145E4",
+      "0x080145EC"
+     ],
+     "options": [
+      "startshop|startacc|backdash|startyellow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gameLoopHook",
+   "start": "0x0800021C",
+   "endExclusive": "0x08000228",
+   "use": "game-loop per-frame site used by Fuse telestart and QoL save-heal: DO NOT USE",
+   "mods": "-",
+   "verdict": "TAKEN",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Teleport to start (L+Select)",
+     "option": "telestart",
+     "when": "telestart=true",
+     "overlap": true,
+     "range": [
+      "0x08000220",
+      "0x08000228"
+     ],
+     "options": [
+      "telestart"
+     ]
+    },
+    {
+     "who": "fuse-reserved",
+     "feature": "StartTeleport return point",
+     "option": "",
+     "overlap": false,
+     "range": [
+      "0x08000228",
+      "0x0800022A"
+     ],
+     "options": [
+      ""
+     ]
+    },
+    {
+     "who": "qol",
+     "feature": "saveHealOncePerArea",
+     "option": "enableSaveHealOncePerArea",
+     "overlap": true,
+     "range": [
+      "0x0800021C",
+      "0x08000220"
+     ],
+     "options": [
+      "enableSaveHealOncePerArea",
+      "preset CopperSoul",
+      "preset IronSoul",
+      "EVERYTHING (all flags, Shanoa, stats, mute, mina 2, hammer 2, bans)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna21",
+   "start": "0x080E9AE8",
+   "endExclusive": "0x080E9AF0",
+   "use": "enemy DNA create/update pointers of Creaking Skull (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080E9ADE",
+      "0x080E9AE2"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna36",
+   "start": "0x080E9DDC",
+   "endExclusive": "0x080E9DE4",
+   "use": "enemy DNA create/update pointers of Manticore (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080E9DD2",
+      "0x080E9DD6"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    },
+    {
+     "who": "fuse",
+     "feature": "Enemy item drops: enemy table item fields (+8..+0xB of each entry)",
+     "option": "always",
+     "when": "default settings (always or default value)",
+     "overlap": false,
+     "range": [
+      "0x080E9DE6",
+      "0x080E9DE8"
+     ],
+     "options": [
+      "always"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna3C",
+   "start": "0x080E9EB4",
+   "endExclusive": "0x080E9EBC",
+   "use": "enemy DNA create/update pointers of Great Armor (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080E9EAA",
+      "0x080E9EAE"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    },
+    {
+     "who": "fuse",
+     "feature": "Enemy item drops: enemy table item fields (+8..+0xB of each entry)",
+     "option": "always",
+     "when": "default settings (always or default value)",
+     "overlap": false,
+     "range": [
+      "0x080E9EBC",
+      "0x080E9EC0"
+     ],
+     "options": [
+      "always"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna45",
+   "start": "0x080E9FF8",
+   "endExclusive": "0x080EA000",
+   "use": "enemy DNA create/update pointers of Big Golem (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080E9FEE",
+      "0x080E9FF2"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    },
+    {
+     "who": "fuse",
+     "feature": "Enemy item drops: enemy table item fields (+8..+0xB of each entry)",
+     "option": "always",
+     "when": "default settings (always or default value)",
+     "overlap": false,
+     "range": [
+      "0x080EA002",
+      "0x080EA004"
+     ],
+     "options": [
+      "always"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna6A",
+   "start": "0x080EA52C",
+   "endExclusive": "0x080EA534",
+   "use": "enemy DNA create/update pointers of Headhunter (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA522",
+      "0x080EA526"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna6B",
+   "start": "0x080EA550",
+   "endExclusive": "0x080EA558",
+   "use": "enemy DNA create/update pointers of Death (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA546",
+      "0x080EA54A"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna6C",
+   "start": "0x080EA574",
+   "endExclusive": "0x080EA57C",
+   "use": "enemy DNA create/update pointers of Legion (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA56A",
+      "0x080EA56E"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna6D",
+   "start": "0x080EA598",
+   "endExclusive": "0x080EA5A0",
+   "use": "enemy DNA create/update pointers of Balore (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA58E",
+      "0x080EA592"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna6E",
+   "start": "0x080EA5BC",
+   "endExclusive": "0x080EA5C4",
+   "use": "enemy DNA create/update pointers of Julius (Belmont) (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA5B2",
+      "0x080EA5B6"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna6F",
+   "start": "0x080EA5E0",
+   "endExclusive": "0x080EA5E8",
+   "use": "enemy DNA create/update pointers of Graham (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA5D6",
+      "0x080EA5DA"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dna70",
+   "start": "0x080EA604",
+   "endExclusive": "0x080EA60C",
+   "use": "enemy DNA create/update pointers of Chaos (wrap for per-boss modifiers)",
+   "mods": "roguelike boss effects, swarms, double bosses",
+   "verdict": "free (neighbour within 8 bytes)",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Enemy stat rando: enemy table stats, chaos defence calc patch, new name strings",
+     "option": "enemystat",
+     "when": "enemystat=Random | enemystat=RandomElementOnly",
+     "overlap": false,
+     "range": [
+      "0x080EA5FA",
+      "0x080EA5FE"
+     ],
+     "options": [
+      "enemystat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roomEntList_0_10",
+   "start": "0x0850F5A0",
+   "endExclusive": "0x0850F5A4",
+   "use": "room 0:10 (Creaking Skull) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_1_6",
+   "start": "0x08511DE0",
+   "endExclusive": "0x08511DE4",
+   "use": "room 1:6 (Manticore) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_2_15",
+   "start": "0x085134C0",
+   "endExclusive": "0x085134C4",
+   "use": "room 2:15 (Great Armor) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_3_19",
+   "start": "0x08514B5C",
+   "endExclusive": "0x08514B60",
+   "use": "room 3:19 (Big Golem) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_4_11",
+   "start": "0x08516214",
+   "endExclusive": "0x08516218",
+   "use": "room 4:11 (Headhunter) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_5_6",
+   "start": "0x0851770C",
+   "endExclusive": "0x08517710",
+   "use": "room 5:6 (Belmont) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_6_7",
+   "start": "0x0851884C",
+   "endExclusive": "0x08518850",
+   "use": "room 6:7 (Death) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_7_37",
+   "start": "0x0851BFE8",
+   "endExclusive": "0x0851BFEC",
+   "use": "room 7:37 (Legion) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_8_1",
+   "start": "0x0851E53C",
+   "endExclusive": "0x0851E540",
+   "use": "room 8:1 (Balore) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_9_4",
+   "start": "0x0851FD84",
+   "endExclusive": "0x0851FD88",
+   "use": "room 9:4 (Graham) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "free",
+   "conflicts": []
+  },
+  {
+   "id": "roomEntList_11_20",
+   "start": "0x08522AD0",
+   "endExclusive": "0x08522AD4",
+   "use": "room 11:20 (Chaos) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "TAKEN",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Double chaos: relocated chaos-room entity lists + 2 pointers",
+     "option": "chaos",
+     "when": "chaos=Double",
+     "overlap": true,
+     "range": [
+      "0x08522AD0",
+      "0x08522AD4"
+     ],
+     "options": [
+      "chaos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roomEntList_11_22",
+   "start": "0x08522BF0",
+   "endExclusive": "0x08522BF4",
+   "use": "room 11:22 (Chaos) entity-list pointer (room+0x14): re-point to a copied list with added spawners",
+   "mods": "Add swarms to bosses, double bosses",
+   "verdict": "TAKEN",
+   "conflicts": [
+    {
+     "who": "fuse",
+     "feature": "Double chaos: relocated chaos-room entity lists + 2 pointers",
+     "option": "chaos",
+     "when": "chaos=Double",
+     "overlap": true,
+     "range": [
+      "0x08522BF0",
+      "0x08522BF4"
+     ],
+     "options": [
+      "chaos"
+     ]
+    }
+   ]
+  }
+ ],
+ "diamondSoul": {
+  "note": "Vanilla sites DiamondSoul writes (only for the mods that are on; every site is checked against its EXPECT bytes first), generated from src/engines/diamond/layout.json by tools/re/diamond/ds-taken.mjs. The DiamondSoul ROM block itself is 0x087B0000-0x087CFFFF.",
+  "block": {
+   "start": "0x087B0000",
+   "endExclusive": "0x087D0000"
+  },
+  "sites": [
+   {
+    "id": "frameHook",
+    "start": "0x08043104",
+    "endExclusive": "0x08043108",
+    "vanilla": "word 0x0804306D (HPDisplayUpdate|1, literal of the HP-display entity)",
+    "modules": [
+     "core"
+    ]
+   },
+   {
+    "id": "inputStamp",
+    "start": "0x080009A0",
+    "endExclusive": "0x080009A8",
+    "vanilla": "push {r4,r5,lr}; movs r4,r0; movs r5,r1; ldr r0,[pc,#48]",
+    "modules": [
+     "core"
+    ]
+   },
+   {
+    "id": "deathMaskNormal",
+    "start": "0x080BE92E",
+    "endExclusive": "0x080BE930",
+    "vanilla": "movs r0,#0x7F",
+    "modules": [
+     "deathSickles"
+    ]
+   },
+   {
+    "id": "deathMaskHard",
+    "start": "0x080BE93C",
+    "endExclusive": "0x080BE93E",
+    "vanilla": "movs r0,#0x3F",
+    "modules": [
+     "deathSickles"
+    ]
+   },
+   {
+    "id": "legionCorpseHp",
+    "start": "0x0809F3BE",
+    "endExclusive": "0x0809F3CE",
+    "vanilla": "movs r0,r5; adds r0,#0x3C; ldrb r1,[r0]; movs r0,r4; adds r0,#0x3C; strb r1,[r0]; movs r0,#200; strh r0,[r4,#0x34] (Legion's corpse create, 0x0809F304)",
+    "modules": [
+     "legionCorpses"
+    ]
+   },
+   {
+    "id": "legionArm2Gate",
+    "start": "0x0809CE0C",
+    "endExclusive": "0x0809CE10",
+    "vanilla": "cmp r0,#15; bne 0x0809CEAE (Legion's second laser arm: only when all four shell pieces are broken)",
+    "modules": [
+     "legionCorpses"
+    ]
+   },
+   {
+    "id": "legionArm3Gate",
+    "start": "0x0809CEC0",
+    "endExclusive": "0x0809CEC4",
+    "vanilla": "cmp r0,#15; bne 0x0809CF62 (Legion's third laser arm: only when all four shell pieces are broken)",
+    "modules": [
+     "legionCorpses"
+    ]
+   },
+   {
+    "id": "zombieGroundSpawner",
+    "start": "0x0807AC20",
+    "endExclusive": "0x0807AC24",
+    "vanilla": "bl 0x0806AF98 (GroundEntity) in Zombie_Create 0x0807ABEC: the spawner (var B != 0) grounds itself; written only with a Zombie swarm (the bounded grounding sw_ground)",
+    "modules": [
+     "swarms"
+    ],
+    "trampoline": "zombieGround"
+   },
+   {
+    "id": "zombieGroundChild",
+    "start": "0x0807ACB2",
+    "endExclusive": "0x0807ACB6",
+    "vanilla": "bl 0x0806AF98 (GroundEntity) in Zombie_Create 0x0807ABEC: a Zombie (a spawner's child too) grounds itself; written only with a Zombie swarm (the bounded grounding sw_ground)",
+    "modules": [
+     "swarms"
+    ],
+    "trampoline": "zombieGround"
+   },
+   {
+    "id": "curseBonus",
+    "start": "0x0806B93A",
+    "endExclusive": "0x0806B942",
+    "vanilla": "ldrh r0,[r7,#0x34]; lsls r0,r0,#16; asrs r0,r0,#18; adds r4,r4,r0 (CalcDamageToEnemy 0x0806B7D8: a Curse hit on a Curse-weak enemy adds a quarter of its current HP)",
+    "modules": [
+     "curseDamage"
+    ],
+    "trampoline": "curse"
+   },
+   {
+    "id": "speedCall",
+    "start": "0x08000B96",
+    "endExclusive": "0x08000B9A",
+    "vanilla": "bl 0x080DA7A4 (CallFuncInR1)",
+    "modules": [
+     "enemySpeed"
+    ],
+    "trampoline": "speed"
+   },
+   {
+    "id": "speedGlyphs",
+    "start": "0x08509CF4",
+    "endExclusive": "0x08509D08",
+    "vanilla": "blank font glyphs 147-148 (retired 2026-10-20: the arrow-glyph speed tag; never written, kept reserved)",
+    "modules": [
+     "enemySpeed"
+    ]
+   },
+   {
+    "id": "speedGlyphWidths",
+    "start": "0x080E308D",
+    "endExclusive": "0x080E3092",
+    "vanilla": "glyph widths 147-148 (retired 2026-10-20 with the glyphs; never written, kept reserved)",
+    "modules": [
+     "enemySpeed"
+    ]
+   },
+   {
+    "id": "createBossOrb",
+    "start": "0x080D6EFA",
+    "endExclusive": "0x080D6EFE",
+    "vanilla": "mov r7,r10; mov r6,r9",
+    "modules": [
+     "doubleHeadhunter",
+     "headhunterForms"
+    ],
+    "trampoline": "orb"
+   },
+   {
+    "id": "spawnSoulForBoss",
+    "start": "0x080D730A",
+    "endExclusive": "0x080D730E",
+    "vanilla": "sub sp,#4; movs r7,r3",
+    "modules": [
+     "doubleHeadhunter",
+     "headhunterForms"
+    ],
+    "trampoline": "soul"
+   },
+   {
+    "id": "snakeHeapCall",
+    "start": "0x080A57F4",
+    "endExclusive": "0x080A57F8",
+    "vanilla": "bl 0x0806C2CC",
+    "modules": [
+     "chaosDesperation"
+    ],
+    "trampoline": "snakeHeap"
+   },
+   {
+    "id": "kaizoG1Fsm",
+    "start": "0x080D42A8",
+    "endExclusive": "0x080D42B0",
+    "vanilla": "push {r4-r7,lr}; movs r4,r0; ldrb r0,[r4,#0xA]; cmp r0,#0xD0 (entry of Graham's first form update; Kaizo Graham hook stub, r3)",
+    "modules": [
+     "kaizoGraham"
+    ]
+   },
+   {
+    "id": "kaizoG2Wave",
+    "start": "0x080D4860",
+    "endExclusive": "0x080D4868",
+    "vanilla": "push {r4,r5,lr}; movs r4,r0; ldrb r5,[r4,#0xB]; cmp r5,#0 (entry of Graham's phase-2 fireball state; Kaizo Graham replacement stub, r3)",
+    "modules": [
+     "kaizoGraham"
+    ]
+   },
+   {
+    "id": "kaizoG1Orb",
+    "start": "0x080D50E0",
+    "endExclusive": "0x080D50E8",
+    "vanilla": "push {r4-r7,lr}; sub sp,#8; movs r6,r0; ldrb r0,[r6,#0x14] (entry of Graham's first-form orb update; Kaizo Graham hook stub, r3)",
+    "modules": [
+     "kaizoGraham"
+    ]
+   },
+   {
+    "id": "kaizoG2Spawn",
+    "start": "0x080D52A8",
+    "endExclusive": "0x080D52B0",
+    "vanilla": "push {r4-r7,lr}; mov r7,r10; mov r6,r9; mov r5,r8 (entry of Graham's phase-2 spread spawner; Kaizo Graham replacement stub, r3)",
+    "modules": [
+     "kaizoGraham"
+    ]
+   },
+   {
+    "id": "kaizoG2Orb",
+    "start": "0x080D5454",
+    "endExclusive": "0x080D545C",
+    "vanilla": "push {r4-r7,lr}; mov r7,r9; mov r6,r8; push {r6,r7} (entry of Graham's spinning fireball update; Kaizo Graham hook stub, r3)",
+    "modules": [
+     "kaizoGraham"
+    ]
+   },
+   {
+    "id": "dbtPalBody",
+    "start": "0x080B4600",
+    "endExclusive": "0x080B4604",
+    "vanilla": "bl 0x08068264 (LoadPalette of Balore's fight body, FUN_080B45C0)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "balorePal"
+   },
+   {
+    "id": "dbtPalHand",
+    "start": "0x080B4D22",
+    "endExclusive": "0x080B4D26",
+    "vanilla": "bl 0x08068264 (LoadPalette of Balore's hand, its state 0)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "balorePal"
+   },
+   {
+    "id": "dbtPalBeam",
+    "start": "0x080B511A",
+    "endExclusive": "0x080B511E",
+    "vanilla": "bl 0x08068264 (LoadPalette of Balore's phase-2 flare, FUN_080B5094)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "balorePal"
+   },
+   {
+    "id": "dbtPalFlame",
+    "start": "0x080B524C",
+    "endExclusive": "0x080B5250",
+    "vanilla": "bl 0x08068264 (LoadPalette of Balore's floor flame, FUN_080B5224)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "balorePal"
+   },
+   {
+    "id": "dbtPalSweep",
+    "start": "0x080B5482",
+    "endExclusive": "0x080B5486",
+    "vanilla": "bl 0x08068264 (LoadPalette of Balore's eye beam, FUN_080B53F8)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "balorePal"
+   },
+   {
+    "id": "dbtFadeHandIn",
+    "start": "0x080B4764",
+    "endExclusive": "0x080B4768",
+    "vanilla": "bl 0x0803C7B4 (Balore's hand fade-in, FUN_080B46FC)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreFade"
+   },
+   {
+    "id": "dbtFadeHandOut",
+    "start": "0x080B4EC8",
+    "endExclusive": "0x080B4ECC",
+    "vanilla": "bl 0x0803C7B4 (Balore's hand retract fade, hand state 8)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreFade"
+   },
+   {
+    "id": "dbtFadeEntry",
+    "start": "0x080B575A",
+    "endExclusive": "0x080B575E",
+    "vanilla": "bl 0x0803C7B4 (Balore's body descent fade, FUN_080B569C)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreFade"
+   },
+   {
+    "id": "dbtFadeDeath",
+    "start": "0x080B5BB0",
+    "endExclusive": "0x080B5BB4",
+    "vanilla": "bl 0x0803C7B4 (Balore's body death fade, FUN_080B594C)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreFade"
+   },
+   {
+    "id": "dbtSlotFlareA",
+    "start": "0x080B587C",
+    "endExclusive": "0x080B5880",
+    "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of Balore's first phase-2 flare, FUN_080B5860)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreSlot"
+   },
+   {
+    "id": "dbtSlotFlareB",
+    "start": "0x080B589E",
+    "endExclusive": "0x080B58A2",
+    "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of Balore's second phase-2 flare, FUN_080B5860)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreSlot"
+   },
+   {
+    "id": "dbtSlotBeam",
+    "start": "0x080B58FE",
+    "endExclusive": "0x080B5902",
+    "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of Balore's eye beam, FUN_080B5860)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreSlot"
+   },
+   {
+    "id": "dbtSlotFlame",
+    "start": "0x080B552C",
+    "endExclusive": "0x080B5530",
+    "vanilla": "bl 0x0806DFF8 (GetRoomEntitySlot of a floor flame, Balore's eye beam FUN_080B53F8)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreSlot"
+   },
+   {
+    "id": "dbtEmberBurn",
+    "start": "0x080B5344",
+    "endExclusive": "0x080B5348",
+    "vanilla": "bl 0x08045CEC (Particle_Create: the ember at the end of a floor flame's burn, FUN_080B5224)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreEmber"
+   },
+   {
+    "id": "dbtEmberDie",
+    "start": "0x080B53A6",
+    "endExclusive": "0x080B53AA",
+    "vanilla": "bl 0x08045CEC (Particle_Create: the embers of a dying floor flame, FUN_080B5224)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreEmber"
+   },
+   {
+    "id": "dbtHumStop",
+    "start": "0x080B55EA",
+    "endExclusive": "0x080B55EE",
+    "vanilla": "bl 0x08013E18 (stop of the eye beam's looping hum 0x66, FUN_080B53F8 state 3)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreHum"
+   },
+   {
+    "id": "dbtObj",
+    "start": "0x08000250",
+    "endExclusive": "0x08000254",
+    "vanilla": "bl 0x0803DF70 (Sprite_Update: the frame's sprite list to the shadow OAM, game loop FUN_080001F4)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreObj"
+   },
+   {
+    "id": "dbtDust",
+    "start": "0x080B49BC",
+    "endExclusive": "0x080B49C0",
+    "vanilla": "bl 0x08045DC8 (one of the 16 dust particles of a fist's slam, BaloreHandRelatedUpdate FUN_080B4850 substate 3)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreEmber"
+   },
+   {
+    "id": "dbtHandRand",
+    "start": "0x080B47DA",
+    "endExclusive": "0x080B47DE",
+    "vanilla": "bl 0x08000AB0 (the game's RNG step at the end of a fist's wind-up: strike at once or after a second wind-up, FUN_080B4780 hand state 5)",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "trampoline": "baloreEmber"
+   },
+   {
+    "id": "jbxRoomLoad",
+    "start": "0x0800F71C",
+    "endExclusive": "0x0800F724",
+    "vanilla": "ldr r0,[pc,#0x28]; ldr r2,[r0]; adds r0,r2,#0; adds r0,#0x8E (the end of LoadRoomEntities 0x0800F678, after the room's entities are created; JB-X's 8-byte stub, r0)",
+    "modules": [
+     "jbx"
+    ]
+   },
+   {
+    "id": "jbxCalcRecord",
+    "start": "0x0806B7F4",
+    "endExclusive": "0x0806B7FC",
+    "vanilla": "adds r0,#0x36; ldrb r0,[r0]; lsls r1,r0,#3; adds r1,r1,r0 (CalcDamageToEnemy 0x0806B7D8, r7 = the enemy: the index of its enemy record, whose weaknesses and resistances the function reads; JB-X's 8-byte stub, r0, written only with his own stats)",
+    "modules": [
+     "jbx"
+    ]
+   },
+   {
+    "id": "jbxGrandCross",
+    "start": "0x080D00B4",
+    "endExclusive": "0x080D00BC",
+    "vanilla": "movs r0,r5; adds r0,#0x36; ldrb r1,[r0]; lsls r0,r1,#3 (Julius's update FUN_080D0044: the enemy record whose HP / 3 is his Grand Cross line; JB-X's 8-byte stub, r3, written only with his own stats)",
+    "modules": [
+     "jbx"
+    ]
+   },
+   {
+    "id": "jbxNameStr",
+    "start": "0x08508574",
+    "endExclusive": "0x08508578",
+    "vanilla": "word 0x081056A0: string-table 0x08506B38 entry 0x68F (the French name of enemy 0x6E; GetStringByIndex reads the French section only for language 2, which the USA build never sets): JB-X's own name popup, written only with his own stats",
+    "modules": [
+     "jbx"
+    ]
+   },
+   {
+    "id": "hhfIntro",
+    "start": "0x08081FD8",
+    "endExclusive": "0x08081FDC",
+    "vanilla": "movs r0,#1; strb r0,[r7,#0x18] (Headhunter's AI FUN_08081EBC, substate 0, once her intro function reports done: form 1)",
+    "modules": [
+     "headhunterForms"
+    ],
+    "trampoline": "hhfIntro"
+   },
+   {
+    "id": "hhfPage",
+    "start": "0x0803EFE2",
+    "endExclusive": "0x0803EFE6",
+    "vanilla": "bl 0x0803AA20 (FUN_0803EEFC, a sprite of animation mode 2 whose new frame needs another page than its paged VRAM slot's sub-slot 1 holds: FUN_0803AA20(vslot, 1, page, 1), the whole page for the VBlank)",
+    "modules": [
+     "headhunterForms"
+    ],
+    "trampoline": "hhfPage"
+   },
+   {
+    "id": "hhfBar",
+    "start": "0x08083AE2",
+    "endExclusive": "0x08083AE6",
+    "vanilla": "movs r0,#0x18; ldrsb r0,[r4,r0] (Headhunter's damage handler FUN_08083AC4 once her HP is <= 0: which form ran out)",
+    "modules": [
+     "headhunterForms"
+    ],
+    "trampoline": "hhfBar"
+   },
+   {
+    "id": "rmLabelStrs",
+    "start": "0x0850894C",
+    "endExclusive": "0x08508958",
+    "vanilla": "words 0x08107578, 0x0810758C, 0x081075A4: string-table 0x08506B38 entries 0x785-0x787 (the last three French strings; GetStringByIndex reads the French section only for language 2, which the USA build never sets)",
+    "modules": [
+     "roomEffectsLabel"
+    ]
+   }
+  ],
+  "trampolines": [
+   {
+    "id": "orb",
+    "start": "0x081075A0",
+    "endExclusive": "0x081075A8",
+    "scratch": "r4",
+    "modules": [
+     "doubleHeadhunter",
+     "headhunterForms"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "soul",
+    "start": "0x081075A8",
+    "endExclusive": "0x081075B0",
+    "scratch": "r4",
+    "modules": [
+     "doubleHeadhunter",
+     "headhunterForms"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "snakeHeap",
+    "start": "0x081075B0",
+    "endExclusive": "0x081075B8",
+    "scratch": "r3",
+    "modules": [
+     "chaosDesperation"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "speed",
+    "start": "0x081075B8",
+    "endExclusive": "0x081075C0",
+    "scratch": "r2",
+    "modules": [
+     "enemySpeed"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "balorePal",
+    "start": "0x08107580",
+    "endExclusive": "0x08107588",
+    "scratch": "r3",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "baloreFade",
+    "start": "0x08107588",
+    "endExclusive": "0x08107598",
+    "scratch": "r12",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "baloreSlot",
+    "start": "0x08107598",
+    "endExclusive": "0x081075A0",
+    "scratch": "r3",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "baloreEmber",
+    "start": "0x08107568",
+    "endExclusive": "0x08107578",
+    "scratch": "r12",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "baloreHum",
+    "start": "0x08107578",
+    "endExclusive": "0x08107580",
+    "scratch": "r3",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "baloreObj",
+    "start": "0x08107560",
+    "endExclusive": "0x08107568",
+    "scratch": "r3",
+    "modules": [
+     "doubleBaloreTogether"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "curse",
+    "start": "0x08107550",
+    "endExclusive": "0x08107558",
+    "scratch": "r0",
+    "modules": [
+     "curseDamage"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "zombieGround",
+    "start": "0x08107548",
+    "endExclusive": "0x08107550",
+    "scratch": "r3",
+    "modules": [
+     "swarms"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "hhfBar",
+    "start": "0x08107540",
+    "endExclusive": "0x08107548",
+    "scratch": "r3",
+    "modules": [
+     "headhunterForms"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "hhfIntro",
+    "start": "0x08107538",
+    "endExclusive": "0x08107540",
+    "scratch": "r3",
+    "modules": [
+     "headhunterForms"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   },
+   {
+    "id": "hhfPage",
+    "start": "0x08107530",
+    "endExclusive": "0x08107538",
+    "scratch": "r3",
+    "modules": [
+     "headhunterForms"
+    ],
+    "note": "end of the French string block (text the USA build never selects); checked against the clean ROM before it is written"
+   }
+  ],
+  "overwrites": [
+   {
+    "id": "markers",
+    "start": "0x08701400",
+    "endExclusive": "0x08701430",
+    "owner": "Fuse ChecksumDisplay",
+    "why": "recomputed over the final ROM",
+    "modules": [
+     "markers"
+    ]
+   },
+   {
+    "id": "enNamePtrs",
+    "start": "0x085074AC",
+    "endExclusive": "0x08507670",
+    "owner": "Fuse enemystat (or vanilla)",
+    "why": "speed tags: pointers to tagged copies of the current names",
+    "modules": [
+     "enemySpeed"
+    ]
+   },
+   {
+    "id": "qolCodePool",
+    "start": "0x08113DF0",
+    "endExclusive": "0x08114C00",
+    "owner": "CopperSoul QoL code pool",
+    "why": "weapon mirror: the gear-reset literal (one aligned word, located by pattern)",
+    "modules": [
+     "weaponPerKill"
+    ]
+   },
+   {
+    "id": "weaponTable",
+    "start": "0x08505D3C",
+    "endExclusive": "0x085063B0",
+    "owner": "vanilla weapon records (Fuse weaponstat: ATK +0x0A, attribute bits +0x10; Fuse shopprice: price +4)",
+    "why": "weapon per kill: the pool weapons and the starter get the clean ROM's ATK byte and element / heavy bits back (nothing else of a record is written)",
+    "modules": [
+     "weaponPerKill"
+    ]
+   },
+   {
+    "id": "weaponNames",
+    "start": "0x08506D24",
+    "endExclusive": "0x08506E10",
+    "owner": "English string pointers #123..#181 (Fuse weaponstat re-points them to its rebuilt names at 0x0870E000)",
+    "why": "weapon per kill: the pool weapons' name pointers back to the vanilla strings",
+    "modules": [
+     "weaponPerKill"
+    ]
+   },
+   {
+    "id": "weaponIcons",
+    "start": "0x081C7E08",
+    "endExclusive": "0x081C9C88",
+    "owner": "item icon sheet 1 tiles of the 59 weapons (Fuse weaponstat recolours them in place)",
+    "why": "weapon per kill: the pool weapons' two 64-byte icon halves back to the clean ROM's",
+    "modules": [
+     "weaponPerKill"
+    ]
+   }
+  ]
+ }
+}

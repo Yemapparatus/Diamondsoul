@@ -1,0 +1,42 @@
+{
+ "meta": {
+  "tool": "tools/re/golden-run.js",
+  "gap": "G1",
+  "romKind": "user-supplied ROM",
+  "groundTruth": true,
+  "generatedAt": "2026-10-24T23:32:06.593Z",
+  "node": "v22.23.3",
+  "argv": ["--rom","--out","docs/re/golden","--all-presets","--seeds","20","--option-seeds","3","--work","D:/AriaShowcaseWork/fuse-beta-analysis/golden-work","--update-rom-usage"],
+  "bundles": {
+   "fuse": {
+    "sha256": "91937f9711b60d2c1a1d1ff901e20f6f4c89c5b16391c5b7a2283ffd7fbb51bf",
+    "pageVersion": "20260913"
+   },
+   "qol": {
+    "sha256": "2a3abb45f40d19b9e6ac966c06abd15a9e4840df5ab8d5fe6b425dd9241d3b7d"
+   }
+  },
+  "seeds": [0,1,2,3,4,5,6,7,8,9,42,1234,4242,12345,31337,20260531,2147483647,-1,-77,-2147483648],
+  "optionSeeds": [0,12345,-1],
+  "presets": ["Normal","Beginner","SpicyNormal","ExtraFastNormal","Area","AreaBeginner","AreaSpicy","AreaAllBosses","AreaExtraFast","AreaExpert","AreaRequireAllSouls","DoorAllBossesEasy","DoorAllBosses","IronSoul","CopperSoul2024","CopperSoul2026","SGLive2020","Tournament2021","SGLive2021","Tournament2022","SGLive2022","Tournament2023","SGLive2023_Element","SGLive2023_Backdash","SGLive2023_Magician","SGLive2024_Dracula","SGLive2024_Thief","SGLive2024_StatsEnemies","SGLive2025_PartialEnemy","SGLive2025_StatSpiral"],
+  "crosscheck": "all"
+ },
+ "identity": {
+  "size": 8388608,
+  "sizeOk": true,
+  "crc32": "35536183",
+  "crc32Ok": true,
+  "sha1": "abd71fe01ebb201bcc133074db1dd8c5253776c7",
+  "md5": "e7470df4d241f73060d14437011b90ce",
+  "fuseChecksum": -1899898863,
+  "fuseChecksumHex": "0x8EC1D811",
+  "fuseChecksumOk": true,
+  "expected": {
+   "crc32": "35536183",
+   "fuseChecksumHex": "0x8EC1D811",
+   "size": 8388608
+  },
+  "bothOk": true
+ },
+ "conclusion": "VERIFIED: a dump with CRC32 35536183 has Fuse SimpleChecksum 0x8EC1D811 (both tools accept the same dump)"
+}

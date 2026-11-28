@@ -1,0 +1,6 @@
+{
+  "module": "gym",
+  "main": "gym.asm",
+  "hook": "gym_frame",
+  "description": "DEBUG boss gym (test builds only): L+R chord, teleport in front of a boss with a stage loadout, boss test HP, HP/MP refill, DiamondSoul on/off, god mode, auto teleport on a new game, RAM mailbox for the emulator scripts"
+}

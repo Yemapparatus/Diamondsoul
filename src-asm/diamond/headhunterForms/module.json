@@ -1,0 +1,5 @@
+{
+  "module": "headhunterForms",
+  "main": "headhunter_forms.asm",
+  "description": "Headhunter: all forms at once (experimental): no frame hook; a BL at the end of her intro (0x08081FD8) makes two copies that start the change into forms 2 and 3 at once, a BL in her damage handler (0x08083AE2) ends every Headhunter's fight after one bar (EXP only for the last one up), and the Double Headhunter gate sites on Create_BossOrb and SpawnSoulForBoss (BL + trampoline each) hold one orb and one soul back until the last death"
+}

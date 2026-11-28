@@ -1,0 +1,6 @@
+{
+  "module": "chaosDvd",
+  "main": "dvd.asm",
+  "hook": "dvd_frame",
+  "description": "Spiral DVD Chaos: the phase-2 Chaos core drifts diagonally and bounces off a box (the screen edges by default) for the whole fight, like the DVD-player logo"
+}

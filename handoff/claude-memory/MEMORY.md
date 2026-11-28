@@ -1,0 +1,4 @@
+- [No heavy background test runs](no-heavy-background-test-runs.md) — keep the PC usable: one heavy run at a time, low priority, ask before >20 min
+- [Project tool locations](project-tool-locations.md) — node/armips/mGBA are in <project>/.tools, not on PATH; ROM path in .dev-rom-path
+- [Python patches keep LF](python-patches-keep-lf.md) — open with newline='' on Windows; CRLF breaks vitest's .mjs imports
+- [Live site](live-site.md) — https://diamondsoul.pages.dev (Cloudflare Pages, the owner uploads); how to verify a deploy without a ROM

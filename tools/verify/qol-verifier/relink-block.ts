@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { applyCombinedPreset, generateCombined, applyQolPreset } from '../../../src/core';
+import { createQolEngine } from '../../../src/engines/qol';
+const ROOT = path.resolve(__dirname, '..', '..', '..');
+const rom = new Uint8Array(fs.readFileSync(process.env.AOS_ROM!));
+const s = applyCombinedPreset('fuse:AreaSpicy');
+s.qol = applyQolPreset('CopperSoul', null);
+s.patches = { mode: 'relink', objects: [{ name: 'sound_play_rotate.tar', bytes: new Uint8Array(fs.readFileSync(path.join(ROOT, 'research/sdk/sound_play_rotate.tar'))) }] };
+const fuse: any = { version: 'x', bundleSha256: 'x', checksum: () => 0, generate: async () => { throw new Error('fuse should not run'); } };
+generateCombined(rom, s, { fuse, qol: createQolEngine() }).then(() => console.log('generated'), (e) => console.log(`refused: ${e.name} ${e.code}: ${e.message}`));

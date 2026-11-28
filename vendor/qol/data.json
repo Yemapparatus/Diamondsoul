@@ -1,0 +1,1293 @@
+{
+ "note": "Third-party data extracted from the CopperSoul QoL patcher by tools/extract-qol-vendor.mjs. Do not edit.",
+ "bundleSha256": "2a3abb45f40d19b9e6ac966c06abd15a9e4840df5ab8d5fe6b425dd9241d3b7d",
+ "shanoa": {
+  "paletteRgb": [
+   [
+    66,
+    82,
+    57
+   ],
+   [
+    37,
+    30,
+    67
+   ],
+   [
+    173,
+    82,
+    8
+   ],
+   [
+    52,
+    18,
+    18
+   ],
+   [
+    255,
+    16,
+    0
+   ],
+   [
+    59,
+    39,
+    245
+   ],
+   [
+    125,
+    125,
+    246
+   ],
+   [
+    115,
+    165,
+    255
+   ],
+   [
+    83,
+    52,
+    52
+   ],
+   [
+    255,
+    0,
+    255
+   ],
+   [
+    247,
+    189,
+    33
+   ],
+   [
+    126,
+    88,
+    81
+   ],
+   [
+    239,
+    33,
+    41
+   ],
+   [
+    214,
+    173,
+    90
+   ],
+   [
+    132,
+    49,
+    24
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ],
+  "weaponMp": [
+   [
+    1,
+    4
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8,
+    255
+   ],
+   [
+    8,
+    255
+   ],
+   [
+    10,
+    255
+   ],
+   [
+    8,
+    255
+   ],
+   [
+    10,
+    255
+   ],
+   [
+    10,
+    255
+   ],
+   [
+    11,
+    20
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    16,
+    255
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    7,
+    255
+   ],
+   [
+    8,
+    255
+   ],
+   [
+    8,
+    255
+   ],
+   [
+    8,
+    255
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    18
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    1,
+    255
+   ],
+   [
+    4,
+    255
+   ],
+   [
+    6,
+    255
+   ],
+   [
+    10,
+    255
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    4,
+    255
+   ],
+   [
+    14,
+    255
+   ],
+   [
+    0,
+    255
+   ]
+  ],
+  "redSoulCooldown": [
+   0,
+   50,
+   50,
+   60,
+   50,
+   60,
+   50,
+   60,
+   50,
+   60,
+   120,
+   100,
+   70,
+   60,
+   120,
+   120,
+   50,
+   50,
+   50,
+   50,
+   90,
+   60,
+   120,
+   300,
+   50,
+   90,
+   90,
+   150,
+   50,
+   50,
+   300,
+   350,
+   240,
+   300,
+   180,
+   300,
+   300,
+   350,
+   350,
+   240,
+   120,
+   240,
+   240,
+   300,
+   240,
+   240,
+   350,
+   350,
+   350,
+   350,
+   300,
+   50,
+   600,
+   240,
+   600,
+   600
+  ],
+  "blueSoulFlags": {
+   "length": 25,
+   "ids": [
+    23,
+    12,
+    11,
+    14,
+    22,
+    13
+   ]
+  },
+  "redSoulText": {
+   "header": "\u0001\u0000",
+   "footer": "\u0006\n",
+   "firstId": 1,
+   "endId": 56,
+   "entries": [
+    [
+     1,
+     "Throws spears.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     2,
+     "Attacks using supersonic waves.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     3,
+     "Throws bones.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     4,
+     "Fires a water pistol.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     5,
+     "Throws axes at enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     6,
+     "Fires enchanted arrows.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     7,
+     "Attacks enemies underwater.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     8,
+     "Throws flying crows.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     9,
+     "Throws hand grenades.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     10,
+     "Summons a spirit.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     11,
+     "Song casts a spell upon enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     12,
+     "Creates a blade vortex.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     13,
+     "Throws katanas.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     14,
+     "Tosses boulders at enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     15,
+     "Summons a running cat.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     16,
+     "Throws web.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     17,
+     "Hops around madly.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     18,
+     "Throws butcher knives.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     19,
+     "Slings hot curry at its foes.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     20,
+     "Summons and hurls eagles.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     21,
+     "Slings mud at enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     22,
+     "Fires a beam of petrification.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     23,
+     "Unleashes fire pillar.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     24,
+     "Shoots out razor-like feathers.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     25,
+     "Buries land mines.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     26,
+     "Sets explosive mines mid-air.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     27,
+     "Shoots a Ripple Laser.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     28,
+     "Sets fires in mid-air.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     29,
+     "Shoots a single fireball.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     30,
+     "Tosses a spinning disc.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     31,
+     "Summons nightmares as weapons.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     32,
+     "Hurls slimeballs at enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     33,
+     "Grows stronger by stealing HP.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     34,
+     "Throws blood-soaked knife.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     35,
+     "Straight punch.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     36,
+     "Uppercut.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     37,
+     "Series of moving fire pillars.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     38,
+     "Kills enemies with scream.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     39,
+     "Fires a deadly beam.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     40,
+     "Slash with poisoned claws.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     41,
+     "Throws giant skulls.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     42,
+     "Throws wheels at enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     43,
+     "Unleashes a barrage of magic.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     44,
+     "Casts a spread of fireballs.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     45,
+     "Shoots lightning.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     46,
+     "Slashes enemies with its sword.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     47,
+     "Throws large bomb.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     48,
+     "Swings an oversized axe.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     49,
+     "Fires an array of lasers.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     50,
+     "Packs a deadly punch.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     51,
+     "Mesmerizes the enemy.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     52,
+     "Makes you invisible to enemies.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     53,
+     "Swap enemy HP and MP.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     54,
+     "Temporary invincibility.\u0006/ ",
+     "f cooldown\u0006"
+    ],
+    [
+     55,
+     "Ability to stop time.\u0006/ ",
+     "f cooldown\u0006"
+    ]
+   ]
+  },
+  "weaponText": {
+   "header": "\u0001\u0000",
+   "footer": "\u0006\n",
+   "firstId": 0,
+   "endId": 59,
+   "entries": [
+    [
+     0,
+     "Cheap pocketknife.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     1,
+     "Your standard dagger.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     2,
+     "Knife designed for combat.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     3,
+     "Short sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     4,
+     "Long sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     5,
+     "Extendable sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     6,
+     "Ancient Roman sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     7,
+     "Famous blade known as \"Gram.\"\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     8,
+     "Can turn enemies to stone.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     9,
+     "Poison-secreting sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     10,
+     "Sword carved from a sacred tree.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     11,
+     "Enchanted sword of ice.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     12,
+     "Sword forged by giants.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     13,
+     "Enchanted sword of fire.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     14,
+     "Mystical sword of protection.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     15,
+     "Sword of darkness.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     16,
+     "Wrought by the lightning of Indra.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     17,
+     "Legendary dragon slayer sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     18,
+     "Wide-bladed sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     19,
+     "Curved blade with a sharp edge.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     20,
+     "Well-balanced longsword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     21,
+     "Heavy longsword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     22,
+     "Beautiful sword made out of gold.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     23,
+     "Ultimate magical sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     24,
+     "Famous dragon slayer sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     25,
+     "Sword with a sparkling blade.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     26,
+     "Sword carried by the Final Guard.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     27,
+     "Sword fashioned from bamboo.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     28,
+     "No-descript sword.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     29,
+     "Sword with a very long blade.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     30,
+     "Said to have killed a demon.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     31,
+     "Said to have killed a demon.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     32,
+     "Said to have killed a demon.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     33,
+     "Its blade is hungry for blood.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     34,
+     "Your standard hammer.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     35,
+     "Hammer designed for combat.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     36,
+     "Legendary sword in the stone.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     37,
+     "Lightning-summoning hammer.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     38,
+     "Axe designed for combat.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     39,
+     "Soul-hunting scythe of Death.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     40,
+     "Sword made for stabbing.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     41,
+     "Sword with a thin blade.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     42,
+     "Short sword for stabbing.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     43,
+     "Standard spear.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     44,
+     "Spear with a three-pronged tip.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     45,
+     "Long spear used by soldiers.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     46,
+     "Spear with an extra-wide tip.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     47,
+     "Spear forged by witches.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     48,
+     "Lightning-infused spear.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     49,
+     "Holy spear.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     50,
+     "Fist attachment used for punching.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     51,
+     "Fist becomes as strong as a god.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     52,
+     "Throws fast punches.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     53,
+     "Throws whip-like punches.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     54,
+     "Adds poison to your punches.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     55,
+     "Uses 9mm Parabellum rounds.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     56,
+     "Fires sterling silver bullets.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     57,
+     "Fires positive electrons.\u0006/ ",
+     "mp attack; ",
+     ""
+    ],
+    [
+     58,
+     "Creates a bladed vortex.\u0006/ ",
+     "mp attack; ",
+     ""
+    ]
+   ],
+   "cancel": {
+    "none": "--",
+    "noneValue": 255,
+    "suffix": "mp cancel"
+   }
+  }
+ },
+ "tracker": {
+  "flagChecks": [
+   [
+    170,
+    2
+   ],
+   [
+    177,
+    2
+   ],
+   [
+    449,
+    1
+   ],
+   [
+    267,
+    1
+   ],
+   [
+    482,
+    1
+   ],
+   [
+    528,
+    128
+   ],
+   [
+    105,
+    2
+   ],
+   [
+    153,
+    4
+   ],
+   [
+    81,
+    128
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    163,
+    32
+   ],
+   [
+    360,
+    64
+   ],
+   [
+    408,
+    128
+   ],
+   [
+    218,
+    4
+   ],
+   [
+    227,
+    8
+   ],
+   [
+    232,
+    4
+   ],
+   [
+    51,
+    32
+   ]
+  ],
+  "saveRoomLists": [
+   {
+    "slot": 0,
+    "rooms": [
+     "0x08116EA0",
+     "0x081170F2",
+     "0x08117162"
+    ]
+   },
+   {
+    "slot": 1,
+    "rooms": [
+     "0x081170B0"
+    ]
+   },
+   {
+    "slot": 2,
+    "rooms": [
+     "0x0811739E"
+    ]
+   },
+   {
+    "slot": 3,
+    "rooms": [
+     "0x08116CE2",
+     "0x08116FE4"
+    ]
+   },
+   {
+    "slot": 4,
+    "rooms": [
+     "0x08116B6E"
+    ]
+   },
+   {
+    "slot": 5,
+    "rooms": [
+     "0x081166F6",
+     "0x0811708A"
+    ]
+   },
+   {
+    "slot": 6,
+    "rooms": [
+     "0x0811691C",
+     "0x08116C1E"
+    ]
+   },
+   {
+    "slot": 7,
+    "rooms": [
+     "0x081173F4",
+     "0x08117486"
+    ]
+   },
+   {
+    "slot": 8,
+    "rooms": [
+     "0x081174D4"
+    ]
+   },
+   {
+    "slot": 9,
+    "rooms": [
+     "0x0811698A"
+    ]
+   },
+   {
+    "slot": 12,
+    "rooms": [
+     "0x08117700"
+    ]
+   },
+   {
+    "slot": 24,
+    "rooms": [
+     "0x081170D0"
+    ]
+   },
+   {
+    "slot": 25,
+    "rooms": [
+     "0x081170D2"
+    ]
+   }
+  ]
+ },
+ "soundTable": {
+  "BASE_ADDRESS": 136826168,
+  "ENTRY_SIZE": 8,
+  "SOMA_IDK1": 400,
+  "SOMA_IDK2": 430,
+  "SOMA_START_INDEX": 400,
+  "SOMA_END_INDEX": 430,
+  "SOMA_ATTACK1": 401,
+  "SOMA_ATTACK2": 402,
+  "SOMA_ATTACK3": 403,
+  "SOMA_ATTACK4": 404,
+  "SOMA_MAJI": 408,
+  "SOMA_HIT1": 405,
+  "SOMA_HIT2": 411,
+  "SOMA_DIE": 407,
+  "SOMA_SUMMON": 412,
+  "SOMA_RED_MINOTAUR": 416,
+  "SOMA_DEMON_LORD": 420,
+  "SOMA_TINY_DEVIL": 419,
+  "SOMA_LEGION": 425,
+  "SOMA_FAILED_KILLER_FISH": 429,
+  "SOMA_CHRONOMAGE": 413,
+  "SOMA_BALORE": 417,
+  "SOMA_SIREN1": 221,
+  "SOMA_SIREN2": 222,
+  "SOMA_RUSH_SOUL_STARTUP": 427,
+  "SOMA_CURLY": 432,
+  "SOMA_DEVIL": 433,
+  "SOMA_MANTICORE": 434,
+  "SOMA_BUER": 421,
+  "SOMA_FINAL_GUARD": 423,
+  "SOMA_CAGNAZZO": 426,
+  "SOMA_BIG_GOLEM": 422,
+  "SOMA_SKY_FISH": 424,
+  "SOMA_IMP": 414,
+  "STUDENT_WITCH_CAT": 208,
+  "GREAT_ARMOR_BLUE_SOUL": 148,
+  "KILLER_DOWN_THROW": 229,
+  "DEATH_SOUL": 150,
+  "KYOUMA": 151,
+  "GIRL_HAA": 450,
+  "GIRL_HIT": 440,
+  "GIRL_DIE": 436,
+  "BGM_CLOCK_TOWER": 1,
+  "BGM_CASTLE_CORRIDOR": 2,
+  "BGM_UNDERGROUND_RESERVOIR": 3,
+  "BGM_TOP_FLOOR": 4,
+  "BGM_DANCE_HALL": 5,
+  "BGM_INNER_QUARTERS": 6,
+  "BGM_STUDY": 7,
+  "BGM_CHAPEL": 8,
+  "BGM_FLOATING_GARDEN": 9,
+  "BGM_ARENA": 10,
+  "BGM_FORBIDDEN": 11,
+  "BGM_CHAOTIC": 12,
+  "BGM_HAMMER": 13,
+  "BGM_INTRO": 14,
+  "BGM_GAME_OVER": 15,
+  "BGM_BOSS_1": 16,
+  "BGM_BOSS_2": 17,
+  "BGM_CHAOS_PHASE_2": 18,
+  "BGM_CHAOS_PHASE_1": 19,
+  "BGM_JULIUS": 20,
+  "BGM_PROLOGUE": 21,
+  "BGM_SOME_CUTSCENE_MUSIC_1": 22,
+  "BGM_SOME_CUTSCENE_MUSIC_2": 23,
+  "BGM_GAME_END": 24,
+  "BGM_SOME_CUTSCENE_MUSIC_3": 25,
+  "BGM_IDK_WHERE_THIS_PLAYS_1": 26,
+  "BGM_AMBIENT_WINDS_1": 37,
+  "BGM_AMBIENT_WINDS_2": 38,
+  "BGM_AMBIENT_WINDS_3": 39,
+  "BGM_AMBIENT_WINDS_4": 40,
+  "BGM_AMBIENT_WINDS_5": 41,
+  "BGM_AMBIENT_WINDS_6": 42,
+  "BGM_AMBIENT_WINDS_7": 43,
+  "BGM_AMBIENT_WINDS_8": 44,
+  "BGM_WARP": 45,
+  "BGM_START_INDEX": 1,
+  "BGM_END_INDEX": 36
+ },
+ "soundPointers": {
+  "NULL": 136830128,
+  "STUDENT_WITCH_CAT": 137992636,
+  "GREAT_ARMOR_BLUE_SOUL": 137990936,
+  "KYOUMA": 137991020,
+  "GIRL_HAA": 136832276,
+  "GIRL_HIT": 138999228,
+  "GIRL_DIE": 136831912
+ }
+}
